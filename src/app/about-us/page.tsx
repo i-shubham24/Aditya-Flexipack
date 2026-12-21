@@ -70,7 +70,7 @@ export default function AboutPage() {
             <p>We are a key player in India&apos;s flexible packaging industry.</p>
             <p>We are known for innovation, quality and ethical practice.</p>
             <p>Our packs meet the highest global standards. They protect, preserve and add brand value.</p>
-            <p className="font-semibold text-ink">We don&apos;t just make packaging. We engineer solutions for sustainable consumer goods.</p>
+            <p className="font-semibold text-ink">From film to finished pouch, every layer is made and checked on our own campus.</p>
           </div>
         </Rise>
       </section>
@@ -81,10 +81,6 @@ export default function AboutPage() {
       {/* 4. Why us: five reasons, typeset */}
       <section aria-labelledby="why-title" className="pt-[var(--frame)]">
         <div className="panel bg-crimson py-[calc(var(--section-y)*0.65)] text-white">
-          <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
-            <path d="M0 520 C 220 430, 380 620, 620 540 S 1000 360, 1200 450 V800 H0 Z" fill="#b80000" />
-            <path d="M820 0 C 860 140, 1010 190, 1090 110 S 1170 30, 1200 50 V0 Z" fill="#e01810" />
-          </svg>
           <Rise className="shell page-grid gap-y-6 sm:gap-y-8">
             <h2 id="why-title" data-rise className="display span-lead text-d2">
               Why us

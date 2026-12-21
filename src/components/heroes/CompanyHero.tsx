@@ -19,16 +19,6 @@ const SHAPES: Record<WindowShape, { w: number; h: number; d: string }> = {
   spout: { w: 100, h: 150, d: "M40 2 H60 V18 H56 V24 Q72 22 86 24 L92 132 Q92 146 78 146 H22 Q8 146 8 132 L14 24 Q28 22 44 24 V18 H40 Z" },
 };
 
-const CONTOURS: Record<Tone, [string, string, string]> = {
-  crimson: ["#dc0a05", "#e81911", "#b80000"],
-  wine: ["#520912", "#5c0b15", "#3a040b"],
-  deep: ["#b80000", "#8a0000", "#700000"],
-  ink: ["#2a2124", "#382e32", "#140e10"],
-  foil: ["#e4e7eb", "#dadee3", "#f4f5f7"],
-  blush: ["#ffb4aa", "#ffd6d0", "#ffa195"],
-  wash: ["#ffd9d3", "#ffcfc8", "#ffece9"],
-};
-
 /**
  * Company-page opener: full screen on desktop like the Home hero, shorter on phones and tablets (.hero-h).
  * Features concise, punchy typography and a die-cut photo window fitting completely within the fold.
@@ -54,7 +44,6 @@ export function CompanyHero({
   const clip = `win-${useId().replace(/[:«»]/g, "")}`;
   const t = TONES[tone];
   const s = SHAPES[shape];
-  const layers = CONTOURS[tone] ?? CONTOURS.crimson;
 
   useHeroIntro(root, (tl) => {
     const lines = root.current?.querySelectorAll<SVGPathElement>("[data-dieline]") ?? [];
@@ -68,14 +57,6 @@ export function CompanyHero({
   return (
     <section ref={root} data-hero={t.dark ? "dark" : "light"} aria-labelledby="page-title" className="hero-h">
       <div className={`relative h-full overflow-clip rounded-b-[var(--radius-2xl)] ${t.bg} ${t.ink}`}>
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d="M640 800 C 610 640, 520 560, 600 430 S 860 300, 900 170 S 1080 -20, 1200 40 V800 Z" fill={layers[0]} />
-          <path d="M760 800 C 720 680, 680 600, 760 500 S 960 420, 1010 300 S 1150 160, 1200 190 V800 Z" fill={layers[1]} />
-          <path d="M0 800 C 80 740, 190 760, 250 700 S 330 600, 420 640 S 520 760, 560 800 Z" fill={layers[2]} />
-        </svg>
-        <svg aria-hidden viewBox={`0 0 ${s.w} ${s.h}`} className="pointer-events-none absolute -right-[12%] -top-[35%] h-[175%] w-auto">
-          <path d={s.d} fill={t.contour} />
-        </svg>
 
         <div className="shell page-grid relative z-10 flex h-full flex-col justify-center pb-[4svh] pt-[var(--header-h)] lg:grid lg:items-center lg:gap-y-6">
           <div className="span-lead max-w-[46rem]">

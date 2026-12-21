@@ -126,7 +126,7 @@ export function WebPath() {
               <li
                 key={s.id}
                 data-station
-                className="grid gap-5 border-t border-white/15 py-8 last:border-b sm:grid-cols-[3rem_1fr_11rem] sm:gap-6 lg:py-10"
+                className="grid gap-4 border-t border-white/15 py-7 last:border-b sm:grid-cols-[3rem_1fr_11rem] sm:gap-6 lg:py-10"
               >
                 <span className="tabular pt-1.5 font-display text-[0.95rem] font-bold text-blush">{String(i + 1).padStart(2, "0")}</span>
                 <div>
@@ -139,7 +139,7 @@ export function WebPath() {
                   width={520}
                   height={390}
                   sizes="(min-width: 640px) 11rem, 92vw"
-                  className="aspect-[4/3] w-full rounded-[var(--radius-sm)] object-cover"
+                  className="aspect-[16/9] w-full rounded-[var(--radius-sm)] object-cover sm:aspect-[4/3]"
                 />
               </li>
             ))}

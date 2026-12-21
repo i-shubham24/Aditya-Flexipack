@@ -56,7 +56,6 @@ export function PageHero({
         const release = afterLoader(() => intro.play());
         const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
         gsap.to("[data-photo]", { y: (i) => (i ? -140 : -70), rotate: (i) => (i ? 12 : -8), ease: "none", scrollTrigger: scrub });
-        gsap.to("[data-layer]", { yPercent: (i) => [-8, -14, 10][i], ease: "none", scrollTrigger: scrub });
         return release;
       });
       return () => mm.revert();
@@ -67,11 +66,6 @@ export function PageHero({
   return (
     <section ref={root} data-hero={t.dark ? "dark" : "light"} aria-labelledby="page-title" className="hero-h">
       <div className={`relative h-full overflow-clip rounded-b-[var(--radius-2xl)] ${t.bg} ${t.ink}`}>
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
-          <path data-layer d="M640 800 C 610 640, 520 560, 600 430 S 860 300, 900 170 S 1080 -20, 1200 40 V800 Z" fill={t.layers[0]} />
-          <path data-layer d="M760 800 C 720 680, 680 600, 760 500 S 960 420, 1010 300 S 1150 160, 1200 190 V800 Z" fill={t.layers[1]} />
-          <path data-layer d="M0 800 C 80 740, 190 760, 250 700 S 330 600, 420 640 S 520 760, 560 800 Z" fill={t.layers[2]} />
-        </svg>
 
         <div
           className={`shell relative z-10 flex h-full flex-col justify-center pb-[4svh] pt-[var(--header-h)] ${

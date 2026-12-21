@@ -12,15 +12,6 @@ import { certificates } from "@/content/awards";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-// Where each seal lands in the square stage, shifted leftward with clean breathing room
-const PLACES = [
-  { left: 0, top: 6, size: 42 },
-  { left: 45, top: 0, size: 34 },
-  { left: 33, top: 38, size: 40 },
-  { left: 0, top: 54, size: 33 },
-  { left: 58, top: 58, size: 30 },
-];
-
 const STATS = [
   { value: "2", label: "Presidents of India honoured us" },
   { value: String(certificates.length), label: "certifications held" },
@@ -61,10 +52,6 @@ export function AwardsHero({ tone }: { tone?: string } = {}) {
   return (
     <section ref={root} data-hero="dark" aria-labelledby="page-title" className="hero-h">
       <div className="relative flex h-full flex-col justify-between overflow-clip rounded-b-[var(--radius-2xl)] bg-crimson text-white">
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d="M640 800 C 610 640, 520 560, 600 430 S 860 300, 900 170 S 1080 -20, 1200 40 V800 Z" fill="#dc0a05" />
-          <path d="M0 800 C 80 740, 190 760, 250 700 S 330 600, 420 640 S 520 760, 560 800 Z" fill="#b80000" />
-        </svg>
 
         <div className="shell page-grid relative z-10 flex-1 content-center items-center gap-y-6 pb-4 pt-[calc(var(--header-h)+1rem)]">
           <div className="span-lead">
@@ -82,40 +69,27 @@ export function AwardsHero({ tone }: { tone?: string } = {}) {
           </div>
 
           <div className="span-side flex justify-center lg:justify-end lg:pr-4 xl:pr-8">
-            {/* Graphics scaled up +35% to be prominent and clear */}
-            <ul data-seals aria-label="Our certifications" className="relative aspect-square w-[min(84vw,21.5rem)] lg:w-[min(28vw,23.5rem)]">
-              {certificates.map((c, i) => {
-                const p = PLACES[i % PLACES.length];
-                return (
-                  <li
-                    key={c.name}
-                    className="absolute"
-                    style={{ left: `${p.left}%`, top: `${p.top}%`, width: `${p.size}%` }}
-                  >
-                    <div
-                      data-hero-photo
-                      className="group relative aspect-square rounded-full bg-white p-[17%] ring-[6px] ring-crimson shadow-xl transition-transform duration-300 ease-[var(--ease-back)] hover:scale-[1.06]"
-                    >
-                      <Image src={c.mark} alt={c.name} fill priority sizes="16rem" className="object-contain p-[17%]" />
-                    </div>
-                  </li>
-                );
-              })}
+            <ul data-seals aria-label="Our certifications" className="grid w-full max-w-[26rem] grid-cols-3 gap-2.5 sm:gap-3">
+              {certificates.map((c) => (
+                <li key={c.name} data-hero-photo className="relative aspect-square rounded-[var(--radius-md)] bg-white">
+                  <Image src={c.mark} alt={c.name} fill priority sizes="8rem" className="object-contain p-[18%]" />
+                </li>
+              ))}
             </ul>
           </div>
         </div>
 
         {/* Bottom statistics strip: matching height and two-line stacked layout as used in Products hero */}
         <div className="relative bg-crimson-deep shrink-0">
-          <dl className="shell page-grid gap-y-3 py-4">
+          <dl className="shell grid grid-cols-3 gap-4 py-4 lg:grid-cols-12 lg:gap-6">
             {STATS.map((s) => (
-              <div key={s.label} className="col-span-full sm:col-span-4 lg:col-span-4">
+              <div key={s.label} className="lg:col-span-4">
                 <dt className="sr-only">{s.label}</dt>
                 <dd>
                   <span className="display tabular block text-[clamp(1.6rem,2.2vw,2.2rem)] leading-tight">
                     <CountUp value={s.value} />
                   </span>
-                  <span className="mt-0.5 block text-small text-white/85">{s.label}</span>
+                  <span className="mt-0.5 block text-[0.8125rem] leading-snug text-white/85 sm:text-small">{s.label}</span>
                 </dd>
               </div>
             ))}

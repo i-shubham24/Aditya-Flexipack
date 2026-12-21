@@ -8,10 +8,10 @@ import { facts } from "@/content/site";
 
 // The four published figures, each on its own colour block from the logo palette.
 const BLOCKS = [
-  { value: facts.years.value, label: "years in flexible packaging", look: "bg-crimson text-white" },
-  { value: facts.team.value, label: "skilled people", look: "bg-blush text-wine" },
-  { value: facts.capacity.value, label: "MT of laminates a month", look: "bg-foil text-ink" },
-  { value: facts.acres.value, label: "acre campus near Kanpur", look: "bg-white text-wine" },
+  { value: facts.years.value, label: "years in flexible packaging", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
+  { value: facts.team.value, label: "skilled people", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
+  { value: facts.capacity.value, label: "MT of laminates a month", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
+  { value: facts.acres.value, label: "acre campus near Kanpur", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
 ];
 
 /**
@@ -28,18 +28,14 @@ export function AboutHero({ actions }: { actions?: ReactNode }) {
   return (
     <section ref={root} data-hero="dark" aria-labelledby="page-title" className="hero-h">
       <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-wine text-white">
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d="M0 800 C 80 740, 190 760, 250 700 S 330 600, 420 640 S 520 760, 560 800 Z" fill="#3a040b" />
-          <path d="M0 0 H560 C 520 120, 380 160, 260 120 S 60 140, 0 220 Z" fill="#520912" />
-        </svg>
 
         <div className="shell page-grid relative flex-1 content-center items-center gap-y-10 pb-[clamp(1.5rem,5svh,3rem)] pt-[calc(var(--header-h)+1.5rem)]">
           <div className="col-span-full lg:col-[1/7]">
             <h1 id="page-title" data-hero-title className="display text-[clamp(2.8rem,6vw,6rem)] leading-[0.9]">
-              Pioneering flexible packaging for India&apos;s food brands
+              25 years of packaging India&apos;s food brands
             </h1>
             <p data-hero-fade className="mt-5 max-w-[30rem] text-lead text-white/85">
-              High-performance, sustainable packs, made on one campus near Kanpur.
+              A family business near Kanpur that grew from one unit into a backward-integrated, 18-acre plant.
             </p>
             {actions && (
               <div data-hero-fade className="mt-7 flex flex-wrap items-center gap-x-6 gap-y-3">

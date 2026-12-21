@@ -6,9 +6,6 @@ export function IndustryTiles() {
   return (
     <section aria-labelledby="industry-title" className="pt-[var(--frame)]">
       <div className="panel bg-crimson-wash py-[var(--section-y)]">
-        <svg aria-hidden viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 380 C 240 300, 420 470, 660 390 S 1020 250, 1200 320 V600 H0 Z" fill="#ffd9d3" />
-        </svg>
         <div className="shell relative">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 id="industry-title" className="display text-[clamp(2.6rem,5.4vw,5.2rem)] text-wine lg:col-span-7">

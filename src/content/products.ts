@@ -46,7 +46,7 @@ export const products: Product[] = [
   {
     slug: "laminates",
     name: "Laminates",
-    lead: "Engineered multi-layer laminates that protect, preserve, and elevate your brand story.",
+    lead: "Multi-layer laminates that protect the product, extend shelf life and carry your print.",
     summary:
       "Multi-layer structures that deliver barrier performance, product longevity and a powerful canvas for your brand.",
     headline: "Premium laminates for durable, versatile packaging",

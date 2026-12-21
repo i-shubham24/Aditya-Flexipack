@@ -101,10 +101,6 @@ export function InksCentrepiece() {
           className="relative -mx-[var(--pad)] overflow-clip rounded-[var(--radius-xl)] bg-foil px-[var(--pad)] pb-[calc(var(--pad)+1.5rem)] pt-[calc(var(--pad)+0.5rem)] [--pad:clamp(0.75rem,1.6vw,1.5rem)] [--rod:1rem] lg:[--rod:1.25rem]"
         >
           {/* Soft tonal contours, the same move as the homepage panels */}
-          <svg aria-hidden viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-            <path d="M0 250C200 140 380 380 620 290S1000 110 1200 210V600H0Z" fill="#e4e7eb" />
-            <path d="M0 470C230 390 420 560 660 480S1010 350 1200 420V600H0Z" fill="#dadee3" />
-          </svg>
 
           <ol
             className="relative grid grid-cols-2 gap-x-[var(--g)] gap-y-12 [--g:1rem] sm:grid-cols-3 sm:[--g:1.25rem] lg:[--g:clamp(1.25rem,1.8vw,1.5rem)] xl:grid-cols-6"

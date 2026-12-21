@@ -93,25 +93,6 @@ export default function SustainabilityPage() {
       {/* 5. The closing line: rich crimson panel with wavy contours */}
       <section aria-labelledby="closing-title" className="pt-[var(--frame)]">
         <div className="panel bg-crimson py-[calc(var(--section-y)*0.75)] text-white overflow-hidden">
-          <svg
-            aria-hidden
-            viewBox="0 0 1200 800"
-            preserveAspectRatio="xMidYMid slice"
-            className="pointer-events-none absolute inset-0 h-full w-full"
-          >
-            <path
-              d="M640 800 C 610 640, 520 560, 600 430 S 860 300, 900 170 S 1080 -20, 1200 40 V800 Z"
-              fill="#dc0a05"
-            />
-            <path
-              d="M760 800 C 720 680, 680 600, 760 500 S 960 420, 1010 300 S 1150 160, 1200 190 V800 Z"
-              fill="#e81911"
-            />
-            <path
-              d="M0 800 C 80 740, 190 760, 250 700 S 330 600, 420 640 S 520 760, 560 800 Z"
-              fill="#b80000"
-            />
-          </svg>
           <Rise className="shell page-grid relative z-10 items-center gap-y-8">
             <div className="col-span-full lg:col-span-8">
               <h2 id="closing-title" className="display text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.92] text-white">

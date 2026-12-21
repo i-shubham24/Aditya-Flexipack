@@ -152,12 +152,12 @@ export function UnderOneRoof() {
           <SectionHeader id="roof-title" title="Our integrated infrastructure" />
 
           <div className="relative">
-            <p aria-hidden className="hand mb-2 text-right text-note text-crimson sm:absolute sm:right-0 sm:top-0 sm:mb-0">
+            <p aria-hidden className="hidden">
               <span className="inline-block ">everything under one roof</span>
             </p>
 
             {/* Phones: the saw-tooth roof with its solar panels caps the stack of storeys */}
-            <svg data-mobile-roof aria-hidden viewBox="0 0 360 100" className="block h-auto w-full overflow-visible sm:hidden">
+            <svg data-mobile-roof aria-hidden viewBox="0 0 360 100" className="hidden">
               {MOBILE_TEETH.map((pts) => (
                 <polygon key={pts} points={pts} fill={WINE} stroke={WINE} strokeWidth="10" strokeLinejoin="round" />
               ))}
@@ -167,7 +167,7 @@ export function UnderOneRoof() {
             </svg>
 
             {/* 640 and up: the whole shed, one room over each pair of grid columns */}
-            <svg data-desk aria-hidden viewBox="0 0 1200 430" className="hidden h-auto w-full overflow-visible sm:block">
+            <svg data-desk aria-hidden viewBox="0 0 1200 430" className="hidden">
               {TEETH.map((pts) => (
                 <polygon key={pts} points={pts} fill={WINE} stroke={WINE} strokeWidth="14" strokeLinejoin="round" />
               ))}
@@ -187,27 +187,27 @@ export function UnderOneRoof() {
             </svg>
           </div>
 
-          <ol className={`grid gap-2 sm:mt-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-6 ${gap}`}>
+          <ol className={`mt-6 grid grid-cols-2 gap-x-3 gap-y-3 sm:mt-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-6 ${gap}`}>
             {BAYS.map((b, i) => (
               <li
                 key={b.title}
                 data-storey
-                className="grid grid-cols-2 items-center gap-x-4 rounded-[var(--radius-xl)] bg-white p-4 sm:block sm:rounded-none sm:bg-transparent sm:p-0"
+                className="rounded-[var(--radius-md)] bg-white p-3 sm:rounded-none sm:bg-transparent sm:p-0"
               >
-                <svg aria-hidden viewBox={`0 ${ROOM_Y + 8} 200 ${ROOM_H - 8}`} className="block h-auto w-full sm:hidden">
+                <svg aria-hidden viewBox={`0 ${ROOM_Y + 8} 200 ${ROOM_H - 8}`} className="hidden">
                   <g data-glyph fill="currentColor" style={{ color: CRIMSON }}>
                     <BayGlyph index={i} />
                   </g>
                 </svg>
                 <div>
-                  <span aria-hidden className="display tabular block text-d3 text-crimson">
+                  <span aria-hidden className="display tabular block text-[1.25rem] text-crimson sm:text-d3">
                     {String(i + 1).padStart(2, "0")}
                   </span>
-                  <h3 data-cap className="display mt-2 text-d4 text-ink hyphens-auto [overflow-wrap:break-word]">
+                  <h3 data-cap className="display mt-1.5 text-[1.05rem] leading-tight text-ink sm:mt-2 sm:text-d4 hyphens-auto [overflow-wrap:break-word]">
                     {b.title}
                   </h3>
                   {b.photo && (
-                    <div data-thumb className="mt-4">
+                    <div data-thumb className="mt-3 sm:mt-4">
                       <PhotoFrame
                         src={b.photo.src}
                         alt={b.photo.alt}
@@ -223,7 +223,7 @@ export function UnderOneRoof() {
           </ol>
 
           {/* Phones: the ground and the tanks under it, at the base of the stack */}
-          <svg data-mobile-base aria-hidden viewBox="0 0 360 80" className="mt-2 block h-auto w-full sm:hidden">
+          <svg data-mobile-base aria-hidden viewBox="0 0 360 80" className="hidden">
             <rect x="0" y="0" width="360" height="12" rx="6" fill={WINE} />
             <Tanks xs={[190, 248, 306]} top={24} w={50} h={52} />
           </svg>

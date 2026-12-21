@@ -8,15 +8,12 @@ export function CertificateSeals() {
   return (
     <section aria-labelledby="certs-title" className="pt-[var(--frame)]">
       <div className="panel bg-foil py-[var(--section-y)]">
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 520 C 220 430, 400 620, 640 540 S 1000 380, 1200 460 V800 H0 Z" fill="#e4e7eb" />
-        </svg>
         <div className="shell relative">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 id="certs-title" className="display text-[clamp(2.6rem,5.8vw,6rem)] text-ink lg:col-span-6">
               Our certificates
             </h2>
-            <p className="hand  text-[2rem] text-crimson lg:col-span-6">Recognised excellence with industry-leading certifications</p>
+            <p className="hand  text-[2rem] text-crimson lg:col-span-6">Certified for food-contact packaging</p>
           </div>
           <ul className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
             {certificates.map((c, i) => (

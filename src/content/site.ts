@@ -4,9 +4,9 @@ export const site = {
   tagline: "Quality is our Identity",
   url: "https://www.adityaflexipack.com",
   description:
-    "Aditya Flexipack engineers high-performance, sustainable flexible packaging for India's leading food and FMCG brands: laminates, pouches, films, inks, gravure cylinders and polybags, made on one 18-acre campus near Kanpur.",
+    "Aditya Flexipack makes flexible packaging for India's food and FMCG brands: laminates, pouches, films, inks, gravure cylinders and polybags, made on one 18-acre campus near Kanpur.",
   footerLine:
-    "Engineering a greener future with performance-driven and sustainable packaging solutions for India's leading food brands.",
+    "Laminates, pouches, films, inks, cylinders and polybags for India's food and FMCG brands, made on one 18-acre campus near Kanpur.",
   email: "info@adityaflexipack.com",
   emailAlt: "adityaflexipack@adityaflexipack.com",
   phone: "+91-512-2237156",
@@ -40,7 +40,7 @@ export const nav: NavGroup[] = [
       { label: "Our offerings", href: "/offerings/", note: "What we pack, aisle by aisle" },
       { label: "Awards & recognitions", href: "/awards-recognitions/", note: "Certificates and honours" },
       { label: "Sustainability", href: "/sustainability/", note: "Solar, water, recycling, pyrolysis" },
-      { label: "Gallery", href: "/gallery/", note: "Moments from the journey" },
+      { label: "Gallery", href: "/gallery/", note: "Photographs of the plant" },
     ],
   },
   {

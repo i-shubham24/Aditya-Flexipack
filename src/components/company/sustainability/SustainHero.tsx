@@ -53,9 +53,6 @@ export function SustainHero(props?: { title?: string; intro?: ReactNode; tone?: 
   return (
     <section ref={root} data-hero="dark" aria-labelledby="page-title" className="hero-h">
       <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-wine text-white">
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d="M0 0 H1200 V160 C 980 250, 820 90, 600 170 S 200 290, 0 150 Z" fill="#520912" />
-        </svg>
 
         <div className="shell page-grid relative flex-1 items-end gap-y-8 pt-[calc(var(--header-h)+1.5rem)]">
           <div className="span-lead relative z-10 pb-[clamp(1rem,5svh,4rem)]">

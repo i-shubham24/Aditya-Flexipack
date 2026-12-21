@@ -17,12 +17,12 @@ export const metadata: Metadata = {
 
 /** Our partnership differentiators, as published. */
 const REASONS = [
-  { title: "Innovation at scale", body: "We deliver solutions custom-designed for performance and market leadership." },
-  { title: "Business growth", body: "Our packaging drives customer reach and elevates your brand." },
-  { title: "Operational excellence", body: "Our precision-made products ensure unwavering reliability and consistent performance." },
-  { title: "Trusted collaboration", body: "We build long-term relationships with a steadfast commitment to your success." },
-  { title: "Ethical leadership", body: "We uphold the highest standards of compliance, safety and responsible practices." },
-  { title: "Purposeful sustainability", body: "Our eco-friendly processes create a positive brand impact for our partners." },
+  { title: "Structures built for your line", body: "Each laminate is specified for your product, barrier needs and filling machine." },
+  { title: "Print that sells", body: "Rotogravure printing with cylinders engraved in-house, so colour stays consistent run after run." },
+  { title: "Dependable supply", body: "With film, inks and cylinders made on site, fewer outside delays reach your production schedule." },
+  { title: "Long relationships", body: "Many of the brands we supply have worked with us for years, and our awards from Parle, ITC and Britannia reflect that." },
+  { title: "Audited practices", body: "BRCGS, HACCP and SEDEX audits cover food safety, working conditions and ethics." },
+  { title: "Lower-impact packs", body: "Mono-material and recycled-content options, made in a plant partly powered by its own solar." },
 ];
 
 export default function PackagingPartnershipPage() {

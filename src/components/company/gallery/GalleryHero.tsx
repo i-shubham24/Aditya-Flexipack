@@ -53,19 +53,16 @@ export function GalleryHero() {
   return (
     <section ref={root} data-hero="light" aria-labelledby="page-title" className="hero-h">
       <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-crimson-wash text-wine">
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 520 C 240 430, 470 640, 730 540 S 1060 420, 1200 480 V800 H0 Z" fill="#ffd6d0" />
-        </svg>
 
         <div className="shell page-grid relative flex-1 content-center gap-y-5 pb-8 pt-[calc(var(--header-h)+1.5rem)]">
           <div className="span-lead">
             <h1 id="page-title" data-hero-title className="display text-d1">
-              Our plant and journey
+              Inside the plant
             </h1>
           </div>
           <div className="span-side self-end">
             <p data-hero-fade className="hand inline-block  text-note text-crimson">
-              Capturing excellence
+              Gallery
             </p>
             <p data-hero-fade className="mt-3 max-w-[26rem] text-lead text-ink-soft">
               A walk through our 18-acre plant near Kanpur.

@@ -69,15 +69,15 @@ export function Credentials() {
 
   return (
     <section ref={root} aria-labelledby="cred-title" className="pt-[var(--frame)]">
-      <div className="panel bg-crimson-wash py-[var(--section-y)]">
+      <div className="panel bg-foil py-[var(--section-y)]">
         <div className="shell grid gap-10 lg:grid-cols-12">
           <div data-cred-entry className="lg:col-span-6">
             <h2 id="cred-title" className="display text-[clamp(2.6rem,5.6vw,6rem)] text-ink">
-              Our credentials. <span className="text-crimson">Your assurance.</span>
+              Audited, certified, <span className="text-crimson">on record.</span>
             </h2>
             <p className="mt-6 max-w-[34rem] text-[1.12rem] leading-relaxed text-ink-soft">
-              Aditya Flexipack upholds the most rigorous global standards. Our certifications are a testament to our unwavering
-              commitment to quality, innovation, and the precision your brand demands.
+              The certificates your quality and procurement teams will ask for, plus recognition from the brands we supply and from
+              two Presidents of India.
             </p>
             <ButtonLink href="/awards-recognitions/" tone="crimson" className="mt-8">
               View awards

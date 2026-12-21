@@ -10,7 +10,7 @@ const PAGES: Record<string, PageLink> = {
   "/about-us/": { href: "/about-us/", title: "Our story", note: "25+ years, one integrated campus", tone: "wine" },
   "/sustainability/": { href: "/sustainability/", title: "Sustainability", note: "Solar, water, recycling, pyrolysis", tone: "foil" },
   "/awards-recognitions/": { href: "/awards-recognitions/", title: "Awards and recognitions", note: "Certificates and honours", tone: "crimson" },
-  "/gallery/": { href: "/gallery/", title: "Gallery", note: "Moments from the journey", tone: "ink" },
+  "/gallery/": { href: "/gallery/", title: "Gallery", note: "Photographs of the plant", tone: "ink" },
   "/career/": { href: "/career/", title: "Career", note: "Grow with 500+ skilled professionals", tone: "blush" },
 
   "/products/": { href: "/products/", title: "Products", note: "Six product lines, made under one roof", tone: "wash" },

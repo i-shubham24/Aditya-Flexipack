@@ -8,7 +8,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { Pack } from "@/components/ui/Pack";
 import { SectionHeader } from "@/components/system/SectionHeader";
-import { TONES } from "@/components/system/tones";
 import { OFFERINGS } from "@/components/offerings/data";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
@@ -104,11 +103,6 @@ export function Laddi() {
   return (
     <section ref={root} aria-labelledby="laddi-title" className="pt-[var(--frame)]">
       <div className="panel bg-crimson py-[calc(var(--section-y)*0.75)] text-white">
-        {/* Soft tonal contours, as on every colour panel */}
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d="M0 0 H1200 V170 C 1010 260, 860 110, 640 190 S 230 300, 0 200 Z" fill={TONES.crimson.contour} />
-          <path d="M0 640 C 240 560, 420 720, 660 650 S 1020 520, 1200 600 V800 H0 Z" fill={TONES.crimson.contour} />
-        </svg>
 
         <div className="shell relative">
           <div data-laddi-head>

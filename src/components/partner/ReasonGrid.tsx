@@ -18,10 +18,6 @@ export function ReasonGrid({ id, title, note, reasons }: { id: string; title: st
   return (
     <section aria-labelledby={id} className="pt-[var(--frame)]">
       <div className="panel bg-crimson-wash py-[var(--section-y)]">
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 260 C 220 170, 400 360, 640 280 S 1000 120, 1200 210 V800 H0 Z" fill="#ffd9d3" />
-          <path d="M0 620 C 260 540, 460 720, 720 640 S 1060 520, 1200 590 V800 H0 Z" fill="#ffcfc8" />
-        </svg>
         <Reveal className="shell relative">
           <div className="max-w-[52rem]">
             <h2 id={id} data-reveal className="display text-[clamp(2.6rem,5.6vw,5.6rem)] text-wine">

@@ -19,9 +19,9 @@ export const metadata: Metadata = {
 };
 
 const CULTURE = [
-  { title: "We empower our people to lead with purpose" },
-  { title: "A collaborative culture of continuous learning and mentorship" },
-  { title: "The tools and support to build a career with impact" },
+  { title: "Responsibility early, with people around to help" },
+  { title: "Learn on the job from experienced operators and engineers" },
+  { title: "Modern machines across printing, lamination, film and pouching" },
 ];
 
 export default function CareerPage() {
@@ -29,17 +29,17 @@ export default function CareerPage() {
     <>
       <CareerHero tone={pageOf(PATH).tone} />
 
-      {/* 2. Join a team of visionaries */}
+      {/* 2. Work with a team of 500+ */}
       <section aria-labelledby="team-title" className="py-[var(--section-y)]">
         <Rise className="shell page-grid items-center gap-y-12">
           <div data-rise className="col-span-full lg:col-span-5">
             <h2 id="team-title" className="display text-d2 text-ink">
-              Join a team of visionaries
+              Work with a team of 500+
             </h2>
             <div className="mt-6 max-w-measure space-y-3 text-lead text-ink-soft">
-              <p>We are a community of passionate thinkers and problem solvers.</p>
+              <p>Our people run every stage of packaging production, from film to finished pouch.</p>
               <p>From day one, you will find support to grow and develop.</p>
-              <p>We want leaders who act with integrity, push boundaries, and bring ideas to life.</p>
+              <p>We look for people who take ownership of their work and care about getting it right.</p>
             </div>
             <div className="mt-8 flex flex-wrap gap-3">
               <ButtonLink href="#apply" tone="ink">

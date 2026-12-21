@@ -128,21 +128,6 @@ export function RisingPacks() {
       className="pt-[var(--frame)]"
     >
       <div className="panel bg-crimson-wash pt-2 sm:pt-3 overflow-hidden">
-        <svg
-          aria-hidden
-          viewBox="0 0 1200 900"
-          preserveAspectRatio="none"
-          className="absolute inset-0 h-full w-full"
-        >
-          <path
-            d="M0 120 C 220 40, 380 260, 560 210 S 860 40, 1200 140 V900 H0 Z"
-            fill="#ffd9d3"
-          />
-          <path
-            d="M0 640 C 240 520, 420 720, 700 610 S 1040 470, 1200 560 V900 H0 Z"
-            fill="#ffcfc8"
-          />
-        </svg>
 
         <h2 id="power-title" className="sr-only">
           Packaging that powers performance

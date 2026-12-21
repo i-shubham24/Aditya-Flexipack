@@ -40,9 +40,6 @@ export function ClosingLines() {
   return (
     <section ref={root} aria-labelledby="closing-title" className="pt-[var(--frame)]">
       <div className="panel bg-crimson-wash py-[var(--section-y)]">
-        <svg aria-hidden viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 360 C 220 260, 400 460, 640 380 S 1000 220, 1200 300 V600 H0 Z" fill="#ffd9d3" />
-        </svg>
         <div className="shell relative">
           <h2 id="closing-title" className="display grid gap-2 text-[clamp(3rem,9vw,9.6rem)] leading-[0.9]">
             {LINES.map((l) => (

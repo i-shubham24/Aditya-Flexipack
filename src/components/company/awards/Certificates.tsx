@@ -8,7 +8,7 @@ export function Certificates() {
   return (
     <section aria-labelledby="certs-title" className="py-[var(--section-y)]">
       <div className="shell">
-        <SectionHeader id="certs-title" title="Our certificates" standfirst="Recognised excellence with industry-leading certifications." />
+        <SectionHeader id="certs-title" title="Our certificates" standfirst="Current certifications for the plant and our ink unit." />
         <Appear>
           <ul data-appear className="grid grid-cols-2 gap-x-4 gap-y-12 sm:grid-cols-3 sm:gap-x-5 lg:grid-cols-5 lg:gap-x-[clamp(1.25rem,1.8vw,1.5rem)]">
             {CERTS.map((c) => (

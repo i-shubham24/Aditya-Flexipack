@@ -6,17 +6,13 @@ export function RecycleBand() {
   return (
     <section aria-labelledby="recycle-title" className="pt-[var(--frame)]">
       <div className="panel bg-foil py-[calc(var(--section-y)*0.8)]">
-        <svg aria-hidden viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 140 C 260 60, 440 260, 700 170 S 1040 40, 1200 110 V0 H0 Z" fill="#e4e7eb" />
-          <path d="M0 600 V470 C 300 400, 520 560, 820 480 S 1120 420, 1200 450 V600 Z" fill="#dadee3" />
-        </svg>
         <div className="shell relative grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-6">
             <h2 id="recycle-title" className="display text-[clamp(2.6rem,5.2vw,5rem)] text-ink">
               Recycling maximised. Forests sustained.
             </h2>
             <p className="mt-5 max-w-[30rem] text-[1.1rem] leading-relaxed text-ink-soft">
-              Making the most of the resources we use is part of our commitment to the future.
+              We recover process scrap through recycling and pyrolysis instead of sending it to landfill.
             </p>
             <ButtonLink href="/sustainability/" tone="ink" className="mt-7">
               Our sustainability work

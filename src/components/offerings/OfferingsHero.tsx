@@ -68,9 +68,6 @@ export function OfferingsHero({
     <section ref={root} data-hero={t.dark ? "dark" : "light"} aria-labelledby="page-title">
       <div className={`relative overflow-clip rounded-b-[var(--radius-2xl)] ${t.bg} ${t.ink}`}>
         {/* A soft tonal contour across the field, as on every colour panel */}
-        <svg aria-hidden viewBox="0 0 1200 400" preserveAspectRatio="none" className="pointer-events-none absolute inset-x-0 top-0 h-[70%] w-full">
-          <path d="M0 0 H1200 V120 C 1000 220, 840 70, 620 150 S 220 280, 0 170 Z" fill={t.contour} />
-        </svg>
 
         <div className="shell page-grid relative items-end gap-y-6 pb-[var(--stack)] pt-[calc(var(--header-h)+2.5rem)]">
           <div className="span-lead flex flex-wrap items-baseline gap-x-5 gap-y-1">

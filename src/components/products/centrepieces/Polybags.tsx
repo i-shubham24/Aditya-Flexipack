@@ -131,9 +131,6 @@ export function PolybagsCentrepiece() {
         <div className="page-grid gap-y-[var(--stack)]">
           {/* The stage: a crimson-wash shape with a soft tonal contour, the bag standing on it. */}
           <div className="relative col-span-full overflow-clip rounded-[var(--radius-2xl)] bg-crimson-wash px-5 pb-10 pt-24 sm:col-[1/5] sm:px-8 lg:col-[1/7] lg:pb-14 lg:pt-28">
-            <svg aria-hidden viewBox="0 0 600 400" preserveAspectRatio="none" className="absolute inset-x-0 bottom-0 h-[62%] w-full">
-              <path d="M0 130C110 50 230 210 360 140S530 50 600 100V400H0Z" fill="#ffd2cb" />
-            </svg>
 
             <p aria-hidden className="hand absolute left-5 top-8  text-note text-crimson sm:left-8">
               3-side seal

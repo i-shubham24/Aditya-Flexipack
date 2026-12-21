@@ -8,7 +8,6 @@ import { Credentials } from "@/components/home/Credentials";
 import { Loop } from "@/components/home/Loop";
 import { Faq } from "@/components/home/Faq";
 import { Shelf } from "@/components/home/Shelf";
-import { RisingPacks } from "@/components/home/RisingPacks";
 
 export default function Home() {
   return (
@@ -22,7 +21,6 @@ export default function Home() {
       <Credentials />
       <Loop />
       <Faq />
-      <RisingPacks />
       <Shelf />
     </>
   );

@@ -6,7 +6,6 @@ import { PhotoFrame } from "@/components/system/PhotoFrame";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { Slitter } from "@/components/products/Slitter";
 
-import { TONES } from "@/components/system/tones";
 import { industries } from "@/content/products";
 
 const description =
@@ -47,9 +46,6 @@ export default function ProductsPage() {
 
       <section aria-labelledby="industry-title" className="pt-[var(--frame)]">
         <div className="panel bg-wine py-[calc(var(--section-y)*0.7)] text-white">
-          <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-            <path d="M0 800 V520 C 240 430, 470 640, 730 540 S 1060 420, 1200 480 V800 Z" fill={TONES.wine.contour} />
-          </svg>
           <div className="shell relative">
             <SectionHeader
               id="industry-title"
@@ -75,7 +71,7 @@ export default function ProductsPage() {
               Recycling maximised. Forests sustained.
             </h2>
             <p className="mt-6 max-w-measure text-lead text-ink-soft">
-              We make the most of the resources we use. It is our commitment to the future.
+              We recover our process scrap and run the plant partly on solar power.
             </p>
             <ButtonLink href="/sustainability/" tone="ink" className="mt-8">
               Our sustainability work

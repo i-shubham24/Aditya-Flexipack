@@ -29,18 +29,11 @@ function Photo({ slot, dark }: { slot: PhotoSlot; dark: boolean }) {
 }
 
 /** Soft tonal contours, one shade off the panel's own field, as on the homepage panels. */
-const CONTOURS = [
-  "M0 0 H1200 V230 C 980 320, 820 150, 600 240 S 200 350, 0 210 Z",
-  "M0 800 V560 C 260 480, 460 650, 720 560 S 1080 470, 1200 520 V800 Z",
-  "M1200 0 V330 C 1060 400, 960 210, 830 160 S 700 60, 740 0 Z",
-];
-
 /** A colour panel, inset by the frame seam; its content keeps the page's left line through `.panel .shell`. */
 export function Panel({
   field,
   labelledBy,
   id,
-  contour = 0,
   children,
 }: {
   field: Tone;
@@ -53,9 +46,6 @@ export function Panel({
   return (
     <section id={id} aria-labelledby={labelledBy} className="scroll-mt-24 pt-[var(--frame)]">
       <div className={`panel py-[var(--section-y)] ${t.bg}`}>
-        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d={CONTOURS[contour % CONTOURS.length]} fill={t.contour} />
-        </svg>
         <div className="shell relative">{children}</div>
       </div>
     </section>

@@ -49,7 +49,7 @@ export function Hero() {
           {/* Statement */}
           <div className="flex flex-col justify-center lg:col-span-6 lg:pr-6">
             <p data-hero-fade className="eyebrow text-crimson-light">
-              Flexible packaging manufacturer · Kanpur, India
+              Flexible packaging manufacturer<span className="hidden sm:inline">&nbsp;· Kanpur, India</span>
             </p>
             <h1 id="hero-title" data-hero-fade className="display mt-6 text-[clamp(2.6rem,5.4vw,5.5rem)] leading-[0.95]">
               Flexible packaging for India&apos;s leading <span className="text-crimson-light">FMCG brands.</span>
@@ -73,7 +73,7 @@ export function Hero() {
           </div>
 
           {/* Photograph from the line */}
-          <figure data-hero-photo className="relative min-h-[18rem] overflow-hidden rounded-[var(--radius-lg)] lg:col-span-6">
+          <figure data-hero-photo className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] sm:aspect-[16/9] lg:col-span-6 lg:aspect-auto">
             <Image
               src="/media/process/cylinder-print.webp"
               alt="Printed film running over the rollers of a rotogravure line at the Aditya Flexipack plant"
@@ -99,11 +99,11 @@ export function Hero() {
               >
                 <dt className="sr-only">{p.label}</dt>
                 <dd>
-                  <span className="display tabular text-[clamp(1.75rem,2.6vw,2.5rem)] leading-none">
+                  <span className="display tabular whitespace-nowrap text-[clamp(1.5rem,2.6vw,2.5rem)] leading-none">
                     {p.value}
-                    {p.unit && <span className="ml-1.5 text-[0.5em] font-bold text-white/70">{p.unit}</span>}
+                    {p.unit && <span className="ml-1.5 whitespace-nowrap text-[0.5em] font-bold text-white/70">{p.unit}</span>}
                   </span>
-                  <span aria-hidden className="mt-2 block text-[0.9rem] text-white/60">
+                  <span aria-hidden className="mt-2 block text-[0.875rem] leading-snug text-white/65">
                     {p.label}
                   </span>
                 </dd>

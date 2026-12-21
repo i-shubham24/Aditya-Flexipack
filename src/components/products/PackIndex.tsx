@@ -21,9 +21,6 @@ export function PackIndex() {
   return (
     <section aria-labelledby="packs-title" className="pt-[var(--frame)]">
       <div className="panel bg-foil py-[var(--section-y)]">
-        <svg aria-hidden viewBox="0 0 1200 600" preserveAspectRatio="none" className="absolute inset-0 h-full w-full">
-          <path d="M0 0 H1200 V120 C 960 200, 780 60, 560 140 S 180 220, 0 110 Z" fill="#e4e7eb" />
-        </svg>
         <div className="shell relative">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
             <h2 id="packs-title" className="display text-[clamp(2.6rem,5.4vw,5.2rem)] text-ink lg:col-span-7">

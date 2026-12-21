@@ -38,33 +38,32 @@ export function WhyUs() {
 
   return (
     <section ref={root} aria-labelledby="why-title" className="pt-[var(--frame)]">
-      <div className="panel bg-wine py-[var(--section-y)] text-white">
+      <div className="py-[var(--section-y)] text-ink">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-[calc(var(--header-h)+2rem)]">
-              <p className="eyebrow text-blush">Why Aditya Flexipack</p>
-              <h2 id="why-title" className="display mt-4 text-d2">
+              <p className="eyebrow text-crimson">Why Aditya Flexipack</p>
+              <h2 id="why-title" className="display mt-3 text-d2">
                 One campus, every layer.
               </h2>
-              <p className="mt-6 max-w-[26rem] text-[1.08rem] leading-relaxed text-white/80">
-                Brands choose us because the whole pack, from resin to finished pouch, is engineered and controlled under one roof.
+              <p className="mt-6 max-w-[26rem] text-[1.08rem] leading-relaxed text-ink-soft">
+                When the film, cylinders, inks and print all come from one campus, there is one team answerable for how your pack performs.
               </p>
             </div>
           </div>
 
-          <ol data-reasons className="lg:col-span-7 lg:col-start-6">
-            {REASONS.map((r, i) => (
+          <ul data-reasons className="lg:col-span-7 lg:col-start-6">
+            {REASONS.map((r) => (
               <li
                 key={r.t}
                 data-reason
-                className="grid grid-cols-[3rem_1fr] gap-x-4 border-t border-white/20 py-7 last:border-b sm:grid-cols-[4rem_1fr_1.2fr] sm:gap-x-6"
+                className="grid gap-2 border-t border-foil-2 py-6 last:border-b sm:grid-cols-[1fr_1.3fr] sm:gap-x-8 sm:py-7"
               >
-                <span className="tabular pt-1 font-display text-[0.95rem] font-bold text-blush">{String(i + 1).padStart(2, "0")}</span>
-                <h3 className="display text-d4">{r.t}</h3>
-                <p className="col-start-2 mt-2 text-[1rem] leading-relaxed text-white/75 sm:col-start-3 sm:mt-0">{r.d}</p>
+                                <h3 className="display text-d4">{r.t}</h3>
+                <p className="text-[1rem] leading-relaxed text-ink-soft">{r.d}</p>
               </li>
             ))}
-          </ol>
+          </ul>
         </div>
       </div>
     </section>

@@ -4,11 +4,10 @@ import { Logo } from "@/components/ui/Logo";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, ChevronRight } from "lucide-react";
 import { gsap } from "gsap";
 import { nav, site, type NavGroup } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
-import { DanceText, danceHandlers } from "@/components/ui/dance";
 
 // Plain text links; colour follows the hero until the bar turns solid (see .nav-link in globals.css).
 const tab =
@@ -210,7 +209,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="pointer-events-auto hidden xl:block">
-            <ButtonLink href="/contact-us/" tone="crimson" className="!min-h-11">
+            <ButtonLink href="/contact-us/" tone="crimson" className="header-cta !min-h-11">
               Contact us
             </ButtonLink>
           </div>
@@ -240,7 +239,7 @@ export function SiteHeader() {
         }`}
       />
 
-      {/* Phone and tablet menu: a rounded crimson panel with tonal contours, big dancing tabs, then the quieter links */}
+      {/* Phone and tablet menu: a plain white sheet with a ruled list of pages, products and contact. */}
       <div
         id="mobile-nav"
         role="dialog"
@@ -248,65 +247,58 @@ export function SiteHeader() {
         aria-label="Site menu"
         ref={sheetRef}
         data-lenis-prevent
-        className={`fixed inset-2 sm:inset-3 md:inset-[var(--frame)] z-[60] flex flex-col justify-between overflow-y-auto overflow-x-clip rounded-[1.75rem] sm:rounded-[var(--radius-2xl)] bg-crimson text-white shadow-2xl transition-[opacity,translate,visibility] duration-500 ease-out-expo xl:hidden ${
-          sheet ? "visible translate-y-0 opacity-100" : "invisible -translate-y-5 opacity-0"
+        className={`fixed inset-0 z-[60] flex flex-col overflow-y-auto overscroll-contain bg-white text-ink transition-[opacity,visibility] duration-300 ease-out xl:hidden ${
+          sheet ? "visible opacity-100" : "invisible opacity-0"
         }`}
       >
-        <svg aria-hidden viewBox="0 0 800 1200" preserveAspectRatio="xMaxYMax slice" className="pointer-events-none absolute inset-0 h-full w-full">
-          <path d="M0 0 H380 C 320 120, 200 170, 110 150 S 0 190, 0 280 Z" fill="#e01810" />
-          <path d="M260 1200 C 280 990, 410 900, 520 760 S 700 520, 800 470 V1200 Z" fill="#dc0a05" />
-          <path d="M410 1200 C 430 1040, 550 980, 630 880 S 760 720, 800 700 V1200 Z" fill="#b80000" />
-          <path d="M560 1200 C 580 1100, 660 1060, 720 1000 S 790 940, 800 930 V1200 Z" fill="#a10000" />
-        </svg>
-
-        <div className="relative z-10 flex h-[var(--header-h)] shrink-0 items-center justify-between px-[calc(var(--gutter)-var(--frame))] pt-[var(--frame)]">
+        <div className="shell flex h-[var(--header-h)] shrink-0 items-center justify-between border-b border-foil-2">
           <Link href="/" onClick={() => setSheet(false)} aria-label={`${site.name} home`} className="flex min-h-11 items-center">
-            <Logo tone="white" className="h-8 w-[195px]" />
+            <Logo className="h-8 w-[195px]" />
           </Link>
           <button
             type="button"
             data-sheet-close
             onClick={() => setSheet(false)}
             aria-label="Close menu"
-            className="group/menu grid size-12 place-items-center rounded-full bg-white text-ink shadow-sm transition-[scale] duration-150 ease-out active:scale-[0.94]"
+            className="group/menu grid size-12 place-items-center rounded-full bg-foil text-ink transition-[scale] duration-150 ease-out active:scale-[0.94]"
           >
             <MenuIcon open />
           </button>
         </div>
 
-        <nav aria-label="Menu" className="relative z-10 flex flex-1 flex-col justify-center gap-4 sm:gap-6 px-[calc(var(--gutter)-var(--frame))] py-2 sm:py-3">
-          <ul className="flex flex-col items-start gap-2">
+        <nav aria-label="Menu" className="shell flex-1 pb-8 pt-2">
+          <ul>
             {BIG.map((l) => {
               const here = pathname === l.href;
               return (
-                <li key={l.href} data-sheet-tab>
+                <li key={l.href} data-sheet-tab className="border-b border-foil-2">
                   <Link
                     href={l.href}
                     onClick={() => setSheet(false)}
                     aria-current={here ? "page" : undefined}
-                    className={`display inline-flex h-11 items-center rounded-full px-4 text-[1.3rem] sm:h-[3.6rem] sm:px-6 sm:text-[2.1rem] transition-[scale,background-color] duration-150 ease-out active:scale-[0.96] ${
-                      here ? "bg-wine text-white" : "bg-white text-ink hover:bg-crimson-wash"
+                    className={`flex min-h-[3.75rem] items-center justify-between gap-4 font-display text-[1.375rem] font-bold tracking-tight transition-colors active:bg-foil sm:min-h-[4.25rem] sm:text-[1.625rem] ${
+                      here ? "text-crimson" : "text-ink hover:text-crimson"
                     }`}
-                    {...danceHandlers}
                   >
-                    <DanceText text={l.label} />
+                    {l.label}
+                    <ChevronRight aria-hidden className="size-5 shrink-0 text-steel" strokeWidth={2} />
                   </Link>
                 </li>
               );
             })}
           </ul>
 
-          <div className="grid gap-2 sm:grid-cols-2 sm:gap-5">
+          <div className="mt-8 grid gap-8 sm:grid-cols-2">
             {SMALL.map((g) => (
-              <div key={g.title} data-sheet-fade className={g.title === "Products" ? "hidden md:block" : ""}>
-                <p className="hand  text-note text-blush">{g.title}</p>
-                <ul className="mt-1 flex flex-wrap gap-x-5">
+              <div key={g.title} data-sheet-fade>
+                <p className="eyebrow text-crimson">{g.title}</p>
+                <ul className="mt-3 grid grid-cols-2 gap-x-4">
                   {g.links.map((l) => (
                     <li key={l.href}>
                       <Link
                         href={l.href}
                         onClick={() => setSheet(false)}
-                        className="inline-flex min-h-9 sm:min-h-11 items-center text-[0.92rem] sm:text-base font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
+                        className="flex min-h-11 items-center text-[1rem] font-medium text-ink-soft transition-colors hover:text-crimson"
                       >
                         {l.label}
                       </Link>
@@ -318,32 +310,34 @@ export function SiteHeader() {
           </div>
         </nav>
 
-        <div data-sheet-fade className="relative z-10 flex flex-wrap items-center gap-3 px-[calc(var(--gutter)-var(--frame))] pb-4 pt-1">
-          <ButtonLink href="/contact-us/" tone="white" onClick={() => setSheet(false)}>
-            Contact us
-          </ButtonLink>
-          <a
-            href={site.social.linkedin}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Aditya Flexipack on LinkedIn"
-            className="grid size-11 sm:size-12 place-items-center rounded-full bg-wine text-white transition-[scale] duration-150 active:scale-[0.94]"
-          >
-            <svg aria-hidden className="size-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.89 0-1.61.72-1.61 1.61 0 .89.72 1.61 1.61 1.61.89 0 1.61-.72 1.61-1.61 0-.89-.72-1.61-1.61-1.61Z" />
-            </svg>
-          </a>
-          <a
-            href={site.social.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label="Aditya Flexipack on Facebook"
-            className="grid size-11 sm:size-12 place-items-center rounded-full bg-wine text-white transition-[scale] duration-150 active:scale-[0.94]"
-          >
-            <svg aria-hidden className="size-5" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
-            </svg>
-          </a>
+        <div data-sheet-fade className="sticky bottom-0 border-t border-foil-2 bg-white">
+          <div className="shell flex items-center gap-3 py-4 pb-[max(1rem,env(safe-area-inset-bottom))]">
+            <ButtonLink href="/contact-us/" tone="crimson" onClick={() => setSheet(false)} className="flex-1">
+              Contact us
+            </ButtonLink>
+            <a
+              href={site.social.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Aditya Flexipack on LinkedIn"
+              className="grid size-12 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-foil text-ink transition-colors hover:bg-foil-2"
+            >
+              <svg aria-hidden className="size-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45c-.89 0-1.61.72-1.61 1.61 0 .89.72 1.61 1.61 1.61.89 0 1.61-.72 1.61-1.61 0-.89-.72-1.61-1.61-1.61Z" />
+              </svg>
+            </a>
+            <a
+              href={site.social.facebook}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Aditya Flexipack on Facebook"
+              className="grid size-12 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-foil text-ink transition-colors hover:bg-foil-2"
+            >
+              <svg aria-hidden className="size-5" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15H8v-3h2V9.5C10 7.57 11.57 6 13.5 6H16v3h-2c-.55 0-1 .45-1 1v2h3v3h-3v6.95c5.05-.5 9-4.76 9-9.95z" />
+              </svg>
+            </a>
+          </div>
         </div>
       </div>
     </>
