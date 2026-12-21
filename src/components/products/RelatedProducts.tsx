@@ -28,7 +28,7 @@ export function RelatedProducts({ current }: { current: ProductSlug }) {
                 <li key={p.slug}>
                   <Link
                     href={`/products/${p.slug}/`}
-                    className={`group flex h-full flex-col rounded-[var(--radius-lg)] p-2 transition-[translate,rotate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5 hover:-rotate-1 ${bg}`}
+                    className={`group flex h-full flex-col rounded-[var(--radius-lg)] p-2 transition-[translate,rotate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5  ${bg}`}
                   >
                     <span className="relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-md)]">
                       <Image src={m.cover.src} alt="" fill sizes="(min-width: 1024px) 18vw, 46vw" className="object-cover transition-transform duration-700 group-hover:scale-105" />

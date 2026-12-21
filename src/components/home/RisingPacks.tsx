@@ -149,7 +149,7 @@ export function RisingPacks() {
         </h2>
 
         {/* The headline set on a continuous wave, slanting lower on the left */}
-        <div className="relative block w-[104%] -ml-[2%] overflow-visible origin-right -rotate-[1.5deg] -translate-y-3 sm:-translate-y-5 lg:-translate-y-6">
+        <div className="relative block w-[104%] -ml-[2%] overflow-visible origin-right  -translate-y-3 sm:-translate-y-5 lg:-translate-y-6">
           <svg
             aria-hidden
             viewBox="0 0 1600 260"
@@ -191,7 +191,7 @@ export function RisingPacks() {
 
         <div className="shell relative -mt-[1.5vw] lg:-mt-[1vw] grid items-center gap-8 lg:grid-cols-12 pb-6 sm:pb-8 lg:pb-12">
           <div className="relative z-10 pt-6 pb-2 sm:pt-8 sm:pb-4 lg:pt-0 lg:pb-0 lg:col-span-5">
-            <p className="hand -rotate-2 text-[clamp(2.1rem,3.2vw,2.75rem)] text-crimson">
+            <p className="hand  text-[clamp(2.1rem,3.2vw,2.75rem)] text-crimson">
               Quality is our identity
             </p>
             <p className="mt-3.5 max-w-[28rem] text-[clamp(1.15rem,1.4vw,1.35rem)] leading-relaxed text-ink">
@@ -213,7 +213,7 @@ export function RisingPacks() {
             <div data-scrub-back className="absolute inset-0 flex items-center justify-center pointer-events-none">
               <div
                 data-card-back
-                className="w-[min(50vw,18rem)] translate-x-[22%] -translate-y-[8%] rotate-[9deg] rounded-[var(--radius-xl)] bg-white p-2.5 shadow-xl transition-shadow duration-300 hover:shadow-2xl"
+                className="w-[min(50vw,18rem)] translate-x-[22%] -translate-y-[8%]  rounded-[var(--radius-xl)] bg-white p-2.5 shadow-xl transition-shadow duration-300 hover:shadow-2xl"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <div className="relative aspect-[1100/1456] overflow-hidden rounded-[var(--radius-lg)]">
@@ -230,7 +230,7 @@ export function RisingPacks() {
             <div data-scrub-front className="relative z-10 flex items-center justify-center pointer-events-none">
               <div
                 data-card-front
-                className="w-[min(53vw,20rem)] -translate-x-[14%] translate-y-[6%] -rotate-[6deg] rounded-[var(--radius-xl)] bg-white p-2.5 shadow-2xl transition-shadow duration-300 hover:shadow-3xl"
+                className="w-[min(53vw,20rem)] -translate-x-[14%] translate-y-[6%]  rounded-[var(--radius-xl)] bg-white p-2.5 shadow-2xl transition-shadow duration-300 hover:shadow-3xl"
                 style={{ transformStyle: "preserve-3d" }}
               >
                 <div className="relative aspect-[1100/1456] overflow-hidden rounded-[var(--radius-lg)]">

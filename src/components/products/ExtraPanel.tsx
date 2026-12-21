@@ -26,7 +26,7 @@ export function ExtraPanel({
               {title}
             </h2>
             {photo && (
-              <div className="group mt-10 hidden -rotate-[2deg] rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate] duration-500 ease-[var(--ease-back)] hover:rotate-0 lg:block">
+              <div className="group mt-10 hidden  rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate] duration-500 ease-[var(--ease-back)]  lg:block">
                 <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)]">
                   <Image src={photo.src} alt={photo.alt} fill sizes="34vw" className="object-cover" />
                 </div>

@@ -64,7 +64,7 @@ export function GalleryHero() {
             </h1>
           </div>
           <div className="span-side self-end">
-            <p data-hero-fade className="hand inline-block -rotate-2 text-note text-crimson">
+            <p data-hero-fade className="hand inline-block  text-note text-crimson">
               Capturing excellence
             </p>
             <p data-hero-fade className="mt-3 max-w-[26rem] text-lead text-ink-soft">

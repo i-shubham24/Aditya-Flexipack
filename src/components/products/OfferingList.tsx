@@ -1,4 +1,4 @@
-/** "Our offering": every item from the old page, numbered in proof-pen on silver cards. */
+/** "Our offering": every item from the old page, numbered on white cards. */
 export function OfferingList({ title, items, id = "offering-title" }: { title: string; items: string[]; id?: string }) {
   return (
     <section aria-labelledby={id} className="pt-[var(--frame)]">
@@ -11,10 +11,10 @@ export function OfferingList({ title, items, id = "offering-title" }: { title: s
             {items.map((item, i) => (
               <li
                 key={item}
-                className="group flex min-h-[5.5rem] items-center gap-5 rounded-[var(--radius-lg)] bg-white px-5 py-4 transition-[translate] duration-300 ease-[var(--ease-back)] hover:-translate-y-1"
+                className="group flex min-h-[5.5rem] items-center gap-5 rounded-[var(--radius-md)] bg-white px-5 py-4"
               >
-                <span aria-hidden className="hand w-9 shrink-0 text-center text-[2rem] text-crimson">
-                  {i + 1}
+                <span aria-hidden className="tabular w-8 shrink-0 font-display text-[0.95rem] font-bold text-crimson">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[1.12rem] font-semibold leading-snug text-ink">{item}</span>
               </li>

@@ -36,7 +36,7 @@ export function BinStack() {
     <div className="w-full max-w-[15rem] sm:max-w-[17rem] lg:ml-auto lg:max-w-[19rem]">
       <BinFace colour="crimson">
         <span className="flex min-h-[4.75rem] items-center rounded-[var(--radius-md)] bg-white px-4 py-3">
-          <span className="hand inline-block -rotate-2 text-note text-crimson">Vendor partnership</span>
+          <span className="hand inline-block  text-note text-crimson">Vendor partnership</span>
         </span>
       </BinFace>
       <BinFace colour="blush" className="mt-3">

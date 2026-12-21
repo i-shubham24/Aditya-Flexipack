@@ -90,7 +90,7 @@ export function Slitter() {
         <SectionHeader id="slitter-title" title="Product offerings" standfirst="Flexible, sustainable packaging in six product lines." />
 
         <div className="relative">
-          <p className="hand absolute -top-9 right-1 -rotate-2 text-note text-crimson sm:-top-11">one web, six products</p>
+          <p className="hand absolute -top-9 right-1  text-note text-crimson sm:-top-11">one web, six products</p>
         <ul
           ref={list}
           className="grid grid-cols-1 gap-[var(--lane-gap)] [--lane-gap:1rem] sm:grid-cols-3 sm:[--lane-gap:1.25rem] lg:[--lane-gap:clamp(1.25rem,1.8vw,1.5rem)] xl:grid-cols-6"

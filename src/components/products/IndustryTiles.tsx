@@ -25,8 +25,8 @@ export function IndustryTiles() {
                 <li
                   key={name}
                   className={`group rounded-[var(--radius-xl)] bg-white p-6 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5 lg:min-h-[15rem] ${
-                    i % 2 ? "lg:rotate-[1.5deg]" : "lg:-rotate-[1.5deg]"
-                  } lg:hover:rotate-0`}
+                    i % 2 ? "" : ""
+                  } `}
                 >
                   <span className="grid size-14 place-items-center rounded-[var(--radius-md)] bg-crimson text-white">
                     <Icon aria-hidden className="size-7" strokeWidth={1.8} />

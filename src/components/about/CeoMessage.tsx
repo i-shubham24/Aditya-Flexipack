@@ -12,7 +12,7 @@ export function CeoMessage() {
           <path d="M0 560 C 240 470, 420 660, 700 560 S 1040 420, 1200 500 V800 H0 Z" fill="#520912" />
         </svg>
         <figure className="shell relative">
-          <h2 id="ceo-title" className="hand -rotate-2 text-[2.4rem] text-blush">
+          <h2 id="ceo-title" className="hand  text-[2.4rem] text-blush">
             Message from our CEO
           </h2>
           <blockquote className="mt-6 max-w-[64rem]">

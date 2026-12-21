@@ -28,8 +28,8 @@ export function FilmIndex({ films }: { films: FilmLine[] }) {
               <li key={f.id}>
                 <a
                   href={`#${f.id}`}
-                  className={`group flex h-full flex-col rounded-[var(--radius-xl)] bg-white p-2 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5 md:hover:rotate-0 ${
-                    i === 1 ? "md:rotate-[1.5deg]" : "md:-rotate-[1.5deg]"
+                  className={`group flex h-full flex-col rounded-[var(--radius-xl)] bg-white p-2 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5  ${
+                    i === 1 ? "" : ""
                   }`}
                 >
                   <span className="relative block aspect-[16/10] overflow-hidden rounded-[var(--radius-lg)]">
@@ -69,7 +69,7 @@ export function FilmSection({ film, onWash }: { film: FilmLine; onWash: boolean 
           </div>
         </div>
         <div className="lg:col-span-5 lg:col-start-8">
-          <div className="group rotate-[2deg] rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate] duration-500 ease-[var(--ease-back)] hover:rotate-0">
+          <div className="group  rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate] duration-500 ease-[var(--ease-back)] ">
             <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)]">
               <Image src={photo.src} alt={photo.alt} fill sizes="(min-width: 1024px) 38vw, 92vw" className="object-cover" />
             </div>
@@ -83,8 +83,8 @@ export function FilmSection({ film, onWash }: { film: FilmLine; onWash: boolean 
           <ol className={`mt-6 grid gap-3 ${film.features ? "" : "sm:grid-cols-2"}`}>
             {film.offerings.map((o, i) => (
               <li key={o} className={`flex min-h-16 items-center gap-4 rounded-[var(--radius-lg)] px-5 py-3 ${tile}`}>
-                <span aria-hidden className="hand w-8 shrink-0 text-center text-[1.8rem] text-crimson">
-                  {i + 1}
+                <span aria-hidden className="tabular w-8 shrink-0 font-display text-[0.95rem] font-bold text-crimson">
+                  {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className="text-[1.06rem] font-semibold leading-snug text-ink">{o}</span>
               </li>
@@ -113,8 +113,8 @@ export function FilmSection({ film, onWash }: { film: FilmLine; onWash: boolean 
         {film.advantages.map((a, i) => (
           <li
             key={a.title}
-            className={`rounded-[var(--radius-xl)] p-7 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5 md:hover:rotate-0 ${
-              i === 1 ? "md:rotate-[1.5deg]" : "md:-rotate-[1.5deg]"
+            className={`rounded-[var(--radius-xl)] p-7 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-1.5  ${
+              i === 1 ? "" : ""
             } ${ADVANTAGE[i % ADVANTAGE.length].bg} ${ADVANTAGE[i % ADVANTAGE.length].ink}`}
           >
             <h4 className="display text-[1.9rem] leading-[1]">{a.title}</h4>

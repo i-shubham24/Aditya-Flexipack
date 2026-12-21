@@ -18,7 +18,7 @@ export function SupplyTags({ form = "#vendor-form" }: { form?: string }) {
 
   return (
     <div>
-      <p className="hand -rotate-2 text-[clamp(1.7rem,2.2vw,2.1rem)] text-blush">What we buy</p>
+      <p className="hand  text-[clamp(1.7rem,2.2vw,2.1rem)] text-blush">What we buy</p>
       <ul className="mt-4 flex flex-wrap gap-2.5">
         {VENDOR_PRODUCTS.map((p, i) => (
           <li key={p}>

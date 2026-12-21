@@ -24,7 +24,6 @@
 
   --font-display: var(--font-cabinet), "Arial Black", sans-serif;
   --font-sans: var(--font-general), system-ui, sans-serif;
-  --font-hand: var(--font-caveat), cursive;
 
   --radius-xs: 0.375rem;
   --radius-sm: 0.5rem;
@@ -129,10 +128,30 @@ select {
   text-wrap: balance;
 }
 
+/*
+  Section labels. Unlayered, so they win over any size or tilt utility still on the element: one quiet,
+  consistent label style across the site instead of handwritten notes.
+*/
+.eyebrow,
 .hand {
-  font-family: var(--font-hand);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 0.8125rem;
   font-weight: 600;
-  line-height: 1.05;
+  line-height: 1.3;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  rotate: none;
+  transform: none;
+}
+.eyebrow::before {
+  content: "";
+  width: 1.75rem;
+  height: 2px;
+  background: currentColor;
+  flex: none;
 }
 
 .shell {
@@ -211,85 +230,51 @@ select {
   display: none;
 }
 .loader {
-  animation: loader-out 1.05s 1.55s linear forwards;
+  animation: loader-out 0.35s 0.7s ease-out forwards;
 }
-.loader-field {
-  animation: loader-field 0.01s 1.55s linear forwards;
-}
-.loader-blob {
-  transform-box: fill-box;
-  animation: loader-blob 0.95s calc(1.55s + var(--i) * 0.07s) cubic-bezier(0.76, 0, 0.24, 1) forwards;
+.loader-blob,
+.loader-ring {
+  display: none;
 }
 .loader-af {
-  scale: 0;
-  animation:
-    loader-pop 0.65s 0.15s var(--ease-back) forwards,
-    loader-leave 0.32s 1.45s ease-in forwards;
-}
-.loader-ring {
   opacity: 0;
-  animation:
-    loader-ring-in 0.5s 0.45s ease-out forwards,
-    spin 9s linear infinite,
-    loader-leave 0.32s 1.42s ease-in forwards;
+  animation: loader-in 0.35s 0.05s ease-out forwards;
 }
 @keyframes loader-out {
-  0%, 94% { opacity: 1; }
-  100% { opacity: 0; visibility: hidden; }
+  to { opacity: 0; visibility: hidden; }
 }
-@keyframes loader-field {
-  to { opacity: 0; }
-}
-@keyframes loader-blob {
-  to { transform: rotate(var(--turn)) scale(0); }
-}
-@keyframes loader-pop {
-  from { scale: 0; rotate: -14deg; }
-  to { scale: 1; rotate: 0deg; }
-}
-@keyframes loader-ring-in {
-  from { opacity: 0; scale: 0.8; }
-  to { opacity: 1; scale: 1; }
+@keyframes loader-in {
+  to { opacity: 1; }
 }
 @keyframes loader-leave {
   from { opacity: 1; }
-  to { opacity: 0; scale: 0.6; }
+  to { opacity: 0; }
 }
 
-/* Later loads in the same session: the mark is already there and the field breaks up within half a second. */
+/* Later loads in the same session: a brief fade only. */
 [data-loader-short] .loader {
-  animation-delay: 0.42s;
-}
-[data-loader-short] .loader-field {
-  animation-delay: 0.42s;
-}
-[data-loader-short] .loader-blob {
-  animation-delay: calc(0.42s + var(--i) * 0.06s);
-  animation-duration: 0.8s;
+  animation-delay: 0.15s;
+  animation-duration: 0.25s;
 }
 [data-loader-short] .loader-af {
-  scale: 1;
-  animation: loader-leave 0.28s 0.12s ease-in forwards;
-}
-[data-loader-short] .loader-ring {
   opacity: 1;
-  animation: loader-leave 0.28s 0.1s ease-in forwards;
+  animation: none;
 }
 
-/* Between pages: a wine curtain with a wavy hem lifts off the page that just arrived. */
+/* Between pages: a brief fade from the brand colour. */
 .route-curtain {
   position: fixed;
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  animation: curtain-lift 0.9s 0.05s cubic-bezier(0.65, 0, 0.35, 1) both;
+  animation: curtain-lift 0.4s 0.05s ease-out both;
 }
 .route-curtain-mark {
   animation: loader-leave 0.3s 0.05s ease-in forwards;
 }
 @keyframes curtain-lift {
-  from { translate: 0 0; }
-  to { translate: 0 -130%; }
+  from { opacity: 1; }
+  to { opacity: 0; visibility: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   .route-curtain {
@@ -376,15 +361,15 @@ select {
 
 /* Industry cards: a photo card slapped down at a tilt whenever the active aisle changes */
 .pop-card {
-  rotate: var(--tilt, 0deg);
+  rotate: none;
 }
 @media (prefers-reduced-motion: no-preference) {
   .pop-card {
-    animation: pop-card 0.55s var(--ease-back) both;
+    animation: pop-card 0.5s var(--ease-out-expo) both;
   }
 }
 @keyframes pop-card {
-  from { opacity: 0; scale: 0.8; translate: 0 1.5rem; }
+  from { opacity: 0; translate: 0 1rem; }
   to { opacity: 1; scale: 1; translate: 0 0; }
 }
 
@@ -397,4 +382,20 @@ select {
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
   }
+}
+
+/* Header links: ink by default, white while the bar is still transparent over a dark hero. */
+.nav-link {
+  color: var(--color-ink);
+}
+.nav-link:hover {
+  color: var(--color-crimson);
+}
+html[data-hero-tone="dark"] header:not([data-solid]) .nav-link,
+html:not([data-hero-tone]) body:has([data-hero="dark"]) header:not([data-solid]) .nav-link {
+  color: #fff;
+}
+html[data-hero-tone="dark"] header:not([data-solid]) .nav-link:hover,
+html:not([data-hero-tone]) body:has([data-hero="dark"]) header:not([data-solid]) .nav-link:hover {
+  color: rgb(255 255 255 / 0.75);
 }

@@ -135,7 +135,7 @@ export function PolybagsCentrepiece() {
               <path d="M0 130C110 50 230 210 360 140S530 50 600 100V400H0Z" fill="#ffd2cb" />
             </svg>
 
-            <p aria-hidden className="hand absolute left-5 top-8 -rotate-2 text-note text-crimson sm:left-8">
+            <p aria-hidden className="hand absolute left-5 top-8  text-note text-crimson sm:left-8">
               3-side seal
             </p>
 

@@ -27,7 +27,7 @@ export function ReasonGrid({ id, title, note, reasons }: { id: string; title: st
             <h2 id={id} data-reveal className="display text-[clamp(2.6rem,5.6vw,5.6rem)] text-wine">
               {title}
             </h2>
-            <p data-reveal className="hand mt-3 inline-block -rotate-2 text-[2rem] text-crimson">
+            <p data-reveal className="hand mt-3 inline-block  text-[2rem] text-crimson">
               {note}
             </p>
           </div>

@@ -27,7 +27,7 @@ export function SplitRow({
       <div className="shell grid items-center gap-10 lg:grid-cols-12 lg:gap-6">
         <div className={`lg:col-span-5 ${flip ? "lg:order-2 lg:col-start-8" : ""}`}>
           <Heading className="display text-[clamp(2.3rem,4.4vw,4.4rem)] text-ink">{title}</Heading>
-          {note && <p className="hand mt-3 inline-block -rotate-2 text-[1.9rem] text-crimson">{note}</p>}
+          {note && <p className="hand mt-3 inline-block  text-[1.9rem] text-crimson">{note}</p>}
           <div className="mt-5 space-y-4 text-[1.08rem] leading-relaxed text-ink-soft">{children}</div>
         </div>
         <div className={`lg:col-span-6 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-7"}`}>

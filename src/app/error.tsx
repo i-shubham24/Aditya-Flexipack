@@ -13,7 +13,7 @@ export default function Error({ error, retry }: { error: unknown; retry: () => v
     <section aria-labelledby="error-title" className="pt-[calc(var(--header-h)+var(--frame))]">
       <div className="panel bg-crimson-wash py-[var(--section-y)]">
         <div className="shell max-w-[48rem] text-center">
-          <p className="hand -rotate-2 text-[2rem] text-crimson">A misprint on our side</p>
+          <p className="hand  text-[2rem] text-crimson">A misprint on our side</p>
           <h1 id="error-title" className="display mt-2 text-[clamp(2.6rem,6vw,5rem)] text-wine">
             This page did not load properly
           </h1>

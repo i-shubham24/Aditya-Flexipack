@@ -87,7 +87,7 @@ export function PageHero({
               ))}
             </h1>
             {note && (
-              <p data-hero-fade className={`hand mt-3 inline-block -rotate-2 text-[clamp(1.6rem,2.2vw,2.2rem)] ${t.note}`}>
+              <p data-hero-fade className={`hand mt-3 inline-block  text-[clamp(1.6rem,2.2vw,2.2rem)] ${t.note}`}>
                 {note}
               </p>
             )}
@@ -106,13 +106,13 @@ export function PageHero({
           {!centred && (
             <div className="relative mx-auto mt-6 w-[min(70vw,22rem)] lg:col-span-5 lg:mt-0 lg:w-full lg:max-w-[26rem]">
               {photos[1] && (
-                <div data-photo className="absolute inset-0 translate-x-[26%] translate-y-[-8%] rotate-[8deg] rounded-[var(--radius-lg)] bg-white p-2">
+                <div data-photo className="absolute inset-0 translate-x-[26%] translate-y-[-8%]  rounded-[var(--radius-lg)] bg-white p-2">
                   <div className="relative h-full overflow-hidden rounded-[var(--radius-md)]">
                     <Image src={photos[1].src} alt={photos[1].alt} fill sizes="26rem" className="object-cover" />
                   </div>
                 </div>
               )}
-              <div data-photo className="relative -rotate-[4deg] rounded-[var(--radius-lg)] bg-white p-2">
+              <div data-photo className="relative  rounded-[var(--radius-lg)] bg-white p-2">
                 <div className="relative aspect-[4/5] overflow-hidden rounded-[var(--radius-md)]">
                   <Image src={photos[0].src} alt={photos[0].alt} fill priority sizes="(min-width: 1024px) 26rem, 70vw" className="object-cover" />
                 </div>

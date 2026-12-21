@@ -29,7 +29,7 @@ export function PackIndex() {
             <h2 id="packs-title" className="display text-[clamp(2.6rem,5.4vw,5.2rem)] text-ink lg:col-span-7">
               Packaging, from our plant to yours
             </h2>
-            <p className="hand -rotate-2 text-[2rem] text-crimson lg:col-span-5">Thirteen kinds of pack, one campus</p>
+            <p className="hand  text-[2rem] text-crimson lg:col-span-5">Thirteen kinds of pack, one campus</p>
           </div>
           <ul className="mt-12 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {PACKS.map(({ icon: Icon, name, items }) => (

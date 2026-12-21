@@ -162,7 +162,7 @@ export default function TermsPage() {
       <DocHero
         tone="wash"
         title="Terms and conditions"
-        intro={<p className="hand inline-block -rotate-2 text-note text-crimson">Governed by the laws of India</p>}
+        intro={<p className="hand inline-block  text-note text-crimson">Governed by the laws of India</p>}
       />
 
       <section aria-labelledby="terms-summary" className="panel relative bg-foil py-[var(--section-y)]">

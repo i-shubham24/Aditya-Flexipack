@@ -2,7 +2,6 @@
 
 import { Droplets, Factory, Recycle, Sun } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
-import { ProofMark } from "@/components/ui/ProofMark";
 
 const INITIATIVES = [
   {
@@ -43,9 +42,7 @@ export function Loop() {
           <div className="lg:col-span-5">
             <h2 id="loop-title" className="display text-[clamp(2.6rem,5.6vw,6rem)] text-ink">
               Engineering a{" "}
-              <ProofMark>
-                <span className="text-crimson">circular</span>
-              </ProofMark>{" "}
+              <span className="text-crimson">circular</span>{" "}
               economy
             </h2>
             <p className="mt-6 max-w-[32rem] text-[1.1rem] leading-relaxed text-ink">

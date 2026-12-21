@@ -162,7 +162,7 @@ export function Aisles() {
             <div className="relative col-span-5 col-start-8 grid h-[72%] place-items-center">
               {AISLES.map((a, i) => (
                 <div key={a.name} data-photo-card={i} className={`absolute inset-0 grid place-items-center ${i ? "invisible" : ""}`}>
-                  <PhotoCard a={a} tilt={i % 2 ? "rotate-[3deg]" : "-rotate-[3deg]"} />
+                  <PhotoCard a={a} tilt={i % 2 ? "" : ""} />
                 </div>
               ))}
             </div>
@@ -182,7 +182,7 @@ export function Aisles() {
               <div>
                 <AisleCopy a={a} />
               </div>
-              <PhotoCard a={a} tilt={i % 2 ? "rotate-[2deg]" : "-rotate-[2deg]"} />
+              <PhotoCard a={a} tilt={i % 2 ? "" : ""} />
             </li>
           ))}
         </ul>

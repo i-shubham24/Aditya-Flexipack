@@ -112,7 +112,7 @@ export function ContactHero() {
                 <span className="display tabular text-[clamp(2.4rem,4.4vw,3.6rem)]">
                   <span data-km>15</span> km
                 </span>
-                <span className="hand mt-1 block -rotate-2 text-note text-blush">on the Kolkata to Delhi highway</span>
+                <span className="hand mt-1 block  text-note text-blush">on the Kolkata to Delhi highway</span>
               </p>
             </div>
             <figcaption className="sr-only">Our plant is about 15 km from Kanpur, on the Kolkata to Delhi highway.</figcaption>

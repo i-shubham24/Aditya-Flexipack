@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Caveat } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
@@ -28,7 +27,6 @@ const general = localFont({
     { path: "../fonts/GeneralSans-600.woff2", weight: "600" },
   ],
 });
-const caveat = Caveat({ variable: "--font-caveat", subsets: ["latin"], weight: ["600"], display: "swap" });
 
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
@@ -210,7 +208,7 @@ const NO_LOADER = `try{history.scrollRestoration="manual";scrollTo(0,0)}catch(e)
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-IN" className={`${cabinet.variable} ${general.variable} ${caveat.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${cabinet.variable} ${general.variable}`} suppressHydrationWarning>
       <body>
         <script dangerouslySetInnerHTML={{ __html: NO_LOADER }} />
         <a

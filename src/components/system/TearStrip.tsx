@@ -31,7 +31,7 @@ export function TearStrip({ from, tone }: { from: string; tone?: Tone }) {
                 <span className="sr-only">Next page: </span>
                 {next.title}
               </h2>
-              <span aria-hidden className="hand inline-block -rotate-2 text-note text-crimson">
+              <span aria-hidden className="hand inline-block  text-note text-crimson">
                 next page
               </span>
             </div>

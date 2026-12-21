@@ -78,7 +78,7 @@ export function OfferingsHero({
               {title}
             </h1>
             {note && (
-              <p data-hero-fade className={`hand inline-block -rotate-2 text-note ${t.note}`}>
+              <p data-hero-fade className={`hand inline-block  text-note ${t.note}`}>
                 {note}
               </p>
             )}

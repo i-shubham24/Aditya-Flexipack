@@ -117,7 +117,7 @@ export function CompanyHero({
               />
             </svg>
             {note && (
-              <figcaption data-hero-fade className={`hand mt-3 inline-block -rotate-2 text-note ${t.note}`}>
+              <figcaption data-hero-fade className={`hand mt-3 inline-block  text-note ${t.note}`}>
                 {note}
               </figcaption>
             )}

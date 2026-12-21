@@ -11,14 +11,7 @@ import { products } from "@/content/products";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const CARD = [
-  { bg: "bg-crimson", ink: "text-white", sub: "text-white/85" },
-  { bg: "bg-foil", ink: "text-ink", sub: "text-ink-soft" },
-  { bg: "bg-wine", ink: "text-white", sub: "text-white/80" },
-  { bg: "bg-blush", ink: "text-ink", sub: "text-ink/75" },
-  { bg: "bg-ink", ink: "text-white", sub: "text-white/75" },
-  { bg: "bg-crimson-deep", ink: "text-white", sub: "text-white/85" },
-];
+const CARD = [{ bg: "bg-foil", ink: "text-ink", sub: "text-ink-soft" }];
 
 export function ProductCarousel() {
   const root = useRef<HTMLElement>(null);
@@ -77,16 +70,6 @@ export function ProductCarousel() {
           ease: "power3.out",
         })
           .from(
-            "[data-hand-note]",
-            {
-              scale: 0.8,
-              rotate: -20,
-              duration: 0.6,
-              ease: "back.out(2)",
-            },
-            "-=0.4",
-          )
-          .from(
             "[data-card-item]",
             {
               y: 40,
@@ -105,13 +88,6 @@ export function ProductCarousel() {
   return (
     <section ref={root} aria-labelledby="products-title" className="py-[var(--section-y)] overflow-hidden">
       <div data-carousel-header className="shell relative text-center">
-        <p
-          data-hand-note
-          aria-hidden
-          className="hand absolute left-[var(--gutter)] top-0 hidden max-w-[11rem] -rotate-[8deg] text-left text-[1.7rem] text-crimson lg:block"
-        >
-          All made under one roof in Kanpur
-        </p>
         <h2 id="products-title" className="display text-[clamp(2.8rem,6vw,5.8rem)]">
           Our products
         </h2>
@@ -165,7 +141,7 @@ export function ProductCarousel() {
             >
               <Link
                 href={`/products/${p.slug}/`}
-                className={`group flex h-full flex-col rounded-[var(--radius-xl)] p-3 transition-all duration-500 ease-[var(--ease-back)] hover:-translate-y-2 hover:-rotate-1 hover:shadow-xl ${c.bg}`}
+                className={`group flex h-full flex-col rounded-[var(--radius-lg)] p-3 transition-colors duration-300 hover:bg-foil-2 ${c.bg}`}
               >
                 <span className="relative block aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)]">
                   <Image
@@ -177,9 +153,9 @@ export function ProductCarousel() {
                   />
                 </span>
                 <span className="flex flex-1 flex-col px-3 pb-3 pt-5">
-                  <span className={`display text-[2.2rem] ${c.ink}`}>{p.name}</span>
+                  <span className={`display text-d4 ${c.ink} group-hover:text-crimson transition-colors`}>{p.name}</span>
                   <span className={`mt-2 text-[0.98rem] leading-snug ${c.sub}`}>{p.summary}</span>
-                  <span className={`mt-auto flex items-center gap-2 pt-5 font-semibold ${c.ink}`}>
+                  <span className="mt-auto flex items-center gap-2 pt-5 font-semibold text-crimson">
                     See {p.name.toLowerCase()}
                     <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1.5" />
                   </span>

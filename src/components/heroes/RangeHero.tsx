@@ -110,7 +110,7 @@ export function RangeHero({
               </h1>
             </div>
             {note && (
-              <p data-hero-fade className={`hand mt-3 inline-block -rotate-2 text-note ${t.note}`}>
+              <p data-hero-fade className={`hand mt-3 inline-block  text-note ${t.note}`}>
                 {note}
               </p>
             )}

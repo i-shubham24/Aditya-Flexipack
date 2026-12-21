@@ -1,11 +1,7 @@
 import type { Feature } from "@/content/products";
 
 const LOOKS = [
-  { bg: "bg-crimson", ink: "text-white", tilt: "md:-rotate-[2deg]" },
-  { bg: "bg-wine", ink: "text-white", tilt: "md:rotate-[1.5deg]" },
-  { bg: "bg-foil-2", ink: "text-ink", tilt: "md:-rotate-[1deg]" },
-  { bg: "bg-ink", ink: "text-white", tilt: "md:rotate-[2deg]" },
-  { bg: "bg-blush", ink: "text-wine", tilt: "md:-rotate-[1.5deg]" },
+  { bg: "bg-foil", ink: "text-ink", tilt: "" },
 ];
 
 /** Feature cards dealt in the logo palette; each squares up and lifts when pointed at. */
@@ -17,7 +13,7 @@ export function SolutionCards({ title, items, note }: { title: string; items: Fe
           <h2 id="solutions-title" className="display text-[clamp(2.6rem,5.4vw,5.2rem)] text-ink lg:col-span-8">
             {title}
           </h2>
-          {note && <p className="hand -rotate-2 text-[2rem] text-crimson lg:col-span-4">{note}</p>}
+          {note && <p className="hand  text-[2rem] text-crimson lg:col-span-4">{note}</p>}
         </div>
         <ul className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((f, i) => {
@@ -25,9 +21,9 @@ export function SolutionCards({ title, items, note }: { title: string; items: Fe
             return (
               <li
                 key={f.title}
-                className={`flex min-h-[14rem] flex-col rounded-[var(--radius-xl)] p-7 transition-[rotate,translate,scale] duration-500 ease-[var(--ease-back)] hover:-translate-y-2 hover:scale-[1.03] md:hover:rotate-0 ${look.tilt} ${look.bg} ${look.ink}`}
+                className={`flex min-h-[14rem] flex-col rounded-[var(--radius-lg)] border-t-2 border-crimson p-7 ${look.tilt} ${look.bg} ${look.ink}`}
               >
-                <span aria-hidden className="hand text-[1.8rem] opacity-80">
+                <span aria-hidden className="tabular font-display text-[0.95rem] font-bold text-crimson">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <h3 className="display mt-auto pt-8 text-[clamp(1.7rem,2.2vw,2.1rem)] leading-[1]">{f.title}</h3>

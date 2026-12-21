@@ -11,20 +11,11 @@ import { Count } from "@/components/products/Count";
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
- * Band fills, top to bottom, with the text colours that pass contrast on each. The two white layers of the
- * spec are foil here because the Lay-up sits on the white sheet, where a white band would lose its edges.
+ * Two quiet silver tones alternate so each layer reads as its own band without turning the list into a colour chart.
  */
 const FILLS = [
-  { bg: "bg-crimson", ink: "text-white", sub: "text-white/90" },
-  { bg: "bg-foil", ink: "text-ink", sub: "text-ink-soft" },
-  { bg: "bg-wine", ink: "text-white", sub: "text-white/85" },
-  { bg: "bg-foil-2", ink: "text-ink", sub: "text-ink-soft" },
-  { bg: "bg-crimson-deep", ink: "text-white", sub: "text-white/90" },
-  { bg: "bg-blush", ink: "text-wine", sub: "text-wine" },
-  { bg: "bg-ink", ink: "text-white", sub: "text-white/80" },
-  { bg: "bg-foil", ink: "text-ink", sub: "text-ink-soft" },
-  { bg: "bg-crimson-wash", ink: "text-wine", sub: "text-ink-soft" },
-  { bg: "bg-foil-3", ink: "text-ink", sub: "text-ink" },
+  { bg: "bg-foil border-b border-white", ink: "text-ink", sub: "text-ink-soft" },
+  { bg: "bg-foil-2/70 border-b border-white", ink: "text-ink", sub: "text-ink-soft" },
 ] as const;
 
 /**
@@ -90,7 +81,7 @@ export function LaminatesCentrepiece() {
                 data-band
                 className={`grid min-h-[5.5rem] items-center gap-x-[clamp(1.25rem,1.8vw,1.5rem)] gap-y-1.5 px-5 py-4 sm:px-7 lg:grid-cols-12 ${edge} ${f.bg}`}
               >
-                <h3 className={`display text-d3 lg:col-span-5 ${f.ink}`}>{name}</h3>
+                <h3 className={`display text-d4 lg:col-span-5 ${f.ink}`}>{name}</h3>
                 {lines[i] && <p className={`leading-snug lg:col-span-6 lg:col-start-7 ${f.sub}`}>{lines[i]}</p>}
               </li>
             );

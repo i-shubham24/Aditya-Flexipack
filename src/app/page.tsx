@@ -8,7 +8,6 @@ import { Credentials } from "@/components/home/Credentials";
 import { Loop } from "@/components/home/Loop";
 import { Faq } from "@/components/home/Faq";
 import { Shelf } from "@/components/home/Shelf";
-import { TapeBands } from "@/components/home/TapeBands";
 import { RisingPacks } from "@/components/home/RisingPacks";
 
 export default function Home() {
@@ -20,7 +19,6 @@ export default function Home() {
       <WebPath />
       <IndustryList />
       <WhyUs />
-      <TapeBands />
       <Credentials />
       <Loop />
       <Faq />

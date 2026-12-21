@@ -55,8 +55,8 @@ export function Initiatives() {
                 </div>
                 <div className={`lg:col-span-5 ${flip ? "lg:order-1 lg:col-start-1" : "lg:col-start-8"}`}>
                   <div
-                    className={`group flex aspect-[5/3] flex-col justify-between rounded-[var(--radius-2xl)] p-7 transition-[rotate] duration-500 ease-[var(--ease-back)] hover:rotate-0 sm:p-9 ${tile} ${
-                      flip ? "rotate-[2deg]" : "-rotate-[2deg]"
+                    className={`group flex aspect-[5/3] flex-col justify-between rounded-[var(--radius-2xl)] p-7 transition-[rotate] duration-500 ease-[var(--ease-back)]  sm:p-9 ${tile} ${
+                      flip ? "" : ""
                     }`}
                   >
                     <Icon className="size-12 transition-[rotate] duration-700 ease-[var(--ease-back)] group-hover:rotate-[24deg]" strokeWidth={1.6} aria-hidden />

@@ -20,16 +20,6 @@ const PRINTS = [
   { src: "/media/awards/up-export-award.webp", alt: "Uttar Pradesh export award for plastic products", w: 1600, h: 1204, caption: "Highest export in plastics, Uttar Pradesh" },
 ];
 
-// Where each print lies when it lands on the table, before it is squared up.
-const SCATTER = [
-  { x: 9, y: 45, r: -10 },
-  { x: -5, y: -30, r: 8 },
-  { x: 10, y: 22, r: -5 },
-  { x: -12, y: 50, r: 11 },
-  { x: 6, y: -40, r: -8 },
-  { x: -9, y: 18, r: 6 },
-];
-
 export function Credentials() {
   const root = useRef<HTMLElement>(null);
 
@@ -52,19 +42,13 @@ export function Credentials() {
       });
 
       mm.add("(prefers-reduced-motion: no-preference) and (min-width: 768px)", () => {
-        gsap.utils.toArray<HTMLElement>("[data-print]").forEach((el, i) => {
-          const s = SCATTER[i % SCATTER.length];
-          gsap.fromTo(
-            el,
-            { xPercent: s.x, yPercent: s.y, rotation: s.r },
-            {
-              xPercent: 0,
-              yPercent: 0,
-              rotation: 0,
-              ease: "none",
-              scrollTrigger: { trigger: "[data-table]", start: "top 95%", end: "center 55%", scrub: 0.8 },
-            },
-          );
+        gsap.from("[data-print]", {
+          y: 20,
+          autoAlpha: 0,
+          duration: 0.6,
+          stagger: 0.06,
+          ease: "power2.out",
+          scrollTrigger: { trigger: "[data-table]", start: "top 85%", once: true },
         });
       });
 
@@ -104,7 +88,7 @@ export function Credentials() {
               {certificates.map((c) => (
                 <li
                   key={c.name}
-                  className="grid place-items-center rounded-[var(--radius-lg)] bg-paper p-2 sm:p-3 transition-transform duration-300 hover:scale-105 hover:shadow-md cursor-default"
+                  className="grid place-items-center rounded-[var(--radius-lg)] bg-paper p-2 sm:p-3 transition-transform duration-300 "
                 >
                   <Image src={c.mark} alt={c.name} width={120} height={120} className="size-12 object-contain sm:size-20" />
                 </li>
@@ -121,7 +105,7 @@ export function Credentials() {
           </div>
         </div>
 
-        {/* The light table: real award photographs, squared up as they slide in */}
+        {/* The light table: real award photographs, in a straight row */}
         <div data-table className="shell mt-16 lg:mt-24">
           <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 xl:grid-cols-6">
             {PRINTS.map((p) => (

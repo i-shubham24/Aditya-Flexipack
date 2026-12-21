@@ -71,7 +71,7 @@ export function PartnerSteps({
           <h2 id={id} className="display text-[clamp(2.6rem,5.6vw,5.6rem)] text-ink">
             {title}
           </h2>
-          <p className="hand mt-3 inline-block -rotate-2 text-[2rem] text-crimson">{note}</p>
+          <p className="hand mt-3 inline-block  text-[2rem] text-crimson">{note}</p>
         </div>
         <p className="text-[1.08rem] leading-relaxed text-ink-soft lg:col-span-5">{intro}</p>
       </div>

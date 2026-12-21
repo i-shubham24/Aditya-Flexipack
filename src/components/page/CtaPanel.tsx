@@ -21,7 +21,7 @@ export function CtaPanel({
             <h2 id="cta-title" className="display text-[clamp(2.6rem,6vw,6rem)] text-ink">
               {title}
             </h2>
-            {note && <p className="hand mt-3 inline-block -rotate-2 text-[2rem] text-crimson">{note}</p>}
+            {note && <p className="hand mt-3 inline-block  text-[2rem] text-crimson">{note}</p>}
           </div>
           <div className="lg:col-span-5">
             <div className="max-w-[30rem] text-[1.1rem] leading-relaxed text-ink-soft">

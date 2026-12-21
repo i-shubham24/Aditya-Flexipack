@@ -12,7 +12,7 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export type Print = Award["photos"][number] & { caption: string };
 export type Entry = Pick<Award, "title" | "by" | "body"> & { prints: Print[] };
 
-const TILTS = ["-rotate-[5deg]", "rotate-[4deg]", "-rotate-[2deg]", "rotate-[6deg]"];
+const TILTS = ["", "", "", ""];
 const TABLES = { wash: "bg-crimson-wash", foil: "bg-foil", blush: "bg-blush", white: "bg-white" } as const;
 
 /**
@@ -63,7 +63,7 @@ export function AwardGroup({
         <h2 id={id} className="display text-[clamp(2.6rem,5.6vw,5.8rem)] text-ink lg:col-span-7">
           {title}
         </h2>
-        <p className="hand -rotate-2 text-[2rem] text-crimson lg:col-span-5">{note}</p>
+        <p className="hand  text-[2rem] text-crimson lg:col-span-5">{note}</p>
       </div>
 
       <ol className="mt-16 grid gap-16 lg:gap-24">
@@ -86,7 +86,7 @@ export function AwardGroup({
                       <li
                         key={p.src}
                         data-deal
-                        className={`relative bg-white p-2 pb-0 transition-[rotate,scale] duration-500 ease-[var(--ease-back)] hover:z-10 hover:rotate-0 hover:scale-[1.06] ${
+                        className={`relative bg-white p-2 pb-0 transition-[rotate,scale] duration-500 ease-[var(--ease-back)] hover:z-10  hover:scale-[1.06] ${
                           portrait ? "w-[min(40vw,12.5rem)]" : "w-[min(70vw,18rem)]"
                         } ${TILTS[(i + k) % TILTS.length]} ${e.prints.length > 1 ? "sm:-mx-3" : ""} rounded-[var(--radius-sm)]`}
                       >

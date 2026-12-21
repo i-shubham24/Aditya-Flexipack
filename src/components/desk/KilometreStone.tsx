@@ -61,7 +61,7 @@ export function KilometreStone() {
 
       <div aria-hidden className="absolute -inset-x-[200vw] bottom-[calc(var(--section-y)*-0.6)] z-10 h-[var(--verge)] bg-white" />
 
-      <p className="hand absolute bottom-[calc(var(--section-y)*-0.6+var(--verge)/2)] left-[calc(10rem+1rem)] z-20 max-w-[calc(100%-11rem)] translate-y-1/2 -rotate-2 text-note text-crimson sm:left-[calc(12rem+1.5rem)] sm:max-w-none lg:left-auto lg:right-full lg:mr-8 lg:whitespace-nowrap">
+      <p className="hand absolute bottom-[calc(var(--section-y)*-0.6+var(--verge)/2)] left-[calc(10rem+1rem)] z-20 max-w-[calc(100%-11rem)] translate-y-1/2  text-note text-crimson sm:left-[calc(12rem+1.5rem)] sm:max-w-none lg:left-auto lg:right-full lg:mr-8 lg:whitespace-nowrap">
         on the Kolkata to Delhi highway
       </p>
     </div>

@@ -10,16 +10,16 @@ import { nav, site, type NavGroup } from "@/content/site";
 import { ButtonLink } from "@/components/ui/Button";
 import { DanceText, danceHandlers } from "@/components/ui/dance";
 
-// Aardvark's nav tab: a soft rounded tab whose letters dance on hover.
+// Plain text links; colour follows the hero until the bar turns solid (see .nav-link in globals.css).
 const tab =
-  "flex h-11 items-center gap-1 rounded-[1.4rem] bg-white/90 px-4 text-[0.98rem] font-semibold text-ink backdrop-blur transition-[background-color,scale] duration-150 ease-out hover:bg-white active:scale-[0.96]";
+  "nav-link relative flex h-11 items-center gap-1 px-3.5 text-[0.95rem] font-medium transition-colors duration-200 after:absolute after:inset-x-3.5 after:bottom-1.5 after:h-px after:origin-left after:scale-x-0 after:bg-current after:transition-transform after:duration-300 after:ease-out-expo hover:after:scale-x-100 aria-expanded:after:scale-x-100";
 
 function Dropdown({ group, open, onToggle, onClose }: { group: NavGroup; open: boolean; onToggle: () => void; onClose: () => void }) {
   const id = useId();
   return (
     <li className="relative" onMouseEnter={() => !open && onToggle()} onMouseLeave={() => open && onClose()}>
-      <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} className={tab} {...danceHandlers}>
-        <DanceText text={group.label} />
+      <button type="button" aria-expanded={open} aria-controls={id} onClick={onToggle} className={tab}>
+        {group.label}
         <ChevronDown aria-hidden className={`size-4 transition-transform duration-300 ${open ? "rotate-180" : ""}`} strokeWidth={2.4} />
       </button>
       <div
@@ -28,10 +28,10 @@ function Dropdown({ group, open, onToggle, onClose }: { group: NavGroup; open: b
           open ? "visible translate-y-0 opacity-100" : "invisible -translate-y-1 opacity-0"
         }`}
       >
-        <ul className="rounded-[var(--radius-xl)] bg-white p-2 ring-1 ring-foil-2">
+        <ul className="rounded-[var(--radius-md)] bg-white p-2 shadow-[0_12px_32px_-12px_rgb(28_21_23/0.25)] ring-1 ring-foil-2">
           {group.children?.map((c) => (
             <li key={c.href + c.label}>
-              <Link href={c.href} onClick={onClose} className="group/item flex flex-col rounded-[var(--radius-lg)] px-4 py-3 transition-colors hover:bg-crimson-wash">
+              <Link href={c.href} onClick={onClose} className="group/item flex flex-col rounded-[var(--radius-sm)] px-4 py-3 transition-colors hover:bg-foil">
                 <span className="font-semibold text-ink group-hover/item:text-crimson">{c.label}</span>
                 {c.note && <span className="text-[0.88rem] text-ink-soft">{c.note}</span>}
               </Link>
@@ -148,8 +148,8 @@ export function SiteHeader() {
     mm.add("(prefers-reduced-motion: no-preference)", () => {
       gsap.fromTo(
         el.querySelectorAll("[data-sheet-tab]"),
-        { x: -28, rotate: -4, autoAlpha: 0 },
-        { x: 0, rotate: 0, autoAlpha: 1, duration: 0.6, ease: "back.out(1.8)", stagger: 0.05, delay: 0.12 },
+        { x: -16, autoAlpha: 0 },
+        { x: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out", stagger: 0.04, delay: 0.1 },
       );
       gsap.fromTo(el.querySelectorAll("[data-sheet-fade]"), { y: 16, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.5, ease: "power3.out", stagger: 0.06, delay: 0.4 });
     });
@@ -163,25 +163,32 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className="pointer-events-none fixed inset-x-0 top-0 z-50">
-        <div className="shell flex h-[var(--header-h)] items-center gap-3 pt-[var(--frame)]">
-          {/* The logo sits on the page itself and slips away once you scroll, leaving the tabs. */}
+      <header
+        data-solid={scrolled ? "" : undefined}
+        className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow] duration-300 ${
+          scrolled ? "bg-white/95 shadow-[0_1px_0_var(--color-foil-2)] backdrop-blur-md" : "pointer-events-none bg-transparent"
+        }`}
+      >
+        <div className="shell flex h-[var(--header-h)] items-center gap-3">
           <Link
             href="/"
             aria-label={`${site.name} home`}
-            tabIndex={scrolled && !sheet ? -1 : undefined}
-            className={`pointer-events-auto flex min-h-11 shrink-0 items-center rounded-[var(--radius-sm)] transition-[opacity,translate] duration-500 ease-out-expo ${
-              scrolled && !sheet ? "pointer-events-none -translate-y-6 opacity-0" : "translate-y-0 opacity-100"
-            }`}
+            className="pointer-events-auto flex min-h-11 shrink-0 items-center rounded-[var(--radius-sm)]"
           >
             <span className="relative block h-8 w-[195px] sm:h-9 sm:w-[219px]">
-              <Logo className={`absolute inset-0 h-full w-full ${ON_DARK_HIDE}`} />
-              <Logo tone="white" className={`invisible absolute inset-0 h-full w-full ${ON_DARK_SHOW}`} />
+              {scrolled ? (
+                <Logo className="absolute inset-0 h-full w-full" />
+              ) : (
+                <>
+                  <Logo className={`absolute inset-0 h-full w-full ${ON_DARK_HIDE}`} />
+                  <Logo tone="white" className={`invisible absolute inset-0 h-full w-full ${ON_DARK_SHOW}`} />
+                </>
+              )}
             </span>
           </Link>
 
           <nav aria-label="Primary" className="pointer-events-auto mx-auto hidden xl:block">
-            <ul className="flex items-center gap-1.5">
+            <ul className="flex items-center gap-1">
               {nav.map((g) =>
                 g.children ? (
                   <Dropdown
@@ -193,8 +200,8 @@ export function SiteHeader() {
                   />
                 ) : (
                   <li key={g.label}>
-                    <Link href={g.href} className={tab} {...danceHandlers}>
-                      <DanceText text={g.label} />
+                    <Link href={g.href} className={tab}>
+                      {g.label}
                     </Link>
                   </li>
                 ),
@@ -203,7 +210,7 @@ export function SiteHeader() {
           </nav>
 
           <div className="pointer-events-auto hidden xl:block">
-            <ButtonLink href="/contact-us/" tone="ink" className="!min-h-11">
+            <ButtonLink href="/contact-us/" tone="crimson" className="!min-h-11">
               Contact us
             </ButtonLink>
           </div>
@@ -215,7 +222,9 @@ export function SiteHeader() {
             aria-expanded={sheet}
             aria-controls="mobile-nav"
             aria-label="Open menu"
-            className="group/menu pointer-events-auto ml-auto grid size-12 place-items-center rounded-full bg-white/95 shadow-sm backdrop-blur transition-[scale] duration-150 ease-out active:scale-[0.94] xl:hidden"
+            className={`group/menu pointer-events-auto ml-auto grid size-12 place-items-center rounded-full transition-[scale,background-color] duration-150 ease-out active:scale-[0.94] xl:hidden ${
+              scrolled ? "bg-foil" : "bg-white"
+            }`}
           >
             <MenuIcon open={false} />
           </button>
@@ -290,7 +299,7 @@ export function SiteHeader() {
           <div className="grid gap-2 sm:grid-cols-2 sm:gap-5">
             {SMALL.map((g) => (
               <div key={g.title} data-sheet-fade className={g.title === "Products" ? "hidden md:block" : ""}>
-                <p className="hand -rotate-2 text-note text-blush">{g.title}</p>
+                <p className="hand  text-note text-blush">{g.title}</p>
                 <ul className="mt-1 flex flex-wrap gap-x-5">
                   {g.links.map((l) => (
                     <li key={l.href}>

@@ -17,7 +17,7 @@ export function ProductGrid() {
             Product offerings
           </h2>
           <div className="lg:col-span-5">
-            <p className="hand -rotate-2 text-[2rem] text-crimson">All made under one roof</p>
+            <p className="hand  text-[2rem] text-crimson">All made under one roof</p>
             <p className="mt-2 text-[1.1rem] leading-relaxed text-ink-soft">
               Leading the future of flexible and sustainable packaging, from the film to the finished pouch.
             </p>
@@ -31,8 +31,8 @@ export function ProductGrid() {
               <li key={p.slug} className={i % 2 ? "md:translate-y-32" : ""}>
                 <Link
                   href={`/products/${p.slug}/`}
-                  className={`group block rounded-[var(--radius-xl)] p-3 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-2 md:hover:rotate-0 ${
-                    i % 2 ? "md:rotate-[1.5deg]" : "md:-rotate-[1.5deg]"
+                  className={`group block rounded-[var(--radius-xl)] p-3 transition-[rotate,translate] duration-500 ease-[var(--ease-back)] hover:-translate-y-2  ${
+                    i % 2 ? "" : ""
                   } ${m.card.bg}`}
                 >
                   <span className="relative block aspect-[5/4] overflow-hidden rounded-[var(--radius-lg)]">

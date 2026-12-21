@@ -153,7 +153,7 @@ export function UnderOneRoof() {
 
           <div className="relative">
             <p aria-hidden className="hand mb-2 text-right text-note text-crimson sm:absolute sm:right-0 sm:top-0 sm:mb-0">
-              <span className="inline-block -rotate-2">everything under one roof</span>
+              <span className="inline-block ">everything under one roof</span>
             </p>
 
             {/* Phones: the saw-tooth roof with its solar panels caps the stack of storeys */}

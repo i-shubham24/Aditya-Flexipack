@@ -66,7 +66,7 @@ export function CareerHero({ tone }: { tone?: string } = {}) {
 
           <div className="col-span-full grid gap-[clamp(0.6rem,1.1vw,0.9rem)] lg:col-[8/13]">
             <div data-hero-photo className="rounded-[var(--radius-xl)] bg-crimson p-[clamp(1.25rem,2.4vw,2rem)] text-white">
-              <p className="hand -rotate-2 text-note text-blush">Your next role</p>
+              <p className="hand  text-note text-blush">Your next role</p>
               <p className="display mt-3 text-[clamp(2rem,3.6vw,3.4rem)] leading-[0.95]">
                 <span className="sr-only">Join our {TEAMS.join(", ")} teams</span>
                 <span aria-hidden>

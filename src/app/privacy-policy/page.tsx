@@ -144,7 +144,7 @@ export default function PrivacyPolicyPage() {
       <DocHero
         tone="foil"
         title="Privacy policy"
-        intro={<p className="hand inline-block -rotate-2 text-note text-crimson">We do not sell or rent your personal data</p>}
+        intro={<p className="hand inline-block  text-note text-crimson">We do not sell or rent your personal data</p>}
       />
 
       <section aria-labelledby="privacy-summary" className="panel relative bg-crimson-wash py-[var(--section-y)]">

@@ -23,7 +23,7 @@ export function RecycleBand() {
             </ButtonLink>
           </div>
           <div className="lg:col-span-5 lg:col-start-8">
-            <div className="group rotate-[2deg] rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate] duration-500 ease-[var(--ease-back)] hover:rotate-0">
+            <div className="group  rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate] duration-500 ease-[var(--ease-back)] ">
               <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-md)]">
                 <Image
                   src="/media/old/home/photo-eco-pouch-shopping-basket.webp"

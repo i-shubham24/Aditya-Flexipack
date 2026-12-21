@@ -17,7 +17,7 @@ export default function NotFound() {
             <h1 id="nf-title" className="display mt-2 text-[clamp(2.4rem,5.6vw,5rem)]">
               This pack is not on our shelf
             </h1>
-            <p className="hand mt-4 inline-block -rotate-2 text-[2rem] text-blush">The page may have moved when we rebuilt the site</p>
+            <p className="hand mt-4 inline-block  text-[2rem] text-blush">The page may have moved when we rebuilt the site</p>
             <div className="mt-9 flex flex-wrap justify-center gap-3">
               <ButtonLink href="/" tone="white">
                 Back to home
