@@ -54,9 +54,13 @@ const P = {
     src: "/media/old/products-films/banner-film-slitting-rolls.webp",
     alt: "Narrow rolls of metallised film on a slitter rewinder shaft",
   },
-  inkRoller: {
-    src: "/media/old/products-inks/banner-yellow-ink-roller.webp",
-    alt: "Yellow ink being fed onto a printing roller, close up",
+  inkRollerHero: {
+    src: "/media/process/ink-roller.webp",
+    alt: "Yellow gravure ink running onto a press roller, close up",
+  },
+  metallisedRolls: {
+    src: "/media/process/metallised-rolls.webp",
+    alt: "Metallised film rolls turning on a slitter rewinder shaft",
   },
   inkStirring: {
     src: "/media/old/home/photo-blue-ink-stirring.webp",
@@ -106,11 +110,11 @@ export const sheets: Record<ProductSlug, ProductSheet> = {
     need: "Pouches",
   },
   films: {
-    hero: P.slittingRolls,
+    hero: P.metallisedRolls,
     need: "CPP films",
   },
   inks: {
-    hero: P.inkRoller,
+    hero: P.inkRollerHero,
     about: { photo: P.inkStirring, ratio: "4:5", fit: "side", field: "foil" },
     list: { photo: P.inkPots, ratio: "4:3", fit: "quarter", field: "wash", source: "extra", title: "Key features" },
     need: "Inks",

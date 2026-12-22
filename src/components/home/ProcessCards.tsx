@@ -39,7 +39,7 @@ export function ProcessCards() {
 
   return (
     <section ref={root} aria-labelledby="process-title" className="pt-[var(--frame)]">
-      <div className="panel bg-foil pb-[var(--section-y)] pt-[calc(var(--section-y)*0.8)]">
+      <div className="panel bg-crimson-wash pb-[var(--section-y)] pt-[calc(var(--section-y)*0.8)]">
         <div className="shell relative grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow text-crimson">Working with us</p>

@@ -342,6 +342,26 @@ select {
     animation: spin 28s linear infinite;
   }
 }
+/* Product heroes: the repeat line along the film web keeps running, as on a press */
+@media (prefers-reduced-motion: no-preference) {
+  .web-run {
+    animation: web-run 3.2s linear infinite;
+  }
+}
+/* Home hero: the stage caption rises in, and the live ply's dwell timer runs along its foot */
+@keyframes cap-in {
+  from { opacity: 0; translate: 0 0.75rem; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ply-dwell {
+  from { scale: 0 1; }
+  to { scale: 1 1; }
+}
+
+@keyframes web-run {
+  to { stroke-dashoffset: -86; }
+}
+
 @keyframes vapour {
   from { background-position: 0% 0; }
   to { background-position: 100% 0; }

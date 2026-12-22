@@ -87,7 +87,10 @@ export default async function ProductPage({ params }: Props) {
   return (
     <>
       <RangeHero
+        slug={p.slug}
         name={p.name}
+        note={pageOf(path).note}
+        range={products.map((r) => ({ slug: r.slug, name: r.name }))}
         tone={tone}
         lead={<p>{p.short}</p>}
         photo={s.hero}

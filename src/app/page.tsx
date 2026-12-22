@@ -14,8 +14,8 @@ export default function Home() {
     <>
       <Hero />
       <ProductCarousel />
-      <ProcessCards />
       <WebPath />
+      <ProcessCards />
       <IndustryList />
       <WhyUs />
       <Credentials />
