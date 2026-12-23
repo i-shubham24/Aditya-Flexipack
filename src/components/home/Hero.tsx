@@ -2,326 +2,239 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-import { ArrowRight, Pause, Play } from "lucide-react";
+import { useRef } from "react";
+import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
 import { ButtonLink } from "@/components/ui/Button";
-import { useHeroIntro } from "@/components/heroes/useHeroIntro";
-import { facts } from "@/content/site";
+import { afterLoader } from "@/components/layout/Loader";
 
-const PROOF = [
-  { value: facts.years.value, label: "Years in flexible packaging" },
-  { value: facts.capacity.value, unit: "MT", label: "Laminates per month" },
-  { value: facts.team.value, label: "Skilled professionals" },
-  { value: "BRCGS", unit: "Grade A", label: "HACCP and SEDEX audited" },
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+const WORDS = ["We", "make", "the", "part", "you", "tear", "open."];
+
+/**
+ * Branded floating pouch layers with 3D depth, positioned across the stage.
+ * Depth sets travel speed on scroll; spin adds subtle rotational drift.
+ */
+const LAYERS = [
+  { src: "green", left: 38.04, top: 14.92, width: 19.58, depth: 0.6, spin: -8 },
+  {
+    src: "magenta",
+    left: 62.12,
+    top: 24.59,
+    width: 26.65,
+    depth: 0.85,
+    spin: 7,
+  },
+  { src: "cluster", left: 8.35, top: 35.74, width: 57.3, depth: 1, spin: -5 },
+  {
+    src: "cookie-1",
+    left: 79.13,
+    top: 66.56,
+    width: 8.67,
+    depth: 1.7,
+    spin: 70,
+  },
+  {
+    src: "cookie-2",
+    left: 52.65,
+    top: 40.82,
+    width: 8.67,
+    depth: 1.5,
+    spin: -60,
+  },
+  {
+    src: "cookie-3",
+    left: 11.24,
+    top: 30.98,
+    width: 8.03,
+    depth: 1.9,
+    spin: 90,
+  },
+  {
+    src: "cookie-4",
+    left: 7.54,
+    top: 56.72,
+    width: 4.65,
+    depth: 2.2,
+    spin: -120,
+  },
+  {
+    src: "cookie-5",
+    left: 66.61,
+    top: 62.79,
+    width: 4.49,
+    depth: 2,
+    spin: 110,
+  },
+  {
+    src: "cookie-6",
+    left: 89.09,
+    top: 29.34,
+    width: 3.85,
+    depth: 2.4,
+    spin: -90,
+  },
 ];
 
-/**
- * The seven stages the lead names, in the order a pack is made. Each is one layer of the stack, with a swatch
- * of its own material: clear film, vapour-laid aluminium, copper, process inks, the printed web, the laminate's
- * plies and the finished silver pouch.
- */
-const STAGES = [
-  {
-    name: "Film",
-    line: "Blown and cast film lines",
-    swatch: "bg-[linear-gradient(90deg,#f4f8fc,#c9d7e4_60%,#eef3f8)]",
-    photo: { src: "/media/old/products-films/photo-clear-film-roll-on-machine.webp", alt: "A wound roll of clear film on its machine at the Aditya Flexipack plant" },
-  },
-  {
-    name: "Metallising",
-    line: "Aluminium laid on film under vacuum",
-    swatch: "metal-swatch",
-    photo: { src: "/media/process/metallised-rolls.webp", alt: "Metallised film rolls turning on a slitter rewinder shaft" },
-  },
-  {
-    name: "Cylinders",
-    line: "Gravure cylinders engraved in house",
-    swatch: "bg-[linear-gradient(90deg,#8a4b22,#e8a878_45%,#b87333)]",
-    photo: { src: "/media/process/cylinder-tall.webp", alt: "Gravure cylinders carrying printed film on a press" },
-  },
-  {
-    name: "Inks",
-    line: "Formulated by our sister concern",
-    swatch: "bg-[linear-gradient(90deg,#00a0e3,#e5007e_50%,#ffe100)]",
-    photo: { src: "/media/process/ink-swirl.webp", alt: "Blue ink swirled with yellow by a stirring rod" },
-  },
-  {
-    name: "Printing",
-    line: "High-speed rotogravure",
-    swatch: "bg-crimson-light",
-    photo: { src: "/media/process/cylinder-print.webp", alt: "Printed film running over the rollers of a rotogravure line at the Aditya Flexipack plant" },
-  },
-  {
-    name: "Lamination",
-    line: "Barrier and sealant plies bonded",
-    swatch: "bg-[repeating-linear-gradient(180deg,#eceef1_0_2px,#ce0000_2px_4px,#8b9198_4px_6px)]",
-    photo: { src: "/media/process/laminate-roll.webp", alt: "Clear laminate film wound round a roller" },
-  },
-  {
-    name: "Pouching",
-    line: "Stand-up, shaped and seal pouches",
-    swatch: "bg-[linear-gradient(90deg,#c6cbd1,#f4f5f7_50%,#a9afb7)]",
-    photo: { src: "/media/process/foil-pouches.webp", alt: "Silver foil stand-up pouches with zip closures" },
-  },
-] as const;
+/** Tonal contour layers in the logo's crimson. */
+function Contours() {
+  return (
+    <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+      <path data-contour d="M640 800 C 610 640, 520 560, 600 430 S 860 300, 900 170 S 1080 -20, 1200 40 V800 Z" fill="#bd1d22" />
+      <path data-contour d="M760 800 C 720 680, 680 600, 760 500 S 960 420, 1010 300 S 1150 160, 1200 190 V800 Z" fill="#c4262a" />
+      <path data-contour d="M0 800 C 80 740, 190 760, 250 700 S 330 600, 420 640 S 520 760, 560 800 Z" fill="#a1161d" />
+    </svg>
+  );
+}
 
-const DWELL = 4600;
-
-/**
- * Home hero, "Every layer": the statement on the left, and on the right the seven in-house stages as the plies
- * of one laminate. Each ply is a button with its material's swatch; the frame shows that stage at the plant, the
- * next photo laid over the last from below like a new ply. The stack steps on by itself (with a visible timer and
- * a pause button) only while the hero is on screen and motion is allowed. It opens on Printing, the stage a buyer pictures first; the HTML holds that frame, finished.
- */
 export function Hero() {
   const root = useRef<HTMLElement>(null);
-  const [at, setAt] = useState(4);
-  const [prev, setPrev] = useState<number | null>(null);
-  const [paused, setPaused] = useState(false);
-  const [held, setHeld] = useState(false);
-  const [auto, setAuto] = useState(false);
-  const [seen, setSeen] = useState(true);
 
-  useHeroIntro(root, (tl) => {
-    tl.fromTo(
-      "[data-hero-photo]",
-      { autoAlpha: 1, clipPath: "inset(100% 0% 0% 0%)" },
-      { clipPath: "inset(0% 0% 0% 0%)", duration: 1.1, ease: "expo.inOut" },
-      0.1,
-    )
-      .from("[data-ply]", { x: -24, autoAlpha: 0, duration: 0.55, ease: "power3.out", stagger: 0.06 }, 0.35);
-    // The figures count up as part of the entrance (not on scroll: they are already on screen). Each keeps its
-    // final width while counting, and the HTML always holds the final value.
-    root.current?.querySelectorAll<HTMLElement>("[data-count]").forEach((el) => {
-      const value = el.dataset.count ?? "";
-      const m = value.match(/^(\D*)(\d[\d,]*)(.*)$/);
-      if (!m) return;
-      const [, pre, num, post] = m;
-      const target = parseFloat(num.replace(/,/g, ""));
-      const fmt = (n: number) => pre + Math.round(n).toLocaleString("en-US", { useGrouping: num.includes(",") }) + post;
-      const o = { n: 0 };
-      tl.to(
-        o,
-        {
-          n: target,
-          duration: 1.4,
-          ease: "power2.out",
-          onStart: () => {
-            el.style.minWidth = `${el.getBoundingClientRect().width}px`;
-          },
-          onUpdate: () => {
-            el.textContent = fmt(o.n);
-          },
-          onComplete: () => {
-            el.textContent = value;
-            el.style.minWidth = "";
-          },
-        },
-        0.6,
-      );
-    });
-  });
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(prefers-reduced-motion: no-preference)", () => {
+        // Built paused so the start state paints at once, then played when the loader hands over.
+        const intro = gsap.timeline({ paused: true, delay: 0.1 });
+        intro
+          .from("[data-word]", { yPercent: 60, rotate: () => gsap.utils.random(-8, 8), scale: 0.7, autoAlpha: 0, duration: 0.9, ease: "back.out(1.7)", stagger: 0.06 }, 0)
+          .from("[data-float]", {
+            scale: 0.72,
+            y: (_i, target) => {
+              const depth = Number((target as HTMLElement).dataset.depth || 1);
+              return 40 * depth;
+            },
+            rotate: (_i, target) => {
+              const spin = Number((target as HTMLElement).dataset.spin || 0);
+              return spin * 0.7;
+            },
+            autoAlpha: 0,
+            duration: 1.1,
+            ease: "back.out(1.6)",
+            stagger: 0.05,
+          }, 0.1)
+          .from("[data-hero-fade]", { y: 24, autoAlpha: 0, duration: 0.8, ease: "power3.out", stagger: 0.08 }, 0.5);
+        
+        const release = afterLoader(() => intro.play());
+        const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: 1.2 };
+        
+        gsap.to("[data-contour]", { yPercent: (i) => [-8, -14, 10][i], ease: "none", scrollTrigger: scrub });
 
-  // Autoplay only for visitors who allow motion, and only while the hero is in view.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-reduced-motion: no-preference)");
-    const sync = () => setAuto(mq.matches);
-    sync();
-    mq.addEventListener("change", sync);
-    const io = new IntersectionObserver(([e]) => setSeen(e.isIntersecting), { threshold: 0.25 });
-    if (root.current) io.observe(root.current);
-    return () => {
-      mq.removeEventListener("change", sync);
-      io.disconnect();
-    };
-  }, []);
+        // Scroll parallax: layers float and separate smoothly in 3D depth space as user scrolls
+        const layers = gsap.utils.toArray<HTMLElement>("[data-layer]");
+        layers.forEach((layer) => {
+          const inner = layer.querySelector<HTMLElement>("[data-float]");
+          const depth = Number(inner?.dataset.depth || 1);
+          const spin = Number(inner?.dataset.spin || 0);
 
-  const running = auto && seen && !paused && !held;
+          gsap.to(layer, {
+            y: -52 * depth,
+            x: (depth - 1) * 20,
+            rotate: spin * 0.25,
+            ease: "none",
+            scrollTrigger: scrub,
+          });
+        });
 
-  useEffect(() => {
-    if (!running) return;
-    const id = window.setTimeout(() => go((at + 1) % STAGES.length), DWELL);
-    return () => window.clearTimeout(id);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [running, at]);
+        // Stage gentle lift near bottom exit
+        gsap.to("[data-stage]", {
+          yPercent: -10,
+          ease: "none",
+          scrollTrigger: scrub,
+        });
 
-  function go(i: number) {
-    if (i === at) return;
-    setPrev(at);
-    setAt(i);
-  }
-
-  const s = STAGES[at];
-  const no = (i: number) => String(i + 1).padStart(2, "0");
+        // Subtle ambient floating levitation so pouches and cookies feel alive
+        layers.forEach((layer, i) => {
+          const inner = layer.querySelector<HTMLElement>("[data-float]");
+          if (!inner) return;
+          const depth = Number(inner.dataset.depth || 1);
+          gsap.to(inner, {
+            y: `+=${depth > 1.2 ? 9 : 5}`,
+            rotate: `+=${depth > 1.2 ? 2.5 : 1}`,
+            duration: 2.8 + (i % 4) * 0.45,
+            ease: "sine.inOut",
+            repeat: -1,
+            yoyo: true,
+            delay: 1.2 + i * 0.12,
+          });
+        });
+        return release;
+      });
+      return () => mm.revert();
+    },
+    { scope: root },
+  );
 
   return (
-    <section ref={root} data-hero="dark" aria-labelledby="hero-title" className="relative">
-      <div className="relative overflow-clip rounded-b-[var(--radius-2xl)] bg-press text-white">
-        <div className="shell relative grid min-h-[min(100svh,62rem)] gap-10 pb-8 pt-[calc(var(--header-h)+2rem)] lg:grid-cols-12 lg:grid-rows-[1fr_auto] lg:gap-x-6 lg:gap-y-8 lg:pb-10 lg:pt-[calc(var(--header-h)+2.5rem)]">
-          {/* Statement */}
-          <div className="flex flex-col justify-center lg:col-span-6 lg:pr-4">
-            <p data-hero-fade className="eyebrow flex items-center gap-3 text-crimson-light">
-              <span aria-hidden className="h-px w-8 bg-current" />
-              Flexible packaging manufacturer<span className="hidden sm:inline">&nbsp;· Kanpur, India</span>
-            </p>
-            <h1 id="hero-title" data-hero-title className="display mt-6 text-[clamp(2.7rem,5.9vw,6.1rem)] leading-[0.93]">
-              Flexible packaging for India&apos;s leading{" "}
-              <span className="text-crimson-light">FMCG brands.</span>
+    <section ref={root} data-hero="dark" aria-labelledby="hero-title" className="relative h-[100svh] min-h-[500px] sm:min-h-[580px] lg:min-h-[640px]">
+      {/* Full bleed, edge to edge and up under the header, rounded only where it meets the page */}
+      <div className="relative h-full overflow-clip rounded-b-[var(--radius-2xl)] bg-crimson text-white">
+        <Contours />
+        <div className="shell relative z-10 flex h-full flex-col justify-center pb-20 pt-[calc(var(--header-h)+1.25rem)] sm:pb-24 sm:pt-[calc(var(--header-h)+2rem)] lg:pb-0 lg:pt-[var(--header-h)]">
+          <div className="max-w-[44rem] mt-2 sm:mt-4 lg:mt-0">
+            <h1 id="hero-title" className="display text-[clamp(2.6rem,7.5vw,8.2rem)] leading-[0.88] sm:leading-[0.86]">
+              {WORDS.map((w, i) => (
+                <span key={i} data-word className="inline-block pr-[0.22em]">
+                  {w}
+                </span>
+              ))}
             </h1>
-            <p data-hero-fade className="mt-7 max-w-[34rem] text-[clamp(1rem,1.25vw,1.15rem)] leading-relaxed text-white/75">
-              Films, metallising, gravure cylinders, inks, printing, lamination and pouching, all made in-house on one 18-acre
-              campus. One supplier, accountable for every layer of your pack.
+            <p data-hero-fade className="mt-3.5 sm:mt-6 max-w-[22rem] sm:max-w-[30rem] text-[clamp(0.95rem,1.2vw,1.1rem)] leading-relaxed text-white/90">
+              Packaging that powers performance for India&apos;s leading brands: laminates, pouches, films, inks and cylinders,
+              made under one roof near Kanpur.
             </p>
-            <div data-hero-fade className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-3">
-              <ButtonLink href="/contact-us/" tone="crimson">
-                Request a quote
+            <div data-hero-fade className="mt-5 sm:mt-8 flex flex-wrap items-center gap-x-5 gap-y-2.5">
+              <ButtonLink href="/products/" tone="white">
+                Explore solutions
               </ButtonLink>
-              <Link
-                href="/products/"
-                className="group inline-flex min-h-11 items-center gap-2 font-semibold text-white transition-colors hover:text-white/75"
-              >
-                Explore products
-                <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+              <Link href="/packaging-partnership/" className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                Partner with us
               </Link>
             </div>
           </div>
+        </div>
 
-          {/* The stack: seven plies beside the frame */}
-          <div
-            className="grid gap-4 lg:col-span-6 lg:grid-cols-[minmax(10.5rem,0.42fr)_1fr] lg:gap-5"
-            onPointerEnter={() => setHeld(true)}
-            onPointerLeave={() => setHeld(false)}
-            onFocus={() => setHeld(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setHeld(false);
-            }}
-          >
-            <figure
-              id="hero-stage"
-              data-hero-photo
-              className="relative order-1 aspect-[4/3] overflow-hidden rounded-[var(--radius-lg)] bg-ink sm:aspect-[16/10] lg:order-2 lg:aspect-auto lg:min-h-[26rem]"
-            >
-              {STAGES.map((st, i) => {
-                const on = i === at;
-                const under = i === prev;
-                return (
-                  <div
-                    key={st.name}
-                    aria-hidden={!on}
-                    className={`absolute inset-0 transition-[clip-path] duration-[900ms] ease-[var(--ease-out-expo)] ${
-                      on ? "z-20 [clip-path:inset(0_0_0_0)]" : under ? "z-10 [clip-path:inset(0_0_0_0)]" : "z-0 [clip-path:inset(100%_0_0_0)]"
-                    }`}
-                  >
-                    <Image
-                      src={st.photo.src}
-                      alt={st.photo.alt}
-                      fill
-                      priority={i === 4}
-                      sizes="(min-width: 1024px) 34vw, 92vw"
-                      className={`object-cover transition-transform duration-[1400ms] ease-out ${on ? "scale-100" : "scale-110"}`}
-                    />
-                  </div>
-                );
-              })}
-              <div aria-hidden className="pointer-events-none absolute inset-0 z-30 bg-gradient-to-t from-press/85 via-press/10 to-transparent" />
-
-              <span className="absolute right-3 top-3 z-30 rounded-full bg-press/70 px-3 py-1.5 text-[0.75rem] font-semibold text-white/90 backdrop-blur-sm">
-                In-house · Kanpur campus
-              </span>
-
-              <figcaption className="absolute inset-x-0 bottom-0 z-30 flex items-end justify-between gap-4 p-4 sm:p-5">
-                <div key={at} className="animate-[cap-in_0.6s_var(--ease-out-expo)_both]">
-                  <span className="tabular text-[0.75rem] font-semibold text-white/60">
-                    Stage {no(at)} / {no(STAGES.length - 1)}
-                  </span>
-                  <span className="display mt-1 block text-[clamp(1.5rem,2.2vw,2.1rem)] leading-none">{s.name}</span>
-                  <span className="mt-1.5 block text-[0.875rem] text-white/80">{s.line}</span>
-                </div>
-                {auto && (
-                  <button
-                    type="button"
-                    onClick={() => setPaused((p) => !p)}
-                    aria-label={paused ? "Play the stages" : "Pause the stages"}
-                    className="grid size-11 shrink-0 place-items-center rounded-full bg-white/12 text-white ring-1 ring-white/25 backdrop-blur-sm transition-colors hover:bg-white/25"
-                  >
-                    {paused ? <Play aria-hidden className="size-4" /> : <Pause aria-hidden className="size-4" />}
-                  </button>
-                )}
-              </figcaption>
-            </figure>
-
-            <ol aria-label="Made in-house, stage by stage" className="order-2 -mx-[var(--gutter)] flex snap-x gap-1 overflow-x-auto px-[var(--gutter)] [scrollbar-width:none] lg:order-1 lg:mx-0 lg:flex-col lg:justify-center lg:overflow-visible lg:px-0">
-              {STAGES.map((st, i) => {
-                const on = i === at;
-                return (
-                  <li key={st.name} data-ply className="shrink-0 snap-start">
-                    <button
-                      type="button"
-                      aria-pressed={on}
-                      aria-controls="hero-stage"
-                      onClick={() => go(i)}
-                      className={`group/ply relative flex min-h-11 w-full items-center gap-3 overflow-hidden rounded-[var(--radius-sm)] px-3 text-left text-[0.9rem] font-semibold transition-colors duration-300 ${
-                        on ? "bg-white/[0.08] text-white" : "text-white/55 hover:bg-white/[0.04] hover:text-white"
-                      }`}
-                    >
-                      <span
-                        aria-hidden
-                        className={`block h-2 shrink-0 rounded-[2px] transition-[width,opacity] duration-500 ease-[var(--ease-out-expo)] ${st.swatch} ${
-                          on ? "w-10 opacity-100" : "w-5 opacity-60 group-hover/ply:w-7 group-hover/ply:opacity-90"
-                        }`}
-                      />
-                      <span className="tabular text-[0.72rem] opacity-60">{no(i)}</span>
-                      <span className="whitespace-nowrap">{st.name}</span>
-                      {/* Dwell timer under the live ply */}
-                      {on && auto && (
-                        <span
-                          key={`${at}-${paused}`}
-                          aria-hidden
-                          className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-crimson-light"
-                          style={{
-                            animation: `ply-dwell ${DWELL}ms linear forwards`,
-                            animationPlayState: running ? "running" : "paused",
-                          }}
-                        />
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
-            </ol>
-          </div>
-
-          {/* Proof strip, ruled like a gauge */}
-          <div data-hero-fade className="lg:col-span-12">
+        {/* 3D floating branded pouches and cookies stage */}
+        <div
+          data-pouches
+          data-stage
+          className="pointer-events-none absolute bottom-2.5 right-1.5 aspect-[623/610] w-[min(48vw,13.5rem)] sm:bottom-4 sm:right-4 sm:w-[min(44vw,18.5rem)] lg:bottom-auto lg:right-[3.5%] lg:top-1/2 lg:w-[min(48vw,44rem)] lg:-translate-y-1/2"
+        >
+          {LAYERS.map((l) => (
             <div
-              aria-hidden
-              className="h-2 w-full opacity-25"
+              key={l.src}
+              data-layer
+              className="absolute"
               style={{
-                backgroundImage:
-                  "repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 12px), repeating-linear-gradient(90deg, #fff 0 1px, transparent 1px 60px)",
-                backgroundSize: "100% 40%, 100% 100%",
-                backgroundRepeat: "no-repeat",
+                left: `${l.left}%`,
+                top: `${l.top}%`,
+                width: `${l.width}%`,
               }}
-            />
-            <dl className="grid grid-cols-2 border-t border-white/15 lg:grid-cols-4">
-              {PROOF.map((p, i) => (
-                <div
-                  key={p.label}
-                  className={`flex flex-col-reverse justify-end py-5 pr-4 lg:py-6 ${i % 2 ? "border-l border-white/15 pl-4 sm:pl-6" : ""} ${
-                    i > 0 ? "lg:border-l lg:border-white/15 lg:pl-6" : ""
-                  }`}
-                >
-                  <dt className="mt-2 text-[0.875rem] leading-snug text-white/65">{p.label}</dt>
-                  <dd className="display tabular whitespace-nowrap text-[clamp(1.5rem,2.6vw,2.5rem)] leading-none">
-                    <span data-count={/\d/.test(p.value) ? p.value : undefined} className="inline-block">
-                      {p.value}
-                    </span>
-                    {p.unit && <span className="ml-1.5 whitespace-nowrap text-[0.5em] font-bold text-white/70">{p.unit}</span>}
-                  </dd>
-                </div>
-              ))}
-            </dl>
-          </div>
+            >
+              <div
+                data-float
+                data-depth={l.depth}
+                data-spin={l.spin}
+                className="w-full"
+              >
+                <Image
+                  src={`/media/packs/${l.src}.webp`}
+                  alt={
+                    l.src === "cluster"
+                      ? "Printed stand-up pouches carrying the Aditya Flexipack mark"
+                      : ""
+                  }
+                  width={400}
+                  height={340}
+                  priority={l.src === "cluster" || l.src === "green"}
+                  sizes="(min-width: 1024px) 40vw, 68vw"
+                  className="h-auto w-full drop-shadow-2xl"
+                />
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>

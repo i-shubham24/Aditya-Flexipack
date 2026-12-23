@@ -52,7 +52,7 @@ const AISLES: Aisle[] = [
     items: "Juice and soap in liquid pouches, shrink film and collation packs",
     note: "Liquid and shaped pouches alongside shrink films and collation packs for secondary packaging.",
     format: "spout",
-    field: "#ffe3df",
+    field: "#f7ebe8",
   },
   {
     name: "Laddi packs, foil wrappers and polybags",

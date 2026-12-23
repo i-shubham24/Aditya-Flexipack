@@ -17,7 +17,7 @@ const AISLES: Aisle[] = [
     items: "Cookies, sandwich biscuits, rusk, chips, namkeen, puffs and more",
     note: "High-barrier properties, superior sealing and freshness-lock technology keep snacks crisp and flavours intact, delivering that oven-fresh bite every time.",
     photo: { src: "/media/old/home/mockup-pouches-supermarket-shelf.webp", alt: "Aditya Flexipack snack pouches for fries, sweets and biscuits on a supermarket shelf" },
-    field: "#ffe3df",
+    field: "#f7ebe8",
   },
   {
     name: "Kitchen essentials",
@@ -31,7 +31,7 @@ const AISLES: Aisle[] = [
     items: "Candies, toffees, cakes, cereals, oats and frozen food",
     note: "Wrappers and laminates made for high-speed lines, with excellent dart impact and burst strength.",
     photo: { src: "/media/products/branded-pouches.webp", alt: "Printed pillow packs carrying the Aditya Flexipack mark" },
-    field: "#ffc9c2",
+    field: "#f0d3ce",
   },
   {
     name: "Home and personal care",
@@ -45,7 +45,7 @@ const AISLES: Aisle[] = [
     items: "Pet food and meat packaging",
     note: "Stand-up and high-barrier formats for dense, heavy and aroma-rich fills.",
     photo: { src: "/media/products/pouch-lineup.webp", alt: "High-barrier foil and zipper pouches in multiple formats" },
-    field: "#ffe3df",
+    field: "#f7ebe8",
   },
   {
     name: "Liquids, shrink and collation",
@@ -59,7 +59,7 @@ const AISLES: Aisle[] = [
     items: "Laddi packs, aluminium-based foil wrappers and liners, polybags",
     note: "From strip-hung laddi packs to foil wrappers and 3-side seal polybags up to 120 micron.",
     photo: { src: "/media/products/foil-pouch-flat.webp", alt: "Flat aluminium foil pouches" },
-    field: "#ffc9c2",
+    field: "#f0d3ce",
   },
 ];
 

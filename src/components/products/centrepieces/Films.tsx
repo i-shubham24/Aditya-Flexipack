@@ -12,7 +12,7 @@ import { SectionHeader } from "@/components/system/SectionHeader";
 gsap.registerPlugin(ScrollTrigger, DrawSVGPlugin, useGSAP);
 
 const INK = "#1c1517";
-const CRIMSON = "#ce0000";
+const CRIMSON = "#b3171f";
 const FOIL3 = "#c6cbd1";
 
 /** CPP: a flat die drops a curtain of melt onto the chill roll, and flat film runs off to the right. */
@@ -49,7 +49,7 @@ function MetalArt({ metal }: { metal: string }) {
       <rect x="12" y="146" width="90" height="22" fill="#fff" stroke={FOIL3} strokeWidth="2" />
       <rect x="100" y="64" width="120" height="180" rx="16" fill={INK} />
       <rect x="100" y="146" width="120" height="22" fill="#fff" opacity="0.18" />
-      <rect x="136" y="214" width="48" height="12" rx="3" fill="#ff4b3e" />
+      <rect x="136" y="214" width="48" height="12" rx="3" fill="#ec7a6f" />
       <g data-vapour fill={FOIL3}>
         <circle cx="148" cy="196" r="4" />
         <circle cx="160" cy="184" r="4" />
@@ -71,7 +71,7 @@ function BlownArt() {
       <path
         data-bubble
         d="M126 254 C124 232 100 214 100 182 L100 124 L152 58 L168 58 L220 124 L220 182 C220 214 196 232 194 254 Z"
-        fill="#ffe3df"
+        fill="#f7ebe8"
         stroke={CRIMSON}
         strokeWidth="3"
         strokeLinejoin="round"

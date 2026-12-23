@@ -5,10 +5,10 @@ import { FacebookIcon, LinkedInIcon } from "@/components/ui/BrandIcons";
 import { Year } from "@/components/layout/Year";
 import { EmailLink } from "@/components/ui/EmailLink";
 
-/** The wine field the white page lifts off. */
+/** The charcoal field the white page lifts off; red stays to small accents. */
 export function SiteFooter() {
   return (
-    <footer className="relative text-white">
+    <footer className="relative bg-press text-white">
       <div className="shell grid gap-14 pb-12 pt-20 lg:grid-cols-12 lg:pt-28">
         <div className="lg:col-span-5">
           <p className="display text-[clamp(2.8rem,5.6vw,5.4rem)]">
@@ -35,7 +35,7 @@ export function SiteFooter() {
         </nav>
 
         <div className="grid gap-3 sm:grid-cols-2 lg:col-span-12 lg:grid-cols-4">
-          <div className="rounded-[var(--radius-lg)] bg-wine-2 p-6 sm:col-span-2">
+          <div className="rounded-[var(--radius-lg)] bg-white/[0.05] p-6 ring-1 ring-inset ring-white/10 sm:col-span-2">
             <p className="flex items-center gap-2 text-sm font-semibold text-white/60">
               <MapPin className="size-4" /> {site.plant.label}
             </p>
@@ -50,7 +50,7 @@ export function SiteFooter() {
               Open in Google Maps
             </a>
           </div>
-          <div className="rounded-[var(--radius-lg)] bg-wine-2 p-6">
+          <div className="rounded-[var(--radius-lg)] bg-white/[0.05] p-6 ring-1 ring-inset ring-white/10">
             <p className="flex items-center gap-2 text-sm font-semibold text-white/60">
               <MapPin className="size-4" /> {site.cityOffice.label}
             </p>
@@ -62,16 +62,16 @@ export function SiteFooter() {
               ))}
             </address>
           </div>
-          <div className="grid content-start gap-2.5 rounded-[var(--radius-lg)] bg-wine-2 p-6">
+          <div className="grid content-start gap-2.5 rounded-[var(--radius-lg)] bg-white/[0.05] p-6 ring-1 ring-inset ring-white/10">
             <EmailLink email={site.email} showIcon className="hover:underline" />
             <a href={site.phoneHref} className="flex items-center gap-2 hover:underline">
               <Phone className="size-4 text-white/60" /> {site.phone}
             </a>
             <div className="mt-2 flex gap-2">
-              <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Aditya Flexipack on Facebook" className="grid size-11 place-items-center rounded-[var(--radius-sm)] bg-crimson hover:bg-crimson-light">
+              <a href={site.social.facebook} target="_blank" rel="noreferrer" aria-label="Aditya Flexipack on Facebook" className="grid size-11 place-items-center rounded-[var(--radius-sm)] bg-white/10 transition-colors hover:bg-crimson">
                 <FacebookIcon className="size-5" />
               </a>
-              <a href={site.social.linkedin} target="_blank" rel="noreferrer" aria-label="Aditya Flexipack on LinkedIn" className="grid size-11 place-items-center rounded-[var(--radius-sm)] bg-crimson hover:bg-crimson-light">
+              <a href={site.social.linkedin} target="_blank" rel="noreferrer" aria-label="Aditya Flexipack on LinkedIn" className="grid size-11 place-items-center rounded-[var(--radius-sm)] bg-white/10 transition-colors hover:bg-crimson">
                 <LinkedInIcon className="size-5" />
               </a>
             </div>

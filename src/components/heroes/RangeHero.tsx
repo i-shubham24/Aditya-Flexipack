@@ -12,71 +12,8 @@ import type { ProductSlug } from "@/content/products";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-/**
- * Each product's own line drawing for the job ticket, drawn on a 48 grid in currentColor. They are plain
- * shapes with no outside art: a laminate's layers, a stand-up pouch, a film roll, an ink drop, an engraved
- * cylinder and a 3-side-sealed bag.
- */
-function Glyph({ slug }: { slug: ProductSlug }) {
-  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinejoin: "round" as const, strokeLinecap: "round" as const };
-  switch (slug) {
-    case "laminates":
-      return (
-        <g {...common}>
-          <path d="M8 30 L24 38 L40 30 L24 22 Z" />
-          <path d="M8 24 L24 32 L40 24 L24 16 Z" strokeOpacity="0.7" />
-          <path d="M8 18 L24 26 L40 18 L24 10 Z" strokeOpacity="0.45" />
-        </g>
-      );
-    case "pouches":
-      return (
-        <g {...common}>
-          <path d="M13 7 H35 V40 Q35 43 32 43 H16 Q13 43 13 40 Z" />
-          <path d="M13 13 H35" strokeDasharray="2 2" />
-          <path d="M18 43 Q24 37 30 43" />
-          <path d="M31 7 V10" />
-        </g>
-      );
-    case "films":
-      return (
-        <g {...common}>
-          <ellipse cx="14" cy="24" rx="6" ry="14" />
-          <ellipse cx="14" cy="24" rx="2" ry="5" />
-          <path d="M14 10 H30 M14 38 H40 Q44 38 44 34 V30" />
-          <path d="M30 10 Q36 10 36 18" strokeOpacity="0.55" />
-        </g>
-      );
-    case "inks":
-      return (
-        <g {...common}>
-          <path d="M24 6 C24 6 11 21 11 30 A13 13 0 0 0 37 30 C37 21 24 6 24 6 Z" />
-          <path d="M14.5 32 Q19 29 24 32 T33.5 32" strokeOpacity="0.7" />
-          <path d="M18 23 Q16 27 17 30" strokeOpacity="0.45" />
-        </g>
-      );
-    case "cylinders":
-      return (
-        <g {...common}>
-          <ellipse cx="11" cy="24" rx="4" ry="12" />
-          <path d="M11 12 H37 M11 36 H37" />
-          <ellipse cx="37" cy="24" rx="4" ry="12" />
-          <path d="M17 18 h2 M23 18 h2 M29 18 h2 M20 24 h2 M26 24 h2 M17 30 h2 M23 30 h2 M29 30 h2" strokeOpacity="0.6" />
-          <path d="M41 24 H46" />
-        </g>
-      );
-    case "polybags":
-      return (
-        <g {...common}>
-          <path d="M10 8 H38 V42 H10 Z" />
-          <path d="M13 11 V39 H35 V11" strokeDasharray="2 2" strokeOpacity="0.7" />
-          <path d="M10 14 H38" strokeOpacity="0.45" />
-        </g>
-      );
-  }
-}
-
 /** The colour bar a press proof carries: process inks, then the brand's own reds. */
-const BAR = ["#00a0e3", "#e5007e", "#ffe100", "#1c1517", "#ce0000", "#45060e", "#ffc9c2", "#eceef1"];
+const BAR = ["#00a0e3", "#e5007e", "#ffe100", "#1c1517", "#b3171f", "#211d1f", "#f0d3ce", "#eceef1"];
 
 /** One printer's crop mark: an L of two short rules set off the corner it marks. */
 function Crop({ className }: { className: string }) {
@@ -90,14 +27,12 @@ function Crop({ className }: { className: string }) {
 
 /**
  * Product-line opener, set as a press proof. A film web runs through the field over two rollers (they turn as
- * the page scrolls); the photograph is the proof, with crop marks, a registration target and a colour bar; a job
- * ticket carries the product's own drawing; the range index moves between the six products; and the spec strip
- * reads like a gauge. Every colour comes from the page's tone, so the six heroes are one family.
+ * the page scrolls); the photograph is the proof, with crop marks, a registration target and a colour bar; the range
+ * index moves between the six products; and the spec strip reads like a gauge. Every colour comes from the page's tone, so the six heroes are one family.
  */
 export function RangeHero({
   slug,
   name,
-  note,
   lead,
   tone,
   photo,
@@ -107,6 +42,7 @@ export function RangeHero({
 }: {
   slug: ProductSlug;
   name: string;
+  /** Kept for callers; the hero no longer shows a note card. */
   note?: string;
   lead?: ReactNode;
   tone: Tone;
@@ -140,7 +76,6 @@ export function RangeHero({
       .from("[data-crop]", { autoAlpha: 0, scale: 0.4, duration: 0.4, ease: "back.out(2)", stagger: 0.06 }, 0.9)
       .from("[data-reg]", { autoAlpha: 0, rotate: -120, scale: 0.5, duration: 0.7, ease: "back.out(1.6)" }, 0.95)
       .from("[data-swatch]", { scaleY: 0, transformOrigin: "50% 100%", duration: 0.3, ease: "power2.out", stagger: 0.04 }, 1)
-      .from("[data-ticket]", { y: 40, rotate: 6, autoAlpha: 0, duration: 0.8, ease: "back.out(1.4)" }, 1.05)
       .from("[data-spec-cell]", { y: 18, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.07 }, 0.7)
       .from("[data-index]", { y: -10, autoAlpha: 0, duration: 0.5, ease: "power3.out", stagger: 0.04 }, 0.4);
     // The misprint: two plates land off register and pull into the black.
@@ -159,7 +94,6 @@ export function RangeHero({
         const st = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
         gsap.to("[data-roller-spin]", { rotate: 300, svgOrigin: "0 0", ease: "none", scrollTrigger: st });
         gsap.to("[data-photo-drift]", { yPercent: 10, ease: "none", scrollTrigger: st });
-        gsap.to("[data-ticket-drift]", { y: -60, ease: "none", scrollTrigger: st });
         gsap.to("[data-web-svg]", { yPercent: -6, ease: "none", scrollTrigger: st });
       });
       return () => mm.revert();
@@ -316,26 +250,6 @@ export function RangeHero({
                 <path d="M20 2 V38 M2 20 H38" stroke="currentColor" strokeWidth="1.2" />
               </svg>
 
-              {/* Job ticket: what this proof is of, with the product's drawing */}
-              <div
-                data-ticket-drift
-                className="absolute bottom-4 left-[var(--gutter)] lg:-bottom-[min(2rem,3svh)] lg:left-0 lg:-translate-x-[38%]"
-              >
-                <div
-                  data-ticket
-                  className="w-[13.5rem] -rotate-2 rounded-[var(--radius-lg)] bg-white p-3.5 text-ink ring-1 ring-ink/10 sm:w-[15rem] sm:p-4"
-                >
-                  <div className="flex items-start justify-between gap-3">
-                    <span className="tabular text-[0.7rem] font-semibold uppercase tracking-[0.14em] text-ink-soft">Job {no}</span>
-                    <svg aria-hidden viewBox="0 0 48 48" className="size-11 text-crimson sm:size-12">
-                      <Glyph slug={slug} />
-                    </svg>
-                  </div>
-                  <p className="display mt-1 text-[1.35rem] leading-none sm:text-[1.5rem]">{name}</p>
-                  {note && <div aria-hidden className="my-2.5 border-t border-dashed border-ink/25" />}
-                  {note && <p className="text-[0.82rem] leading-snug text-ink-soft">{note}</p>}
-                </div>
-              </div>
             </div>
           </figure>
         </div>

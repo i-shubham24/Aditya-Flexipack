@@ -147,7 +147,7 @@ export function JobTicket() {
             <span className="flex items-end justify-between gap-3">
               <Live value={product} className="display min-w-0 text-d2" bar="h-[0.9em] w-36 bg-white/20" />
               <span className={`w-16 shrink-0 transition-opacity duration-300 ${pack ? "opacity-100" : "opacity-30"}`}>
-                <Pack format={pack ?? "standup"} ink={pack ? "#45060e" : "#a10000"} />
+                <Pack format={pack ?? "standup"} ink={pack ? "#211d1f" : "#8f1219"} />
               </span>
             </span>
           </Block>

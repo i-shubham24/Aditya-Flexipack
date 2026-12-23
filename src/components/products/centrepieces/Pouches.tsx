@@ -66,8 +66,8 @@ function formats(hatch: string, clip: string): Format[] {
       ),
       details: (
         <>
-          <rect x="266" y="142" width="48" height="48" rx="4" fill="#a10000" stroke={W} strokeWidth="3" />
-          <rect x="254" y="100" width="72" height="44" rx="8" fill="#a10000" stroke={W} strokeWidth="3" />
+          <rect x="266" y="142" width="48" height="48" rx="4" fill="#8f1219" stroke={W} strokeWidth="3" />
+          <rect x="254" y="100" width="72" height="44" rx="8" fill="#8f1219" stroke={W} strokeWidth="3" />
           <path d="M262 114 H318 M262 126 H318" stroke={W} strokeWidth="2" opacity="0.6" />
           {notch(410, 246, -1)}
         </>
@@ -111,7 +111,7 @@ function formats(hatch: string, clip: string): Format[] {
       ),
       details: (
         <>
-          <path d="M150 150 H430" stroke="#ce0000" strokeWidth="5" />
+          <path d="M150 150 H430" stroke="#b3171f" strokeWidth="5" />
           <path d="M150 150 H430" stroke={W} strokeWidth="2.5" strokeDasharray="10 8" />
           {notch(430, 186, -1)}
         </>
@@ -249,7 +249,7 @@ export function PouchesCentrepiece() {
               </marker>
             </defs>
 
-            <path ref={outline} d={STANDUP} fill="#a10000" stroke={W} strokeWidth="3" strokeLinejoin="round" />
+            <path ref={outline} d={STANDUP} fill="#8f1219" stroke={W} strokeWidth="3" strokeLinejoin="round" />
 
             {shapes.map((s, i) => (
               <g

@@ -21,7 +21,7 @@ const ENQUIRY = "/packaging-partnership/#begin";
 const STRIP = [
   { face: "bg-white", seal: "var(--color-foil-2)", name: "text-ink", items: "text-ink-soft", knob: "bg-ink text-white", ring: "" },
   { face: "bg-wine", seal: "var(--color-wine-2)", name: "text-white", items: "text-white/80", knob: "bg-crimson text-white", ring: "focus-visible:outline-white!" },
-  { face: "bg-blush", seal: "#ffb4aa", name: "text-wine", items: "text-wine", knob: "bg-wine text-white", ring: "" },
+  { face: "bg-blush", seal: "#e8bcb5", name: "text-wine", items: "text-wine", knob: "bg-wine text-white", ring: "" },
 ] as const;
 
 // The seal a sachet hangs from, with a V tear notch cut into its right edge.

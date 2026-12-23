@@ -3,13 +3,13 @@ import { Pack, type PackFormat } from "@/components/ui/Pack";
 
 /** The old About page's application areas, each shown with the pack format it typically runs in. */
 const AREAS: { name: string; format: PackFormat; tone: string; ink?: string }[] = [
-  { name: "Biscuits and cakes", format: "pillow", tone: "bg-crimson text-white", ink: "#45060e" },
+  { name: "Biscuits and cakes", format: "pillow", tone: "bg-crimson text-white", ink: "#211d1f" },
   { name: "Confectionery", format: "wrapper", tone: "bg-white text-ink" },
-  { name: "Shrink films and collation packs", format: "polybag", tone: "bg-wine text-white", ink: "#ce0000" },
+  { name: "Shrink films and collation packs", format: "polybag", tone: "bg-wine text-white", ink: "#b3171f" },
   { name: "Atta, salt and oil", format: "gusset", tone: "bg-foil text-ink" },
   { name: "Pouches", format: "standup", tone: "bg-ink text-white" },
-  { name: "Home, personal and healthcare", format: "sachet", tone: "bg-white text-ink", ink: "#45060e" },
-  { name: "Aluminium foil based wrappers", format: "laddi", tone: "bg-crimson text-white", ink: "#45060e" },
+  { name: "Home, personal and healthcare", format: "sachet", tone: "bg-white text-ink", ink: "#211d1f" },
+  { name: "Aluminium foil based wrappers", format: "laddi", tone: "bg-crimson text-white", ink: "#211d1f" },
   { name: "Pet food and meat packaging", format: "spout", tone: "bg-foil text-ink" },
 ];
 

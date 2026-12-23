@@ -13,7 +13,7 @@ import type { Tone } from "@/components/system/tones";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const HILL = "#3a040b";
+const HILL = "#dfe2e6";
 
 // The three things the old Sustainability page leads with, as figures.
 const STATS = [
@@ -51,19 +51,19 @@ export function SustainHero(props?: { title?: string; intro?: ReactNode; tone?: 
   );
 
   return (
-    <section ref={root} data-hero="dark" aria-labelledby="page-title" className="hero-h">
-      <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-wine text-white">
+    <section ref={root} data-hero="light" aria-labelledby="page-title" className="hero-h">
+      <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-foil text-ink">
 
         <div className="shell page-grid relative flex-1 items-end gap-y-8 pt-[calc(var(--header-h)+1.5rem)]">
           <div className="span-lead relative z-10 pb-[clamp(1rem,5svh,4rem)]">
             <h1 id="page-title" data-hero-title className="display text-d1">
-              Sustainable by design.
+              Sustainable <span className="text-crimson">by design.</span>
             </h1>
-            <p data-hero-fade className="mt-5 max-w-[30rem] text-lead text-white/85">
+            <p data-hero-fade className="mt-5 max-w-[30rem] text-lead text-ink-soft">
               Clean energy, saved water and recycled waste, on one 18-acre campus.
             </p>
             <div data-hero-fade className="mt-7">
-              <ButtonLink href="/packaging-partnership/" tone="white">
+              <ButtonLink href="/packaging-partnership/" tone="crimson">
                 Talk to us
               </ButtonLink>
             </div>
@@ -71,7 +71,7 @@ export function SustainHero(props?: { title?: string; intro?: ReactNode; tone?: 
 
           <div className="span-side flex justify-center lg:justify-end">
             <div data-sun-scroll className="w-[min(60vw,19rem)] lg:w-[min(26vw,24rem)]">
-              <div data-hero-photo className="rounded-full bg-blush p-[4%]">
+              <div data-hero-photo className="rounded-full bg-white p-[4%]">
                 <div className="relative aspect-square overflow-hidden rounded-full">
                   <Image
                     src="/media/plant/plant-exterior.webp"
@@ -102,7 +102,7 @@ export function SustainHero(props?: { title?: string; intro?: ReactNode; tone?: 
                       <CountUp value={s.value} />
                       {s.unit && <span className="ml-1.5 text-[0.55em]">{s.unit}</span>}
                     </span>
-                    <span className="block text-small text-white/75 sm:mt-1.5">{s.label}</span>
+                    <span className="block text-small text-ink-soft sm:mt-1.5">{s.label}</span>
                   </dd>
                 </div>
               ))}

@@ -18,10 +18,10 @@ const FOIL3 = "#c6cbd1";
 /** Fat crimp ridges as a repeating zig-zag, so the texture tiles at any bag size instead of stretching. */
 const svgUrl = (svg: string) => `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 const CRIMP_DOWN = svgUrl(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' preserveAspectRatio='none'><path d='M0 2 12 10 24 2' fill='none' stroke='#ce0000' stroke-width='3' stroke-linejoin='round'/></svg>",
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 12' preserveAspectRatio='none'><path d='M0 2 12 10 24 2' fill='none' stroke='#b3171f' stroke-width='3' stroke-linejoin='round'/></svg>",
 );
 const CRIMP_ACROSS = svgUrl(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24' preserveAspectRatio='none'><path d='M2 0 10 12 2 24' fill='none' stroke='#ce0000' stroke-width='3' stroke-linejoin='round'/></svg>",
+  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 24' preserveAspectRatio='none'><path d='M2 0 10 12 2 24' fill='none' stroke='#b3171f' stroke-width='3' stroke-linejoin='round'/></svg>",
 );
 
 /**

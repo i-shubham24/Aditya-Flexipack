@@ -2,12 +2,12 @@ import type { ReactNode } from "react";
 
 /** Bin colours from the logo palette: the body, its rim and the dark opening behind the scooped front. */
 export const BINS = {
-  crimson: { body: "#ce0000", bg: "bg-crimson", lip: "#b80000", inside: "#1c1517", pressed: "group-aria-pressed:bg-ink" },
-  wine: { body: "#45060e", bg: "bg-wine", lip: "#5c0b15", inside: "#1c1517", pressed: "group-aria-pressed:bg-crimson" },
-  blush: { body: "#ffc9c2", bg: "bg-blush", lip: "#ffb4aa", inside: "#a10000", pressed: "group-aria-pressed:bg-crimson" },
+  crimson: { body: "#b3171f", bg: "bg-crimson", lip: "#a1161d", inside: "#1c1517", pressed: "group-aria-pressed:bg-ink" },
+  wine: { body: "#211d1f", bg: "bg-wine", lip: "#2e292b", inside: "#1c1517", pressed: "group-aria-pressed:bg-crimson" },
+  blush: { body: "#f0d3ce", bg: "bg-blush", lip: "#e8bcb5", inside: "#8f1219", pressed: "group-aria-pressed:bg-crimson" },
   ink: { body: "#1c1517", bg: "bg-ink", lip: "#2a2124", inside: "#141518", pressed: "group-aria-pressed:bg-crimson" },
   foil: { body: "#dfe2e6", bg: "bg-foil-2", lip: "#c6cbd1", inside: "#8b9198", pressed: "group-aria-pressed:bg-crimson" },
-  deep: { body: "#a10000", bg: "bg-crimson-deep", lip: "#8c0000", inside: "#45060e", pressed: "group-aria-pressed:bg-ink" },
+  deep: { body: "#8f1219", bg: "bg-crimson-deep", lip: "#7d1217", inside: "#211d1f", pressed: "group-aria-pressed:bg-ink" },
 } as const;
 
 export type BinColour = keyof typeof BINS;

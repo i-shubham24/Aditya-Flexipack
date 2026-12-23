@@ -78,7 +78,7 @@ export function Loader() {
           <path
             key={b.origin}
             d={b.d}
-            fill="#45060e"
+            fill="#211d1f"
             className="loader-blob"
             style={{ transformOrigin: b.origin, ["--i" as string]: i, ["--turn" as string]: b.turn }}
           />
@@ -90,7 +90,7 @@ export function Loader() {
             <defs>
               <path id="loader-ring" d="M100 100 m-80 0 a80 80 0 1 1 160 0 a80 80 0 1 1 -160 0" />
             </defs>
-            <text className="display" fontSize="15" fill="#ffc9c2" textLength="500" lengthAdjust="spacing">
+            <text className="display" fontSize="15" fill="#f0d3ce" textLength="500" lengthAdjust="spacing">
               <textPath href="#loader-ring">Quality is our identity &#8226; Aditya Flexipack &#8226;</textPath>
             </text>
           </svg>

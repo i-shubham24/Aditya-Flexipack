@@ -12,8 +12,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export type HeroTone = "crimson" | "wine" | "wash" | "foil";
 
 const TONES: Record<HeroTone, { bg: string; ink: string; note: string; sub: string; layers: [string, string, string]; dark: boolean }> = {
-  crimson: { bg: "bg-crimson", ink: "text-white", note: "text-blush", sub: "text-white/90", layers: ["#dc0a05", "#e81911", "#b80000"], dark: true },
-  wine: { bg: "bg-wine", ink: "text-white", note: "text-blush", sub: "text-white/80", layers: ["#520912", "#5c0b15", "#3a040b"], dark: true },
+  crimson: { bg: "bg-crimson", ink: "text-white", note: "text-blush", sub: "text-white/90", layers: ["#bd1d22", "#c4262a", "#a1161d"], dark: true },
+  wine: { bg: "bg-wine", ink: "text-white", note: "text-blush", sub: "text-white/80", layers: ["#2a2527", "#2e292b", "#191617"], dark: true },
   wash: { bg: "bg-crimson-wash", ink: "text-wine", note: "text-crimson", sub: "text-ink-soft", layers: ["#ffd9d3", "#ffcfc8", "#ffece9"], dark: false },
   foil: { bg: "bg-foil", ink: "text-ink", note: "text-crimson", sub: "text-ink-soft", layers: ["#e4e7eb", "#dadee3", "#f4f5f7"], dark: false },
 };

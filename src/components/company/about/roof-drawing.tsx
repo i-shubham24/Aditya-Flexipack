@@ -9,9 +9,9 @@ export const BAY_W = 200;
 export const ROOM_Y = 172;
 export const ROOM_H = 180;
 
-export const CRIMSON = "#ce0000";
-export const CRIMSON_LIGHT = "#ff4b3e";
-export const WINE = "#45060e";
+export const CRIMSON = "#b3171f";
+export const CRIMSON_LIGHT = "#ec7a6f";
+export const WINE = "#211d1f";
 export const FOIL_2 = "#dfe2e6";
 export const FOIL_3 = "#c6cbd1";
 export const WHITE = "#ffffff";

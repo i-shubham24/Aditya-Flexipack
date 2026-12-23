@@ -6,16 +6,16 @@ import { CountUp } from "@/components/company/common/CountUp";
 import { useHeroIntro } from "@/components/heroes/useHeroIntro";
 import { facts } from "@/content/site";
 
-// The four published figures, each on its own colour block from the logo palette.
+// The four published figures, set as a white and charcoal checkerboard on the silver field.
 const BLOCKS = [
-  { value: facts.years.value, label: "years in flexible packaging", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
-  { value: facts.team.value, label: "skilled people", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
-  { value: facts.capacity.value, label: "MT of laminates a month", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
-  { value: facts.acres.value, label: "acre campus near Kanpur", look: "bg-white/[0.08] text-white ring-1 ring-inset ring-white/15" },
+  { value: facts.years.value, label: "years in flexible packaging", look: "bg-white text-ink ring-1 ring-inset ring-foil-3/70" },
+  { value: facts.team.value, label: "skilled people", look: "bg-press text-white" },
+  { value: facts.capacity.value, label: "MT of laminates a month", look: "bg-press text-white" },
+  { value: facts.acres.value, label: "acre campus near Kanpur", look: "bg-white text-ink ring-1 ring-inset ring-foil-3/70" },
 ];
 
 /**
- * About opener: the headline on the wine field beside a block grid, Aardvark style: one real photo of the plant and
+ * About opener: the headline on the logo's silver field beside a block grid, Aardvark style: one real photo of the plant and
  * the four figures that sum up the company, each counting up on its own colour block as the hero settles.
  */
 export function AboutHero({ actions }: { actions?: ReactNode }) {
@@ -26,15 +26,15 @@ export function AboutHero({ actions }: { actions?: ReactNode }) {
   });
 
   return (
-    <section ref={root} data-hero="dark" aria-labelledby="page-title" className="hero-h">
-      <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-wine text-white">
+    <section ref={root} data-hero="light" aria-labelledby="page-title" className="hero-h">
+      <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-foil text-ink">
 
         <div className="shell page-grid relative flex-1 content-center items-center gap-y-10 pb-[clamp(1.5rem,5svh,3rem)] pt-[calc(var(--header-h)+1.5rem)]">
           <div className="col-span-full lg:col-[1/7]">
             <h1 id="page-title" data-hero-title className="display text-[clamp(2.8rem,6vw,6rem)] leading-[0.9]">
-              25 years of packaging India&apos;s food brands
+              <span className="text-crimson">25 years</span> of packaging India&apos;s food brands
             </h1>
-            <p data-hero-fade className="mt-5 max-w-[30rem] text-lead text-white/85">
+            <p data-hero-fade className="mt-5 max-w-[30rem] text-lead text-ink-soft">
               A family business near Kanpur that grew from one unit into a backward-integrated, 18-acre plant.
             </p>
             {actions && (

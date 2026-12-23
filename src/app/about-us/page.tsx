@@ -50,10 +50,10 @@ export default function AboutPage() {
       <AboutHero
         actions={
           <>
-            <ButtonLink href="/contact-us/" tone="white">
+            <ButtonLink href="/contact-us/" tone="crimson">
               Contact us
             </ButtonLink>
-            <TextLink href="/products/" tone="white">
+            <TextLink href="/products/" tone="ink">
               Our products
             </TextLink>
           </>
@@ -196,7 +196,7 @@ export default function AboutPage() {
               {AREAS.map((a, i) => (
                 <li key={a.name} data-rise className="col-span-2 lg:col-span-3">
                   <span className="flex h-28 items-end sm:h-36">
-                    <Pack format={a.format} ink={i % 2 ? "#45060e" : "#ce0000"} className="h-full w-auto max-w-full" />
+                    <Pack format={a.format} ink={i % 2 ? "#211d1f" : "#b3171f"} className="h-full w-auto max-w-full" />
                   </span>
                   <h3 className="display mt-5 text-d4 text-ink">{a.name}</h3>
                 </li>

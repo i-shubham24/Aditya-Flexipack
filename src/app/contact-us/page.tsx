@@ -29,7 +29,11 @@ export default function ContactPage() {
       <section aria-labelledby="reach-title" className="py-[var(--section-y)]">
         <Rise className="shell">
           <div data-rise>
-            <SectionHeader id="reach-title" title="Contact us" />
+            <SectionHeader
+              id="reach-title"
+              title="Contact us"
+              standfirst="We build long-term partnerships with brands and vendors who share our commitment to quality, innovation and customer satisfaction."
+            />
           </div>
 
           <div className="grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
@@ -109,7 +113,7 @@ export default function ContactPage() {
             <h2 id="contact-form-title" className="display text-d2 text-ink">
               Fill the form
             </h2>
-            <p className="mt-5 max-w-[22rem] text-lead text-ink-soft">You can reach us anytime.</p>
+            <p className="mt-5 max-w-[22rem] text-lead text-ink-soft">You can reach us anytime. Tell us who you are and what you need, and the right team will get back to you.</p>
             <p className="mt-4 max-w-[22rem] text-ink-soft">
               Need packaging?{" "}
               <Link href="/packaging-partnership/#begin" className="inline-flex min-h-11 items-center font-semibold text-crimson underline underline-offset-4">

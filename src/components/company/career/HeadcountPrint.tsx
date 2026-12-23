@@ -12,8 +12,8 @@ const COLS = 25;
 const ROWS = 20;
 const PITCH = 54;
 const R = 9;
-const LIT = "#ff4b3e"; // crimson-light
-const DIM = "#5c0b15"; // wine-2
+const LIT = "#ec7a6f"; // crimson-light
+const DIM = "#2e292b"; // wine-2
 
 /** A 5 x 7 dot-matrix figure set: only the glyphs "500+" needs. */
 const FONT: Record<string, string[]> = {

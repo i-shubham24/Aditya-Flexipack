@@ -17,7 +17,7 @@ export function TicketPeek() {
           <span className="block h-3 w-1/2 rounded-[var(--radius-xs)] bg-white/20" />
         </span>
         <span className="w-20 shrink-0">
-          <Pack format="standup" ink="#45060e" />
+          <Pack format="standup" ink="#211d1f" />
         </span>
       </div>
       <div className="grid grid-cols-2 gap-[3px]">

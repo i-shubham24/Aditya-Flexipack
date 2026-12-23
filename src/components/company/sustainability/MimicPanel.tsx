@@ -8,7 +8,7 @@ import { SectionHeader } from "@/components/system/SectionHeader";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
-const LAMP_ON = "#ce0000"; // crimson
+const LAMP_ON = "#b3171f"; // crimson
 const FOIL_3 = "#cbd1d8";
 
 /** Where each flake of recycled film starts before the band closes up. */

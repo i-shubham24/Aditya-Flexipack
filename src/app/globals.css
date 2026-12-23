@@ -3,7 +3,7 @@
 
 /*
   Aditya Flexipack, v3. One palette, taken from the logo:
-  crimson (#CE0000) and its tints and shadows down to wine, the logo tagline's silvers, white and ink.
+  crimson (logo #CE0000, softened to #B3171F on screen so large red surfaces do not glare) and its tints and shadows; "wine" is now a warm charcoal so dark fields stay neutral; the logo tagline's silvers, white and ink.
 */
 @theme {
   --color-paper: #ffffff;
@@ -13,13 +13,13 @@
   --color-steel: #8b9198;
   --color-ink: #1c1517;
   --color-ink-soft: #4d4447;
-  --color-crimson: #ce0000;
-  --color-crimson-deep: #a10000;
-  --color-crimson-light: #ff4b3e;
-  --color-crimson-wash: #ffe3df;
-  --color-wine: #45060e;
-  --color-wine-2: #5c0b15;
-  --color-blush: #ffc9c2;
+  --color-crimson: #b3171f;
+  --color-crimson-deep: #8f1219;
+  --color-crimson-light: #ec7a6f;
+  --color-crimson-wash: #f7ebe8;
+  --color-wine: #211d1f;
+  --color-wine-2: #2e292b;
+  --color-blush: #f0d3ce;
   --color-press: #141518;
 
   --font-display: var(--font-cabinet), "Arial Black", sans-serif;
@@ -77,7 +77,7 @@ body {
 }
 
 body {
-  background: var(--color-wine);
+  background: var(--color-press);
   color: var(--color-ink);
   font-family: var(--font-sans);
   font-size: 1.0625rem;
