@@ -22,7 +22,7 @@ export function CareerHero({ tone }: { tone?: string } = {}) {
   void tone;
 
   useHeroIntro(root, (tl) => {
-    tl.from("[data-hero-photo]", { y: 36, scale: 0.95, autoAlpha: 0, duration: 0.75, ease: "back.out(1.5)", stagger: 0.12 }, 0.2);
+    tl.from("[data-hero-photo]", { y: 36, scale: 0.95, autoAlpha: 0, duration: 0.9, ease: "power3.out", stagger: 0.12 }, 0.2);
   });
 
   useGSAP(
@@ -32,7 +32,7 @@ export function CareerHero({ tone }: { tone?: string } = {}) {
         // One word slides up out of the slot as the next slides in; the list repeats its first word at the end.
         const tl = gsap.timeline({ repeat: -1, delay: 2.2 });
         TEAMS.forEach((_, i) => {
-          tl.to("[data-team-reel]", { yPercent: -(100 / (TEAMS.length + 1)) * (i + 1), duration: 0.55, ease: "back.inOut(1.6)" }, `+=${i ? 1.6 : 0}`);
+          tl.to("[data-team-reel]", { yPercent: -(100 / (TEAMS.length + 1)) * (i + 1), duration: 0.7, ease: "power3.inOut" }, `+=${i ? 1.6 : 0}`);
         });
         tl.set("[data-team-reel]", { yPercent: 0 });
       });
@@ -62,8 +62,7 @@ export function CareerHero({ tone }: { tone?: string } = {}) {
 
           <div className="col-span-full grid gap-[clamp(0.6rem,1.1vw,0.9rem)] lg:col-[8/13]">
             <div data-hero-photo className="rounded-[var(--radius-xl)] bg-crimson p-[clamp(1.25rem,2.4vw,2rem)] text-white">
-              <p className="hand  text-note text-blush">Your next role</p>
-              <p className="display mt-3 text-[clamp(2rem,3.6vw,3.4rem)] leading-[0.95]">
+              <p className="display text-[clamp(2rem,3.6vw,3.4rem)] leading-[0.95]">
                 <span className="sr-only">Join our {TEAMS.join(", ")} teams</span>
                 <span aria-hidden>
                   Join our

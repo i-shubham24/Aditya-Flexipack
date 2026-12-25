@@ -6,14 +6,15 @@ import { TearStrip } from "@/components/system/TearStrip";
 import { Rise } from "@/components/desk/Rise";
 import { PartnerCounts } from "@/components/desk/PartnerCounts";
 import { JobTicket } from "@/components/desk/JobTicket";
-import { Contour } from "@/components/desk/Contour";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Packaging partnership",
   description:
     "Partner with Aditya Flexipack for laminates, pouches, films, polybags, inks and cylinders. Share your requirement and our team will evaluate, sample and onboard you.",
-  alternates: { canonical: "/packaging-partnership/" },
-};
+  path: "/packaging-partnership/",
+});
 
 /** Our partnership differentiators, as published. */
 const REASONS = [
@@ -28,10 +29,11 @@ const REASONS = [
 export default function PackagingPartnershipPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([["Packaging partnership", "/packaging-partnership/"]])} />
       <PartnerHero
-        tone="ink"
+        tone="crimson"
         title="Packaging partnership"
-        intro={<p className="hand inline-block  text-[clamp(1.7rem,2.3vw,2.2rem)] text-blush">Ready to innovate? Partner with the leaders.</p>}
+        intro={<p>Ready to innovate? Partner with the leaders.</p>}
         actions={
           <ButtonLink href="#begin" tone="white">
             Begin your partnership
@@ -51,7 +53,7 @@ export default function PackagingPartnershipPage() {
                 <span aria-hidden className="display tabular block text-d3 text-crimson">
                   {String(i + 1).padStart(2, "0")}
                 </span>
-                <h3 className="display mt-4 text-d4 text-ink">{r.title}</h3>
+                <h3 className="display mt-4 text-d4 text-wine">{r.title}</h3>
                 <p className="mt-2 max-w-[24rem] text-ink-soft">{r.body}</p>
               </li>
             ))}
@@ -60,8 +62,7 @@ export default function PackagingPartnershipPage() {
       </section>
 
       <section id="begin" aria-labelledby="begin-title" className="scroll-mt-24">
-        <div className="panel bg-foil py-[var(--section-y)]">
-          <Contour hue="foil" />
+        <div className="panel bg-crimson-wash py-[var(--section-y)]">
           <div className="shell relative">
             <SectionHeader
               id="begin-title"

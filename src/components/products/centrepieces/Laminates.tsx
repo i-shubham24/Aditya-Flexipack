@@ -6,7 +6,6 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { productBySlug } from "@/content/products";
 import { SectionHeader } from "@/components/system/SectionHeader";
-import { Count } from "@/components/products/Count";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -21,7 +20,7 @@ const FILLS = [
 /**
  * Laminates, "The Lay-up". The ten laminate types are ten layers of one laminate, each carrying its solution
  * line. Scrolling presses the exploded layers together (linear scrub, no pin) until the gaps close and only the
- * stack's outer corners stay round, then the capacity plate appears. The HTML holds the laminated stack.
+ * stack's outer corners stay round. The HTML holds the laminated stack.
  */
 export function LaminatesCentrepiece() {
   const root = useRef<HTMLElement>(null);
@@ -55,7 +54,7 @@ export function LaminatesCentrepiece() {
               duration: 1,
             },
             0,
-          ).from("[data-plate]", { autoAlpha: 0, y: 24, duration: 0.12 }, 0.88);
+          );
         },
       );
       return () => mm.revert();
@@ -87,14 +86,6 @@ export function LaminatesCentrepiece() {
             );
           })}
         </ol>
-
-        {/* The capacity plate, fixed to the stack's left edge once the layers are pressed. */}
-        <p data-plate className="mt-[var(--stack)] inline-grid gap-1 rounded-[var(--radius-md)] bg-ink px-6 py-5 text-white">
-          <span className="text-small text-white/80">Laminates production capacity</span>
-          <span className="display text-d3">
-            <Count value="4,000" /> MT/month
-          </span>
-        </p>
       </div>
     </section>
   );

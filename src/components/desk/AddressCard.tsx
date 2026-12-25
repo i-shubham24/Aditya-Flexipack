@@ -5,9 +5,9 @@ import { ArrowUpRight, Check, Copy, Mail, Phone } from "lucide-react";
 
 const row = "group/act flex min-h-12 w-full items-stretch gap-[3px] text-left text-[0.98rem] font-semibold";
 const labelCls =
-  "flex min-w-0 flex-1 items-center rounded-[var(--radius-sm)] bg-foil px-5 py-3 text-ink [overflow-wrap:anywhere] transition-transform duration-300 ease-[var(--ease-back)] group-hover/act:-translate-y-0.5";
+  "flex min-w-0 flex-1 items-center rounded-[var(--radius-sm)] bg-foil px-5 py-3 text-ink [overflow-wrap:anywhere] transition-transform duration-200 ease-out group-hover/act:-translate-y-0.5";
 const knobCls =
-  "grid w-12 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-ink text-white transition-transform duration-300 ease-[var(--ease-back)] group-hover/act:-translate-y-0.5";
+  "grid w-12 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-wine text-white transition-transform duration-200 ease-out group-hover/act:-translate-y-0.5";
 
 function Act({ href, icon, children, external }: { href: string; icon: ReactNode; children: ReactNode; external?: boolean }) {
   return (

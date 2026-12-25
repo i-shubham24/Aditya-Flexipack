@@ -5,6 +5,7 @@ import { NumberedList } from "@/components/system/NumberedList";
 import type { PhotoSlot } from "./sheet";
 import type { Tone } from "@/components/system/tones";
 import type { ReactNode } from "react";
+import { Count } from "./Count";
 
 const FIT: Record<PhotoSlot["fit"], { cls: string; sizes: string }> = {
   // 648 px plant photos: never wider than four columns (or 27rem when the grid stacks).
@@ -84,6 +85,44 @@ export function ProductList({ title, items, slot }: { title: string; items: stri
         <NumberedList className="span-lead" items={items.map((title) => ({ title }))} dark={t.dark} />
         <Photo slot={slot} dark={t.dark} />
       </div>
+    </Panel>
+  );
+}
+
+/**
+ * Laminates' closing panel, where the other lines carry their list: the plant's laminate capacity and the four key
+ * facts, on the same wine field the other pages close on.
+ */
+export function CapacityPanel({ facts, action }: { facts: { value: string; label: string }[]; action: ReactNode }) {
+  return (
+    <Panel field="wine" labelledBy="capacity-title">
+      <div className="page-grid items-end gap-y-[var(--stack)] text-white">
+        <div className="span-lead">
+          <h2 id="capacity-title" className="display text-d2">
+            Laminates at scale
+          </h2>
+          <p className="mt-6 max-w-measure text-lead text-white/85">Ten structures, made and laminated on one campus, for India&apos;s leading brands.</p>
+          <div className="mt-8">{action}</div>
+        </div>
+        <p className="span-side rounded-[var(--radius-xl)] bg-crimson p-7">
+          <span className="block text-small text-white/85">Laminates production capacity</span>
+          <span className="display mt-2 block text-d2">
+            <Count value="4,000" /> MT
+          </span>
+          <span className="mt-1 block text-small text-white/85">every month</span>
+        </p>
+      </div>
+      <dl className="page-grid mt-[var(--stack)] gap-y-6">
+        {facts.map((f) => (
+          <div key={f.label} className="col-span-2 sm:col-span-4 lg:col-span-3">
+            <dt className="sr-only">{f.label}</dt>
+            <dd>
+              <span className="display block text-d4 text-white">{f.value}</span>
+              <span className="mt-1.5 block text-small leading-snug text-white/80">{f.label}</span>
+            </dd>
+          </div>
+        ))}
+      </dl>
     </Panel>
   );
 }

@@ -3,7 +3,8 @@
 
 /*
   Aditya Flexipack, v3. One palette, taken from the logo:
-  crimson (logo #CE0000, softened to #B3171F on screen so large red surfaces do not glare) and its tints and shadows; "wine" is now a warm charcoal so dark fields stay neutral; the logo tagline's silvers, white and ink.
+  crimson (logo #CE0000, set a touch richer at #D0101B on screen) and its bright tints down to a deep wine, the logo
+  tagline's silvers, white and ink. Bright and warm: light fields are blush and white, dark fields are wine, never charcoal.
 */
 @theme {
   --color-paper: #ffffff;
@@ -13,13 +14,13 @@
   --color-steel: #8b9198;
   --color-ink: #1c1517;
   --color-ink-soft: #4d4447;
-  --color-crimson: #b3171f;
-  --color-crimson-deep: #8f1219;
-  --color-crimson-light: #ec7a6f;
-  --color-crimson-wash: #f7ebe8;
-  --color-wine: #211d1f;
-  --color-wine-2: #2e292b;
-  --color-blush: #f0d3ce;
+  --color-crimson: #d0101b;
+  --color-crimson-deep: #a50d15;
+  --color-crimson-light: #ff6a5c;
+  --color-crimson-wash: #fff1ee;
+  --color-wine: #4a0912;
+  --color-wine-2: #5e0f1a;
+  --color-blush: #ffd7d0;
   --color-press: #141518;
 
   --font-display: var(--font-cabinet), "Arial Black", sans-serif;
@@ -221,51 +222,85 @@ select {
   display: none;
 }
 .loader {
-  animation: loader-out 0.35s 0.7s ease-out forwards;
+  animation: loader-out 1.05s 1.55s linear forwards;
 }
-.loader-blob,
-.loader-ring {
-  display: none;
+.loader-field {
+  animation: loader-field 0.01s 1.55s linear forwards;
+}
+.loader-blob {
+  transform-box: fill-box;
+  animation: loader-blob 0.95s calc(1.55s + var(--i) * 0.07s) cubic-bezier(0.76, 0, 0.24, 1) forwards;
 }
 .loader-af {
+  scale: 0;
+  animation:
+    loader-pop 0.65s 0.15s var(--ease-back) forwards,
+    loader-leave 0.32s 1.45s ease-in forwards;
+}
+.loader-ring {
   opacity: 0;
-  animation: loader-in 0.35s 0.05s ease-out forwards;
+  animation:
+    loader-ring-in 0.5s 0.45s ease-out forwards,
+    spin 9s linear infinite,
+    loader-leave 0.32s 1.42s ease-in forwards;
 }
 @keyframes loader-out {
-  to { opacity: 0; visibility: hidden; }
+  0%, 94% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
 }
-@keyframes loader-in {
-  to { opacity: 1; }
+@keyframes loader-field {
+  to { opacity: 0; }
+}
+@keyframes loader-blob {
+  to { transform: rotate(var(--turn)) scale(0); }
+}
+@keyframes loader-pop {
+  from { scale: 0; rotate: -14deg; }
+  to { scale: 1; rotate: 0deg; }
+}
+@keyframes loader-ring-in {
+  from { opacity: 0; scale: 0.8; }
+  to { opacity: 1; scale: 1; }
 }
 @keyframes loader-leave {
   from { opacity: 1; }
-  to { opacity: 0; }
+  to { opacity: 0; scale: 0.6; }
 }
 
-/* Later loads in the same session: a brief fade only. */
+/* Later loads in the same session: the mark is already there and the field breaks up within half a second. */
 [data-loader-short] .loader {
-  animation-delay: 0.15s;
-  animation-duration: 0.25s;
+  animation-delay: 0.42s;
+}
+[data-loader-short] .loader-field {
+  animation-delay: 0.42s;
+}
+[data-loader-short] .loader-blob {
+  animation-delay: calc(0.42s + var(--i) * 0.06s);
+  animation-duration: 0.8s;
 }
 [data-loader-short] .loader-af {
+  scale: 1;
+  animation: loader-leave 0.28s 0.12s ease-in forwards;
+}
+[data-loader-short] .loader-ring {
   opacity: 1;
-  animation: none;
+  animation: loader-leave 0.28s 0.1s ease-in forwards;
 }
 
-/* Between pages: a brief fade from the brand colour. */
+/* Between pages: a wine curtain with a wavy hem lifts off the page that just arrived. */
 .route-curtain {
   position: fixed;
   inset: 0;
   z-index: 70;
   pointer-events: none;
-  animation: curtain-lift 0.4s 0.05s ease-out both;
+  animation: curtain-lift 0.9s 0.05s cubic-bezier(0.65, 0, 0.35, 1) both;
 }
 .route-curtain-mark {
   animation: loader-leave 0.3s 0.05s ease-in forwards;
 }
 @keyframes curtain-lift {
-  from { opacity: 1; }
-  to { opacity: 0; visibility: hidden; }
+  from { translate: 0 0; }
+  to { translate: 0 -130%; }
 }
 @media (prefers-reduced-motion: reduce) {
   .route-curtain {
@@ -278,6 +313,7 @@ select {
   shows in place and then jumps back to its start. If the scripts never arrive, the failsafe shows them anyway.
 */
 .js [data-word],
+.js [data-pop],
 .js [data-hero-fade],
 .js [data-hero-title],
 .js [data-hero-teaser],
@@ -294,6 +330,7 @@ select {
 }
 @media (prefers-reduced-motion: reduce) {
   .js [data-word],
+  .js [data-pop],
   .js [data-hero-fade],
   .js [data-hero-title],
   .js [data-hero-teaser],
@@ -305,6 +342,40 @@ select {
     visibility: visible;
     animation: none;
   }
+}
+
+/*
+  Home hero ambience, all quiet and slow: the crimson contours breathe sideways, each pouch bobs on its own
+  clock, and a soft band of light crosses the printed film every few seconds, as it would under shop lights.
+*/
+@media (prefers-reduced-motion: no-preference) {
+  .hero-drift {
+    animation: hero-drift var(--dur, 15s) ease-in-out infinite alternate;
+  }
+  .hero-bob {
+    animation: hero-bob var(--bob-dur, 3.5s) var(--bob-delay, 0s) ease-in-out infinite alternate;
+  }
+  .hero-sheen {
+    mask-size: 100% 100%;
+    -webkit-mask-size: 100% 100%;
+    background: linear-gradient(105deg, transparent 38%, rgb(255 255 255 / 0.42) 50%, transparent 62%) no-repeat;
+    background-size: 260% 100%;
+    background-position: 160% 0;
+    mix-blend-mode: soft-light;
+    animation: hero-sheen 7s var(--sheen-delay, 2s) cubic-bezier(0.45, 0, 0.2, 1) infinite;
+  }
+}
+@keyframes hero-drift {
+  from { translate: 0 0; }
+  to { translate: var(--drift, 3%) 1.5%; }
+}
+@keyframes hero-bob {
+  from { translate: 0 0; }
+  to { translate: 0 var(--bob, -8px); }
+}
+@keyframes hero-sheen {
+  0% { background-position: 160% 0; }
+  22%, 100% { background-position: -60% 0; }
 }
 
 /*

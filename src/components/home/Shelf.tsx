@@ -8,17 +8,17 @@ const BRIEF = ["Product and pack format", "Structure or barrier needs, if known"
 export function Shelf() {
   return (
     <section aria-labelledby="shelf-title" className="pt-[var(--frame)]">
-      <div className="panel bg-crimson py-[var(--section-y)] text-white">
+      <div className="py-[var(--section-y)] text-ink">
         <div className="shell grid gap-12 lg:grid-cols-12 lg:gap-6">
           <div className="lg:col-span-6">
-            <h2 id="shelf-title" className="display text-d2">
-              Tell us about your next pack.
+            <h2 id="shelf-title" className="display text-d2 text-wine">
+              Tell us about your <span className="text-crimson">next pack.</span>
             </h2>
-            <p className="mt-6 max-w-[32rem] text-[1.06rem] leading-relaxed text-white/85">
+            <p className="mt-6 max-w-[32rem] text-[1.06rem] leading-relaxed text-ink-soft">
               Share a brief and our team will come back with a suggested structure, samples and a quote.
             </p>
             <div className="mt-8 flex flex-wrap gap-3">
-              <ButtonLink href="/contact-us/" tone="white">
+              <ButtonLink href="/contact-us/">
                 Start an enquiry
               </ButtonLink>
               <ButtonLink href="/packaging-partnership/" tone="wine" plain>
@@ -29,27 +29,27 @@ export function Shelf() {
 
           <div className="grid gap-8 sm:grid-cols-2 lg:col-span-6">
             <div>
-              <h3 className="text-[1.06rem] font-semibold">What to include</h3>
-              <ul className="mt-4 grid gap-3 border-t border-white/25 pt-4">
+              <h3 className="text-[1.06rem] font-semibold text-wine">What to include</h3>
+              <ul className="mt-4 grid gap-3 border-t border-crimson-wash pt-4">
                 {BRIEF.map((b) => (
-                  <li key={b} className="text-[0.98rem] leading-snug text-white/85">
+                  <li key={b} className="text-[0.98rem] leading-snug text-ink-soft">
                     {b}
                   </li>
                 ))}
               </ul>
             </div>
             <div>
-              <h3 className="text-[1.06rem] font-semibold">Talk to us directly</h3>
-              <ul className="mt-4 grid gap-1 border-t border-white/25 pt-3">
+              <h3 className="text-[1.06rem] font-semibold text-wine">Talk to us directly</h3>
+              <ul className="mt-4 grid gap-1 border-t border-crimson-wash pt-3">
                 <li>
                   <a href={site.phoneHref} className="flex min-h-11 items-center gap-3 text-[0.98rem] font-medium hover:underline">
-                    <Phone aria-hidden className="size-4 text-white/70" />
+                    <Phone aria-hidden className="size-4 text-crimson" />
                     {site.phone}
                   </a>
                 </li>
                 <li>
                   <a href={`mailto:${site.email}`} className="flex min-h-11 items-center gap-3 text-[0.98rem] font-medium hover:underline">
-                    <Mail aria-hidden className="size-4 text-white/70" />
+                    <Mail aria-hidden className="size-4 text-crimson" />
                     {site.email}
                   </a>
                 </li>

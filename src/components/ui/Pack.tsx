@@ -14,7 +14,7 @@ type Props = {
  * Flat, exact pack silhouettes for each format we convert.
  * Crimson print over bare foil, with crimped seals, the way the real laminate reads.
  */
-export function Pack({ format, className = "", ink = "#b3171f", label }: Props) {
+export function Pack({ format, className = "", ink = "#d0101b", label }: Props) {
   const id = useId().replace(/[:]/g, "");
   const foil = `foil-${id}`;
   const shade = `shade-${id}`;

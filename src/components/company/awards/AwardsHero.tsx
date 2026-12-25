@@ -19,8 +19,8 @@ const STATS = [
 ];
 
 /**
- * Awards and certifications opener: the five certification seals stamp down one after another on the crimson
- * field, and the honours count up along the foot, sized to mirror the products page hero height.
+ * Awards and certifications opener: the five certification marks rise in on white tiles on the crimson field,
+ * and the honours count up along the foot.
  */
 export function AwardsHero({ tone }: { tone?: string } = {}) {
   const root = useRef<HTMLElement>(null);
@@ -29,7 +29,7 @@ export function AwardsHero({ tone }: { tone?: string } = {}) {
   useHeroIntro(root, (tl) => {
     tl.from(
       "[data-hero-photo]",
-      { scale: 1.7, rotate: -12, autoAlpha: 0, duration: 0.55, ease: "back.out(2.2)", stagger: 0.14 },
+      { y: 20, autoAlpha: 0, duration: 0.7, ease: "power3.out", stagger: 0.08 },
       0.2,
     );
   });

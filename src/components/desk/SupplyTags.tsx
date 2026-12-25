@@ -2,10 +2,10 @@
 
 import { VENDOR_PRODUCTS } from "@/content/forms";
 
-const LOOKS = ["bg-crimson text-white", "bg-blush text-wine", "bg-white text-wine", "bg-ink text-white"];
+const LOOKS = ["bg-crimson text-white", "bg-blush text-wine", "bg-white text-wine", "bg-crimson-deep text-white"];
 
 /**
- * Vendor hero object: everything the plant buys, as chunky colour tags. Picking one jumps to the form with
+ * Vendor hero object: everything the plant buys, as colour tags. Picking one jumps to the form with
  * "Product you supply" already chosen.
  */
 export function SupplyTags({ form = "#vendor-form" }: { form?: string }) {
@@ -18,14 +18,14 @@ export function SupplyTags({ form = "#vendor-form" }: { form?: string }) {
 
   return (
     <div>
-      <p className="hand  text-[clamp(1.7rem,2.2vw,2.1rem)] text-blush">What we buy</p>
+      <p className="text-[1.05rem] font-semibold text-white/85">What we buy</p>
       <ul className="mt-4 flex flex-wrap gap-2.5">
         {VENDOR_PRODUCTS.map((p, i) => (
           <li key={p}>
             <a
               href={form}
               onClick={() => pick(p)}
-              className={`display inline-flex min-h-12 items-center rounded-[var(--radius-sm)] px-4 py-1 text-[clamp(1.05rem,1.35vw,1.25rem)] transition-transform duration-300 ease-[var(--ease-back)] hover:-translate-y-0.5 ${LOOKS[i % LOOKS.length]}`}
+              className={`display inline-flex min-h-12 items-center rounded-[var(--radius-sm)] px-4 py-1 text-[clamp(1.05rem,1.35vw,1.25rem)] transition-transform duration-200 ease-out hover:-translate-y-0.5 ${LOOKS[i % LOOKS.length]}`}
             >
               {p}
             </a>

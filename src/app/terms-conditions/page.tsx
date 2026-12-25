@@ -4,16 +4,17 @@ import { DocHero } from "@/components/heroes/DocHero";
 import { TearStrip } from "@/components/system/TearStrip";
 import { Rise } from "@/components/desk/Rise";
 import { ClauseIndex, Clauses, SplitFacts, type ClauseDef } from "@/components/desk/LegalDesk";
-import { Contour } from "@/components/desk/Contour";
 import { SectionHeader } from "@/components/system/SectionHeader";
 import { site } from "@/content/site";
 import { EmailLink } from "@/components/ui/EmailLink";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Terms and conditions",
   description: "The terms and conditions for using the Aditya Flexipack website and services, governed by the laws of India.",
-  alternates: { canonical: "/terms-conditions/" },
-};
+  path: "/terms-conditions/",
+});
 
 /** The terms in plain words, condensed from clauses 1, 3, 4, 5, 10 and 11. The clauses below stay in full. */
 const SUMMARY = [
@@ -159,14 +160,21 @@ const CLAUSES: ClauseDef[] = [
 export default function TermsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([["Terms and conditions", "/terms-conditions/"]])} />
       <DocHero
-        tone="wash"
+        tone="wine"
         title="Terms and conditions"
-        intro={<p className="hand inline-block  text-note text-crimson">Governed by the laws of India</p>}
+        intro={<p>Governed by the laws of India</p>}
+        aside={
+          <>
+            <p className="display text-d4 text-wine">Questions about these terms?</p>
+            <p className="mt-2 text-ink-soft">Write to us and the right team will reply.</p>
+            <EmailLink email={site.email} className="mt-3 inline-flex min-h-11 items-center font-semibold text-crimson underline underline-offset-4 [overflow-wrap:anywhere]" />
+          </>
+        }
       />
 
-      <section aria-labelledby="terms-summary" className="panel relative bg-foil py-[var(--section-y)]">
-        <Contour hue="foil" shape={2} />
+      <section aria-labelledby="terms-summary" className="panel relative bg-crimson-wash py-[var(--section-y)]">
         <Rise className="shell relative">
           <div data-rise>
             <SectionHeader id="terms-summary" title="Declaration" standfirst="The terms in plain words. The full clauses follow below." />
@@ -180,13 +188,10 @@ export default function TermsPage() {
             </div>
           </div>
         </Rise>
-      </section>
-
-      <div className="py-[var(--section-y)]">
-        <Rise className="shell">
+        <Rise className="shell relative mt-[calc(var(--section-y)*1.1)]">
           <Clauses clauses={CLAUSES} />
         </Rise>
-      </div>
+      </section>
 
       <TearStrip from="/terms-conditions/" />
     </>

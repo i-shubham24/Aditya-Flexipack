@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import "./globals.css";
 import { site } from "@/content/site";
+import { awards } from "@/content/awards";
+import { JsonLd, ORG_ID } from "@/lib/jsonld";
+import { SHARE_CARD } from "@/lib/seo";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
 import { RouteScroll } from "@/components/layout/RouteScroll";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -35,7 +38,7 @@ export const metadata: Metadata = {
     template: "%s | Aditya Flexipack",
   },
   description:
-    "Aditya Flexipack is a premier flexible packaging manufacturer in Kanpur, India. 4,000 MT/month capacity, BRCGS A-Grade certified plant producing multi-layer laminates, stand-up pouches, CPP & barrier films, formulated inks, and gravure cylinders under one 18-acre roof.",
+    "Flexible packaging manufacturer near Kanpur: laminates, pouches, CPP and blown films, inks, gravure cylinders and polybags from a BRCGS Grade A plant.",
   keywords: [
     "flexible packaging manufacturer India",
     "rotogravure printing Kanpur",
@@ -61,9 +64,6 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  alternates: {
-    canonical: "/",
-  },
   openGraph: {
     type: "website",
     siteName: site.name,
@@ -72,21 +72,14 @@ export const metadata: Metadata = {
     title: "Aditya Flexipack | Quality is our Identity | Flexible Packaging Manufacturer",
     description:
       "Premier flexible packaging manufacturer in Kanpur, India: high-barrier laminates, stand-up pouches, CPP & blown films, inks and gravure cylinders made on one 18-acre campus.",
-    images: [
-      {
-        url: "/media/brand/aditya-logo.png",
-        width: 1200,
-        height: 630,
-        alt: "Aditya Flexipack - Premier Flexible Packaging Manufacturer",
-      },
-    ],
+    images: [SHARE_CARD],
   },
   twitter: {
     card: "summary_large_image",
     title: "Aditya Flexipack | Flexible Packaging Manufacturer",
     description:
       "High-performance laminates, stand-up pouches, films, inks and cylinders made on an 18-acre BRCGS A-Grade campus near Kanpur.",
-    images: ["/media/brand/aditya-logo.png"],
+    images: [SHARE_CARD],
   },
   robots: {
     index: true,
@@ -102,32 +95,40 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#b3171f",
+  themeColor: "#d0101b",
   width: "device-width",
   initialScale: 1,
   maximumScale: 5,
 };
 
+// E.164 form of the published number, which is what structured data expects.
+const PHONE = site.phoneHref.replace("tel:", "");
+
+/**
+ * Who the company is and where the plant stands. Only facts the site itself publishes: no opening hours or
+ * founding year until the client confirms them.
+ */
 const organizationJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": ["Organization", "LocalBusiness"],
-      "@id": `${site.url}/#organization`,
+      "@id": ORG_ID,
       name: site.legalName,
-      alternateName: [site.name, "Aditya Flexipack Kanpur"],
-      url: site.url,
+      alternateName: site.name,
+      url: `${site.url}/`,
       logo: {
         "@type": "ImageObject",
-        url: `${site.url}/media/brand/aditya-logo.png`,
-        caption: "Aditya Flexipack Logo",
+        url: `${site.url}/media/brand/af-emblem.png`,
+        width: 512,
+        height: 512,
       },
-      image: `${site.url}/media/brand/aditya-logo.png`,
+      image: `${site.url}/opengraph-image`,
       slogan: site.tagline,
       description: site.description,
       email: site.email,
-      telephone: site.phone,
-      foundingDate: "1999",
+      telephone: PHONE,
+      identifier: { "@type": "PropertyValue", propertyID: "CIN", value: site.cin },
       address: {
         "@type": "PostalAddress",
         streetAddress: "Gata No. 445 Kha, Rania, Fatehpur Roshnai",
@@ -142,61 +143,37 @@ const organizationJsonLd = {
         longitude: site.plant.geo.lng,
       },
       hasMap: site.plant.mapUrl,
-      openingHoursSpecification: [
-        {
-          "@type": "OpeningHoursSpecification",
-          dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          opens: "09:00",
-          closes: "18:00",
-        },
-      ],
-      priceRange: "$$",
-      areaServed: [
-        { "@type": "Country", name: "India" },
-        { "@type": "AdministrativeArea", name: "Global / Export" },
-      ],
+      areaServed: { "@type": "Country", name: "India" },
       knowsAbout: [
-        "Flexible Packaging",
-        "Rotogravure Printing",
-        "Barrier Laminates",
-        "Stand-Up Pouches",
-        "Spouted Pouches",
-        "Blown Film Extrusion",
-        "Cast Polypropylene CPP Films",
-        "Vacuum Metallizing",
-        "Gravure Cylinder Engraving",
-        "Printing Ink Formulation",
-        "Sustainable Packaging Solutions",
+        "Flexible packaging",
+        "Rotogravure printing",
+        "Barrier laminates",
+        "Stand-up pouches",
+        "Blown film extrusion",
+        "Cast polypropylene (CPP) film",
+        "Metallised film",
+        "Gravure cylinder engraving",
+        "Printing inks",
+        "Recyclable mono-material packaging",
       ],
-      award: [
-        "BRCGS Issue 7 Packaging Materials Grade A",
-        "ISO 22000:2018 Certified",
-        "SEDEX SMETA 4-Pillar Audited",
-        "HACCP Certified",
-        "National Entrepreneur of the Year Award by Dr. A.P.J. Abdul Kalam",
-        "Entrepreneur of the Year Award by Smt. Pratibha Patil",
-        "Parle Certificate of Excellence Gold",
-        "Britannia Best Partner Appreciation Award",
-      ],
+      award: awards.map((a) => a.title),
       sameAs: [site.social.facebook, site.social.linkedin],
-      contactPoint: [
-        {
-          "@type": "ContactPoint",
-          telephone: site.phone,
-          contactType: "sales and customer service",
-          email: site.email,
-          availableLanguage: ["English", "Hindi"],
-          areaServed: "IN",
-        },
-      ],
+      contactPoint: {
+        "@type": "ContactPoint",
+        telephone: PHONE,
+        email: site.email,
+        contactType: "sales",
+        availableLanguage: ["English", "Hindi"],
+        areaServed: "IN",
+      },
     },
     {
       "@type": "WebSite",
       "@id": `${site.url}/#website`,
-      url: site.url,
+      url: `${site.url}/`,
       name: site.name,
       description: site.description,
-      publisher: { "@id": `${site.url}/#organization` },
+      publisher: { "@id": ORG_ID },
       inLanguage: "en-IN",
     },
   ],
@@ -226,7 +203,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           <main id="main">{children}</main>
         </div>
         <SiteFooter />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }} />
+        <JsonLd data={organizationJsonLd} />
       </body>
     </html>
   );

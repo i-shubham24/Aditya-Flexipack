@@ -19,11 +19,11 @@ export function ClauseIndex({ clauses, label }: { clauses: ClauseDef[]; label: s
             <a href={`#${c.id}`} className="group/idx flex min-h-12 items-stretch gap-[3px] font-semibold">
               <span
                 aria-hidden
-                className="display tabular grid w-12 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-ink text-[1rem] text-white transition-colors duration-200 group-hover/idx:bg-crimson"
+                className="display tabular grid w-12 shrink-0 place-items-center rounded-[var(--radius-sm)] bg-wine text-[1rem] text-white transition-colors duration-200 group-hover/idx:bg-crimson"
               >
                 {no(i)}
               </span>
-              <span className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-[var(--radius-sm)] bg-white px-4 py-2.5 leading-snug text-ink transition-transform duration-300 ease-[var(--ease-back)] group-hover/idx:-translate-y-0.5">
+              <span className="flex min-w-0 flex-1 items-center justify-between gap-3 rounded-[var(--radius-sm)] bg-white px-4 py-2.5 leading-snug text-ink transition-transform duration-200 ease-out group-hover/idx:-translate-y-0.5">
                 {c.title}
                 <ArrowDown aria-hidden className="size-4 shrink-0 text-crimson" strokeWidth={2.4} />
               </span>
@@ -36,7 +36,7 @@ export function ClauseIndex({ clauses, label }: { clauses: ClauseDef[]; label: s
 }
 
 /**
- * The clauses in full on the white sheet: the number in crimson on columns 1-2, the heading and text on the
+ * The clauses in full, on the same tinted field as the summary: the number in crimson on columns 1-2, the heading and text on the
  * document column (3-9) at the 42rem measure.
  */
 export function Clauses({ clauses }: { clauses: ClauseDef[] }) {
@@ -66,7 +66,7 @@ const FACT_TONES = {
   white: "bg-white text-ink [&_dd]:text-ink-soft",
   crimson: "bg-crimson text-white",
   wine: "bg-wine text-white [&_dd]:text-white/85",
-  ink: "bg-ink text-white [&_dd]:text-white/85",
+  ink: "bg-crimson-deep text-white [&_dd]:text-white/85",
   blush: "bg-blush text-wine",
 } as const;
 
@@ -89,7 +89,7 @@ export function FactBlocks({ facts }: { facts: Fact[] }) {
 
 /** Terms at a glance: split rows, a colour label block beside a white value block, like the site's buttons. */
 export function SplitFacts({ facts }: { facts: { label: string; value: ReactNode }[] }) {
-  const labels = ["bg-crimson", "bg-wine", "bg-ink"];
+  const labels = ["bg-crimson", "bg-wine", "bg-crimson-deep"];
   return (
     <dl className="grid gap-[3px]">
       {facts.map((f, i) => (

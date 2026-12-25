@@ -3,16 +3,17 @@ import { DocHero } from "@/components/heroes/DocHero";
 import { TearStrip } from "@/components/system/TearStrip";
 import { Rise } from "@/components/desk/Rise";
 import { ClauseIndex, Clauses, FactBlocks, type ClauseDef, type Fact } from "@/components/desk/LegalDesk";
-import { Contour } from "@/components/desk/Contour";
 import { SectionHeader } from "@/components/system/SectionHeader";
 import { site } from "@/content/site";
 import { EmailLink } from "@/components/ui/EmailLink";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Privacy policy",
   description: "How Aditya Flexipack collects, uses, stores and safeguards your data when you visit our website or use our services.",
-  alternates: { canonical: "/privacy-policy/" },
-};
+  path: "/privacy-policy/",
+});
 
 /** The policy in plain words, condensed from clauses 2, 3, 5, 6 and 7. The clauses below stay in full. */
 const SUMMARY: Fact[] = [
@@ -141,14 +142,21 @@ const CLAUSES: ClauseDef[] = [
 export default function PrivacyPolicyPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([["Privacy policy", "/privacy-policy/"]])} />
       <DocHero
-        tone="foil"
+        tone="crimson"
         title="Privacy policy"
-        intro={<p className="hand inline-block  text-note text-crimson">We do not sell or rent your personal data</p>}
+        intro={<p>We do not sell or rent your personal data</p>}
+        aside={
+          <>
+            <p className="display text-d4 text-wine">Questions about your data?</p>
+            <p className="mt-2 text-ink-soft">Write to us and the right team will reply.</p>
+            <EmailLink email={site.email} className="mt-3 inline-flex min-h-11 items-center font-semibold text-crimson underline underline-offset-4 [overflow-wrap:anywhere]" />
+          </>
+        }
       />
 
       <section aria-labelledby="privacy-summary" className="panel relative bg-crimson-wash py-[var(--section-y)]">
-        <Contour hue="wash" shape={1} />
         <Rise className="shell relative">
           <div data-rise>
             <SectionHeader id="privacy-summary" title="Privacy information" standfirst="The policy in plain words. The full clauses follow below." />
@@ -162,13 +170,10 @@ export default function PrivacyPolicyPage() {
             </div>
           </div>
         </Rise>
-      </section>
-
-      <div className="py-[var(--section-y)]">
-        <Rise className="shell">
+        <Rise className="shell relative mt-[calc(var(--section-y)*1.1)]">
           <Clauses clauses={CLAUSES} />
         </Rise>
-      </div>
+      </section>
 
       <TearStrip from="/privacy-policy/" />
     </>

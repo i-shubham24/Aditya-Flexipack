@@ -1,31 +1,26 @@
 import type { Metadata } from "next";
 import { TearStrip } from "@/components/system/TearStrip";
-import { NumberedList } from "@/components/system/NumberedList";
-import { PhotoFrame } from "@/components/system/PhotoFrame";
 import { ButtonLink } from "@/components/ui/Button";
-import { Rise } from "@/components/company/common/Rise";
 import { SustainHero } from "@/components/company/sustainability/SustainHero";
-import { MimicPanel } from "@/components/company/sustainability/MimicPanel";
+import { Initiatives } from "@/components/company/sustainability/Initiatives";
+import { Commitment } from "@/components/company/sustainability/Commitment";
 import { pageOf } from "@/content/next";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
 const PATH = "/sustainability/";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Sustainability",
   description:
     "1.35 MW of on-site solar power, three rainwater harvesting systems, a recycling plant with three-stage pyrolysis, and recycled materials on request, across our 18-acre campus near Kanpur.",
-  alternates: { canonical: PATH },
-};
-
-const RESPONSIBILITY = [
-  { title: "Raw materials from certified sustainable sources" },
-  { title: "Energy-efficient machinery across all six bays" },
-  { title: "Closed-loop solvent recovery and water treatment" },
-];
+  path: PATH,
+});
 
 export default function SustainabilityPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([["Sustainability", "/sustainability/"]])} />
       <SustainHero
         tone={pageOf(PATH).tone}
         title="Engineering a sustainable future"
@@ -41,74 +36,8 @@ export default function SustainabilityPage() {
         }
       />
 
-      {/* 2. Three pillars: solar, water, recycling */}
-      <MimicPanel />
-
-      {/* 3. Sustainable responsibility list */}
-      <section aria-labelledby="resp-title" className="py-[var(--section-y)]">
-        <Rise className="shell page-grid items-center gap-y-12">
-          <div data-rise className="col-span-full lg:col-span-5">
-            <h2 id="resp-title" className="display text-d2 text-ink">
-              Responsible by principle
-            </h2>
-            <p className="mt-6 max-w-measure text-lead text-ink-soft">
-              Every process on our 18-acre campus is designed to conserve resources, minimize waste, and meet global environmental standards.
-            </p>
-          </div>
-          <div data-rise className="col-span-full lg:col-span-7">
-            <NumberedList items={RESPONSIBILITY} cols={1} />
-          </div>
-        </Rise>
-      </section>
-
-      {/* 4. Our eco-friendly approach, balanced side-by-side layout */}
-      <section id="initiatives" aria-labelledby="eco-title" className="pt-[var(--frame)]">
-        <div className="panel bg-crimson-wash py-[var(--section-y)]">
-          <Rise className="shell page-grid items-center gap-y-10">
-            <div data-rise className="col-span-full lg:col-span-6">
-              <h2 id="eco-title" className="display text-d2 text-ink">
-                Our eco-friendly approach
-              </h2>
-              <h3 className="display mt-4 text-d4 text-wine">Moving towards a greener tomorrow</h3>
-              <div className="mt-4 max-w-measure space-y-2.5 text-lead text-ink-soft">
-                <p>Sustainability is not a trend for us. It is a responsibility.</p>
-                <p>We conserve resources, save energy and use materials responsibly across every shift.</p>
-                <p>These greener practices benefit our brand partners, consumers, and the environment.</p>
-              </div>
-            </div>
-            <div data-rise className="col-span-full lg:col-span-6 flex justify-center lg:justify-end">
-              <PhotoFrame
-                src="/media/old/about-us/photo-seedling-in-hand.webp"
-                alt="A hand holding a young sprouting seedling in soil"
-                ratio="4:3"
-                caption="Sustainable packaging development at our campus"
-                sizes="(min-width: 1024px) 28rem, 90vw"
-                className="w-full max-w-[28rem]"
-              />
-            </div>
-          </Rise>
-        </div>
-      </section>
-
-      {/* 5. The closing line: rich crimson panel with wavy contours */}
-      <section aria-labelledby="closing-title" className="pt-[var(--frame)]">
-        <div className="panel bg-crimson py-[calc(var(--section-y)*0.75)] text-white overflow-hidden">
-          <Rise className="shell page-grid relative z-10 items-center gap-y-8">
-            <div className="col-span-full lg:col-span-8">
-              <h2 id="closing-title" className="display text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.92] text-white">
-                Smart packaging. <br />
-                <span className="text-blush">Cleaner planet.</span> <br />
-                Sustainable future.
-              </h2>
-            </div>
-            <div data-rise className="col-span-full lg:col-span-4 lg:text-right">
-              <ButtonLink href="/packaging-partnership/" tone="white">
-                Talk to us
-              </ButtonLink>
-            </div>
-          </Rise>
-        </div>
-      </section>
+      <Initiatives />
+      <Commitment />
 
       <TearStrip from={PATH} />
     </>

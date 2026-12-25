@@ -36,7 +36,7 @@ export function ContactHero() {
           scale: 0,
           transformOrigin: "50% 100%",
           duration: 0.5,
-          ease: "back.out(2.4)",
+          ease: "power3.out",
           stagger: 0.5,
         },
         0.2,
@@ -72,17 +72,13 @@ export function ContactHero() {
         />
         <div
           aria-hidden
-          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(33_29_31/0.92)_0%,rgb(33_29_31/0.72)_45%,rgb(33_29_31/0.3)_100%)]"
+          className="absolute inset-0 bg-[linear-gradient(90deg,rgb(74_9_18/0.92)_0%,rgb(74_9_18/0.74)_45%,rgb(74_9_18/0.3)_100%)]"
         />
         <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-wine/70 to-transparent" />
 
         <div className="shell page-grid relative flex-1 content-center items-center gap-y-10 pb-[clamp(1.5rem,5svh,3rem)] pt-[calc(var(--header-h)+1.5rem)]">
           <div className="col-span-full lg:col-[1/7]">
-            <p data-hero-fade className="eyebrow flex items-center gap-3 text-blush">
-              <span aria-hidden className="h-px w-8 bg-current" />
-              Get in touch
-            </p>
-            <h1 id="page-title" data-hero-title className="display mt-5 text-d1">
+            <h1 id="page-title" data-hero-title className="display text-d1">
               Let&apos;s connect &amp; <span className="text-blush">collaborate.</span>
             </h1>
             <p data-hero-fade className="mt-5 max-w-[28rem] text-lead text-white/85">
@@ -113,8 +109,8 @@ export function ContactHero() {
                   preserveAspectRatio="xMidYMid slice"
                   className="pointer-events-none absolute inset-0 h-full w-full"
                 >
-                  <path d="M0 300 C 60 250, 140 270, 190 230 S 260 170, 320 190 S 380 250, 400 240 V300 Z" fill="#f7ebe8" />
-                  <path d="M240 0 C 260 40, 320 50, 340 90 S 390 120, 400 110 V0 Z" fill="#f7ebe8" />
+                  <path d="M0 300 C 60 250, 140 270, 190 230 S 260 170, 320 190 S 380 250, 400 240 V300 Z" fill="#fff1ee" />
+                  <path d="M240 0 C 260 40, 320 50, 340 90 S 390 120, 400 110 V0 Z" fill="#fff1ee" />
                 </svg>
                 <div className="relative aspect-[4/3] w-full">
                   <svg
@@ -124,7 +120,7 @@ export function ContactHero() {
                     aria-label="Map: the road from our city office in Kanpur to our plant at Rania, 15 km away"
                   >
                     {/* Road, then its centre line */}
-                    <path data-road d={ROAD} fill="none" stroke="#211d1f" strokeWidth="26" strokeLinecap="round" />
+                    <path data-road d={ROAD} fill="none" stroke="#4a0912" strokeWidth="26" strokeLinecap="round" />
                     <path
                       data-lane
                       d={ROAD}
@@ -137,17 +133,17 @@ export function ContactHero() {
                     />
                     {/* Pins */}
                     <g data-pin transform={`translate(${START.x} ${START.y - 4})`}>
-                      <path d="M0 0 C -9 -10, -14 -18, -14 -26 A 14 14 0 1 1 14 -26 C 14 -18, 9 -10, 0 0 Z" fill="#b3171f" />
+                      <path d="M0 0 C -9 -10, -14 -18, -14 -26 A 14 14 0 1 1 14 -26 C 14 -18, 9 -10, 0 0 Z" fill="#d0101b" />
                       <circle cx="0" cy="-26" r="6" fill="#ffffff" />
                     </g>
                     <g data-pin transform={`translate(${END.x} ${END.y - 4})`}>
-                      <path d="M0 0 C -12 -13, -19 -24, -19 -35 A 19 19 0 1 1 19 -35 C 19 -24, 12 -13, 0 0 Z" fill="#b3171f" />
+                      <path d="M0 0 C -12 -13, -19 -24, -19 -35 A 19 19 0 1 1 19 -35 C 19 -24, 12 -13, 0 0 Z" fill="#d0101b" />
                       <circle cx="0" cy="-35" r="8" fill="#ffffff" />
                     </g>
                     {/* The marker that drives the route; it rests at the plant */}
                     <g data-car transform={`translate(${END.x} ${END.y})`}>
-                      <circle r="11" fill="#ffffff" stroke="#b3171f" strokeWidth="3" />
-                      <circle r="4.5" fill="#b3171f" />
+                      <circle r="11" fill="#ffffff" stroke="#d0101b" strokeWidth="3" />
+                      <circle r="4.5" fill="#d0101b" />
                     </g>
                   </svg>
 

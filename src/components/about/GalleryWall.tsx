@@ -30,11 +30,9 @@ const SHOTS: { src: string; alt: string; area: Area; shape: string; w: number; h
 ];
 
 const AREAS: ("All" | Area)[] = ["All", "Printing", "Cylinders", "Film", "Converting", "Campus"];
-const TILTS = ["-2deg", "1.5deg", "-1deg", "2.5deg", "-2.5deg", "1deg"];
 
 /**
- * The gallery as a wall of framed prints in three loose columns. Filters re-deal the wall; prints square up on
- * hover. No lightbox: every caption is on the card, and the filters are plain buttons for keyboard use.
+ * The gallery as a clean three-column wall of photographs set straight on the wash. Filters re-deal the wall. No lightbox: every caption is on the card, and the filters are plain buttons for keyboard use.
  */
 export function GalleryWall() {
   const [area, setArea] = useState<(typeof AREAS)[number]>("All");
@@ -42,10 +40,10 @@ export function GalleryWall() {
 
   return (
     <section aria-labelledby="gallery-title" className="pt-[var(--frame)]">
-      <div className="panel bg-foil py-[calc(var(--section-y)*0.8)]">
+      <div className="panel bg-crimson-wash py-[var(--section-y)]">
         <div className="shell">
           <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-            <h2 id="gallery-title" className="display text-[clamp(2.4rem,5vw,5rem)] text-ink lg:col-span-6">
+            <h2 id="gallery-title" className="display text-d2 text-wine lg:col-span-6">
               Around the plant
             </h2>
             <div className="lg:col-span-6">
@@ -56,7 +54,7 @@ export function GalleryWall() {
                     type="button"
                     aria-pressed={area === a}
                     onClick={() => setArea(a)}
-                    className="min-h-11 rounded-[var(--radius-sm)] bg-white px-4 text-[0.98rem] font-semibold text-ink transition-[background-color,color,translate] duration-300 ease-[var(--ease-back)] hover:-translate-y-0.5 aria-pressed:bg-crimson aria-pressed:text-white"
+                    className="min-h-11 rounded-[var(--radius-sm)] bg-white px-4 text-[0.98rem] font-semibold text-ink transition-[background-color,color] duration-200 hover:bg-blush aria-pressed:bg-crimson aria-pressed:text-white"
                   >
                     {a}
                   </button>
@@ -74,15 +72,15 @@ export function GalleryWall() {
             {shown.map((s, i) => (
               <li key={s.src} className="mb-6 break-inside-avoid">
                 <figure
-                  className="pop-card rounded-[var(--radius-lg)] bg-white p-2 transition-[rotate,scale] duration-500 ease-[var(--ease-back)] hover:scale-[1.03] hover:[--tilt:0deg]"
-                  style={{ ["--tilt" as string]: TILTS[i % TILTS.length], animationDelay: `${Math.min(i, 8) * 60}ms` }}
+                  className="pop-card group"
+                  style={{ animationDelay: `${Math.min(i, 8) * 60}ms` }}
                 >
-                  <div className={`relative overflow-hidden rounded-[var(--radius-md)] ${s.shape}`}>
-                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover" />
+                  <div className={`relative overflow-hidden rounded-[var(--radius-xl)] ${s.shape}`}>
+                    <Image src={s.src} alt={s.alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]" />
                   </div>
-                  <figcaption className="flex items-baseline justify-between gap-3 px-2 pb-1 pt-3">
+                  <figcaption className="flex items-baseline justify-between gap-3 pt-3">
                     <span className="text-[0.98rem] leading-snug text-ink-soft">{s.alt}</span>
-                    <span className="hand shrink-0 text-[1.4rem] text-crimson">{s.area}</span>
+                    <span className="shrink-0 text-[0.9rem] font-semibold text-crimson">{s.area}</span>
                   </figcaption>
                 </figure>
               </li>

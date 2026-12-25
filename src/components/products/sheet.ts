@@ -12,9 +12,9 @@ export type Photo = { src: string; alt: string; caption: string };
 export type PhotoSlot = { photo: Photo; ratio: Ratio; fit: "quarter" | "side" | "wide" };
 
 /**
- * The page sequence around each product's centrepiece. Centrepieces sit on the white sheet, so the block before
- * them (the About panel, or the hero on Films) and the block after them (a list panel, or the tear strip) are
- * colour fields, and no two neighbours share one.
+ * The page sequence around each product's centrepiece, the same on all six pages: crimson hero, About on the
+ * wash panel, the centrepiece on the white sheet, then one wine panel (the product's list, Laminates' capacity or
+ * the films' advantages) before the white tear strip. No two neighbours share a field.
  */
 export type ProductSheet = {
   hero: Omit<Photo, "caption">;
@@ -90,6 +90,11 @@ const P = {
     src: "/media/old/products-polybags/photo-polybag-film-roll.webp",
     alt: "Large wound roll of clear polyethylene film on a pallet in the factory",
   },
+  polybagLine: {
+    src: "/media/process/polybag-line.webp",
+    alt: "Clear film running over the rollers of a converting machine",
+    caption: "Clear film running over the rollers of a converting machine.",
+  },
   polybagRolls: {
     src: "/media/old/products-polybags/banner-film-rolls-blue-tint.webp",
     alt: "Clear polyethylene film rolls and rollers on a converting machine, in blue light",
@@ -100,13 +105,13 @@ const P = {
 export const sheets: Record<ProductSlug, ProductSheet> = {
   laminates: {
     hero: P.laminateRoller,
-    about: { photo: P.laminatorUnwind, ratio: "1:1", fit: "quarter", field: "foil" },
+    about: { photo: P.laminatorUnwind, ratio: "1:1", fit: "quarter", field: "wash" },
     need: "Laminate",
   },
   pouches: {
     hero: P.pouchRange,
     about: { photo: P.foilPouches, ratio: "4:3", fit: "side", field: "wash" },
-    list: { photo: P.perfast, ratio: "4:5", fit: "quarter", field: "foil", source: "extra", title: "Our machines' capabilities" },
+    list: { photo: P.perfast, ratio: "4:5", fit: "quarter", field: "wine", source: "extra", title: "Our machines' capabilities" },
     need: "Pouches",
   },
   films: {
@@ -115,19 +120,20 @@ export const sheets: Record<ProductSlug, ProductSheet> = {
   },
   inks: {
     hero: P.inkRollerHero,
-    about: { photo: P.inkStirring, ratio: "4:5", fit: "side", field: "foil" },
-    list: { photo: P.inkPots, ratio: "4:3", fit: "quarter", field: "wash", source: "extra", title: "Key features" },
+    about: { photo: P.inkStirring, ratio: "4:5", fit: "side", field: "wash" },
+    list: { photo: P.inkPots, ratio: "4:3", fit: "quarter", field: "wine", source: "extra", title: "Key features" },
     need: "Inks",
   },
   cylinders: {
     hero: P.engraver,
-    about: { photo: P.cylindersClose, ratio: "4:3", fit: "side", field: "foil" },
-    list: { photo: P.engraverWide, ratio: "1:1", fit: "quarter", field: "wash", source: "offerings", title: "Our offering" },
+    about: { photo: P.cylindersClose, ratio: "4:3", fit: "side", field: "wash" },
+    list: { photo: P.engraverWide, ratio: "1:1", fit: "quarter", field: "wine", source: "offerings", title: "Our offering" },
     need: "Cylinders",
   },
   polybags: {
     hero: P.polybagRoll,
-    about: { photo: P.polybagRolls, ratio: "16:9", fit: "side", field: "foil" },
+    about: { photo: P.polybagRolls, ratio: "16:9", fit: "side", field: "wash" },
+    list: { photo: P.polybagLine, ratio: "4:3", fit: "quarter", field: "wine", source: "extra", title: "Industries catered to" },
     need: "Laddi pack / polybag",
   },
 };

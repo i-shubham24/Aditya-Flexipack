@@ -2,20 +2,20 @@ import type { Metadata } from "next";
 import { TearStrip } from "@/components/system/TearStrip";
 import { ButtonLink } from "@/components/ui/Button";
 import { Pack, type PackFormat } from "@/components/ui/Pack";
-import { pageOf } from "@/content/next";
 import { OfferingsHero } from "@/components/offerings/OfferingsHero";
-import { Laddi } from "@/components/offerings/Laddi";
+import { OfferingGrid } from "@/components/offerings/OfferingGrid";
 import { Rise } from "@/components/offerings/Rise";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
 const description =
   "Packaging for biscuits and snacks, kitchen essentials, confectionery, cereals, frozen food, home and personal care, pet food, liquids, shrink and collation packs, laddi packs, foil wrappers and polybags.";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Offerings",
   description,
-  alternates: { canonical: "/offerings/" },
-  openGraph: { url: "/offerings/", title: "Offerings | Aditya Flexipack", description },
-};
+  path: "/offerings/",
+});
 
 /** The two aisles from the old copy, each cut to a few short lines: what the pack does, then what does it. */
 const AISLES: { id: string; pack: PackFormat; title: string; field: string; lines: string[]; parts: string[]; last: string }[] = [
@@ -32,7 +32,7 @@ const AISLES: { id: string; pack: PackFormat; title: string; field: string; line
     id: "care",
     pack: "spout",
     title: "Home and personal care",
-    field: "bg-foil",
+    field: "bg-blush",
     lines: ["We also package leading home care and personal care products.", "Packs stay leak-proof on high-speed multi-track lines."],
     parts: ["Barrier coating machine", "High-barrier laminates", "Seal-through contamination technology"],
     last: "Our wrappers offer excellent dart impact and burst strength.",
@@ -42,14 +42,15 @@ const AISLES: { id: string; pack: PackFormat; title: string; field: string; line
 export default function OfferingsPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([["Offerings", "/offerings/"]])} />
       <OfferingsHero
-        tone={pageOf("/offerings/").tone}
+        tone="wine"
         title="Offerings"
         note="what we pack, aisle by aisle"
         lead={<p>Great snacks deserve packaging that works as hard as the recipe.</p>}
         photo={{ src: "/media/old/products-pouches/banner-foil-pouches-red.webp", alt: "Plain silver foil zip pouches in several sizes against a dark red background" }}
         actions={
-          <ButtonLink href="/products/" tone="crimson">
+          <ButtonLink href="/products/" tone="white">
             Explore products
           </ButtonLink>
         }
@@ -95,7 +96,7 @@ export default function OfferingsPage() {
         </Rise>
       </section>
 
-      <Laddi />
+      <OfferingGrid />
 
       <TearStrip from="/offerings/" />
     </>

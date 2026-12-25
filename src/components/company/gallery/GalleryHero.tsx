@@ -24,7 +24,7 @@ const STRIP = [
 ];
 
 /**
- * Gallery opener: the title on the wash field, and a strip of real plant photos along the foot that rises into
+ * Gallery opener: the title on the wine field, and a strip of real plant photos along the foot that rises into
  * place on load and drifts sideways only as the page scrolls.
  */
 export function GalleryHero() {
@@ -51,20 +51,20 @@ export function GalleryHero() {
   );
 
   return (
-    <section ref={root} data-hero="light" aria-labelledby="page-title" className="hero-h">
-      <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-crimson-wash text-wine">
+    <section ref={root} data-hero="dark" aria-labelledby="page-title" className="hero-h">
+      <div className="relative flex h-full flex-col overflow-clip rounded-b-[var(--radius-2xl)] bg-wine text-white">
+        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" className="absolute inset-0 h-full w-full">
+          <path d="M640 800 C 610 640, 520 560, 600 430 S 860 300, 900 170 S 1080 -20, 1200 40 V800 Z" fill="#5e0f1a" />
+        </svg>
 
         <div className="shell page-grid relative flex-1 content-center gap-y-5 pb-8 pt-[calc(var(--header-h)+1.5rem)]">
           <div className="span-lead">
             <h1 id="page-title" data-hero-title className="display text-d1">
-              Inside the plant
+              Inside the <span className="text-crimson-light">plant</span>
             </h1>
           </div>
           <div className="span-side self-end">
-            <p data-hero-fade className="hand inline-block  text-note text-crimson">
-              Gallery
-            </p>
-            <p data-hero-fade className="mt-3 max-w-[26rem] text-lead text-ink-soft">
+            <p data-hero-fade className="max-w-[26rem] text-lead text-white/85">
               A walk through our 18-acre plant near Kanpur.
             </p>
           </div>

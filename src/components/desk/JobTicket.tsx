@@ -147,7 +147,7 @@ export function JobTicket() {
             <span className="flex items-end justify-between gap-3">
               <Live value={product} className="display min-w-0 text-d2" bar="h-[0.9em] w-36 bg-white/20" />
               <span className={`w-16 shrink-0 transition-opacity duration-300 ${pack ? "opacity-100" : "opacity-30"}`}>
-                <Pack format={pack ?? "standup"} ink={pack ? "#211d1f" : "#8f1219"} />
+                <Pack format={pack ?? "standup"} ink={pack ? "#4a0912" : "#a50d15"} />
               </span>
             </span>
           </Block>
@@ -164,7 +164,7 @@ export function JobTicket() {
           </Block>
         </div>
 
-        <section aria-labelledby="ticket-route" className="rounded-[var(--radius-lg)] bg-ink px-5 py-5 text-white">
+        <section aria-labelledby="ticket-route" className="rounded-[var(--radius-lg)] bg-wine px-5 py-5 text-white">
           <h3 id="ticket-route" className="display text-d4">
             Our partnership process
           </h3>

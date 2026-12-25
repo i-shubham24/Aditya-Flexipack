@@ -4,7 +4,7 @@ import { SectionHeader } from "@/components/system/SectionHeader";
 import { Appear } from "./Appear";
 import { TALLY_WORD, tallyGlyph, type HonourGroup, type SheetPhoto } from "./data";
 
-const PANELS = { wash: "bg-crimson-wash", foil: "bg-foil" } as const;
+const PANELS = { wash: "bg-crimson-wash", foil: "bg-foil", blush: "bg-blush" } as const;
 
 // Greedy row breaks by width: a row closes before its photographs' summed ratios would pass the target.
 function breaksFor(photos: SheetPhoto[], target: number) {
@@ -73,7 +73,7 @@ export function ContactSheet({ group }: { group: HonourGroup }) {
                 {h.title}
               </h3>
               <p className="mt-2 text-small font-semibold text-ink">{h.from}</p>
-              <p className="mt-3 max-w-measure text-ink-soft">{h.line}</p>
+              <p className={`mt-3 max-w-measure ${group.field === "blush" ? "text-wine" : "text-ink-soft"}`}>{h.line}</p>
             </div>
             <div className="col-span-full lg:col-[5/13]">
               <JustifiedRow photos={h.photos} />

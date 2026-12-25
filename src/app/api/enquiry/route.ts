@@ -9,6 +9,9 @@ const FILE_TYPES = [
 ];
 const ALLOWED_EXTS = [".pdf", ".doc", ".docx"];
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+// Two 5 MB files plus the text fields and multipart framing; anything larger is refused before it is read.
+const MAX_BODY = 2 * MAX_FILE + 256 * 1024;
+const IS_PROD = process.env.NODE_ENV === "production";
 
 // ==========================================
 // 1. IN-MEMORY RATE LIMITING (SLIDING WINDOW)
@@ -20,6 +23,8 @@ interface RateLimitRecord {
 const rateLimits = new Map<string, RateLimitRecord>();
 const RATE_LIMIT_WINDOW_MS = 10 * 60 * 1000; // 10 minutes
 const MAX_REQUESTS = 5; // 5 submissions per window
+// Bounds memory if someone sprays forged addresses; the oldest windows are dropped first.
+const MAX_TRACKED_IPS = 5000;
 
 function checkRateLimit(ip: string): boolean {
   const now = Date.now();
@@ -32,6 +37,11 @@ function checkRateLimit(ip: string): boolean {
 
   const record = rateLimits.get(ip);
   if (!record || now > record.resetAt) {
+    if (rateLimits.size >= MAX_TRACKED_IPS) {
+      const oldest = rateLimits.keys().next().value;
+      if (oldest !== undefined) rateLimits.delete(oldest);
+    }
+    rateLimits.delete(ip);
     rateLimits.set(ip, { count: 1, resetAt: now + RATE_LIMIT_WINDOW_MS });
     return false;
   }
@@ -42,47 +52,35 @@ function checkRateLimit(ip: string): boolean {
   return false;
 }
 
+// Vercel sets x-real-ip itself; x-forwarded-for is the fallback for other hosts behind a proxy.
 function getClientIp(request: Request): string {
+  const real = request.headers.get("x-real-ip");
+  if (real) return real.trim();
   const forwarded = request.headers.get("x-forwarded-for");
   if (forwarded) return forwarded.split(",")[0].trim();
-  return request.headers.get("x-real-ip") ?? "127.0.0.1";
+  return "unknown";
 }
 
 // ==========================================
 // 2. CSRF & ORIGIN CHECK
 // ==========================================
+function isTrustedHost(hostname: string): boolean {
+  if (hostname === "adityaflexipack.com" || hostname.endsWith(".adityaflexipack.com")) return true;
+  return !IS_PROD && (hostname === "localhost" || hostname === "127.0.0.1");
+}
+
 function isAllowedOrigin(request: Request): boolean {
-  const origin = request.headers.get("origin");
+  // Browsers mark cross-site requests themselves; refuse those outright.
+  if (request.headers.get("sec-fetch-site") === "cross-site") return false;
+
   const host = request.headers.get("host");
-
-  if (!origin) {
-    const referer = request.headers.get("referer");
-    if (!referer) return true; // Direct same-origin browser requests or test agents
-    try {
-      const url = new URL(referer);
-      if (host && url.host === host) return true;
-      return (
-        url.hostname === "adityaflexipack.com" ||
-        url.hostname.endsWith(".adityaflexipack.com") ||
-        url.hostname.endsWith(".vercel.app") ||
-        url.hostname === "localhost" ||
-        url.hostname === "127.0.0.1"
-      );
-    } catch {
-      return false;
-    }
-  }
-
+  const source = request.headers.get("origin") ?? request.headers.get("referer");
+  // No Origin or Referer means a non-browser client, which cross-site request forgery cannot use.
+  if (!source) return true;
   try {
-    const url = new URL(origin);
-    if (host && url.host === host) return true;
-    return (
-      url.hostname === "adityaflexipack.com" ||
-      url.hostname.endsWith(".adityaflexipack.com") ||
-      url.hostname.endsWith(".vercel.app") ||
-      url.hostname === "localhost" ||
-      url.hostname === "127.0.0.1"
-    );
+    const url = new URL(source);
+    // The deployment's own host (a Vercel preview included) or the company domain
+    return (host !== null && url.host === host) || isTrustedHost(url.hostname);
   } catch {
     return false;
   }
@@ -91,40 +89,18 @@ function isAllowedOrigin(request: Request): boolean {
 // ==========================================
 // 3. DEEP FILE VALIDATION (MAGIC BYTES)
 // ==========================================
-function isValidDocumentMagicBytes(bytes: Uint8Array): boolean {
+const startsWith = (bytes: Uint8Array, sig: number[]) => sig.every((b, i) => bytes[i] === b);
+const PDF = [0x25, 0x50, 0x44, 0x46, 0x2d]; // %PDF-
+const ZIP = [0x50, 0x4b, 0x03, 0x04]; // PK.. container used by .docx
+const OLE2 = [0xd0, 0xcf, 0x11, 0xe0, 0xa1, 0xb1, 0x1a, 0xe1]; // legacy .doc
+
+// The file's first bytes must be the format its extension claims, so a renamed file is refused.
+function matchesExtension(name: string, bytes: Uint8Array): boolean {
   if (bytes.length < 8) return false;
-  // %PDF- (0x25, 0x50, 0x44, 0x46, 0x2D)
-  if (
-    bytes[0] === 0x25 &&
-    bytes[1] === 0x50 &&
-    bytes[2] === 0x44 &&
-    bytes[3] === 0x46 &&
-    bytes[4] === 0x2d
-  ) {
-    return true;
-  }
-  // PK\x03\x04 (ZIP container for DOCX / OpenXML)
-  if (
-    bytes[0] === 0x50 &&
-    bytes[1] === 0x4b &&
-    bytes[2] === 0x03 &&
-    bytes[3] === 0x04
-  ) {
-    return true;
-  }
-  // OLE2 Compound Document for legacy DOC
-  if (
-    bytes[0] === 0xd0 &&
-    bytes[1] === 0xcf &&
-    bytes[2] === 0x11 &&
-    bytes[3] === 0xe0 &&
-    bytes[4] === 0xa1 &&
-    bytes[5] === 0xb1 &&
-    bytes[6] === 0x1a &&
-    bytes[7] === 0xe1
-  ) {
-    return true;
-  }
+  const lower = name.toLowerCase();
+  if (lower.endsWith(".pdf")) return startsWith(bytes, PDF);
+  if (lower.endsWith(".docx")) return startsWith(bytes, ZIP);
+  if (lower.endsWith(".doc")) return startsWith(bytes, OLE2);
   return false;
 }
 
@@ -171,7 +147,17 @@ export async function POST(request: Request) {
     );
   }
 
-  // 3. Parse and validate form payload
+  // 3. Refuse oversized or non-form bodies before reading them
+  const length = Number(request.headers.get("content-length") ?? "0");
+  if (length > MAX_BODY) {
+    return Response.json({ ok: false, reason: "too-large" }, { status: 413 });
+  }
+  const type = request.headers.get("content-type") ?? "";
+  if (!type.startsWith("multipart/form-data") && !type.startsWith("application/x-www-form-urlencoded")) {
+    return Response.json({ ok: false, reason: "invalid" }, { status: 415 });
+  }
+
+  // 4. Parse and validate form payload
   let data: FormData;
   try {
     data = await request.formData();
@@ -179,8 +165,11 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, reason: "invalid" }, { status: 400 });
   }
 
-  const id = String(data.get("form") ?? "") as FormId;
-  const def = forms[id];
+  const id = String(data.get("form") ?? "");
+  if (!Object.hasOwn(forms, id)) {
+    return Response.json({ ok: false, reason: "invalid" }, { status: 400 });
+  }
+  const def = forms[id as FormId];
   if (!def) return Response.json({ ok: false, reason: "invalid" }, { status: 400 });
 
   // Bot honeypot: Bots fill the hidden field; humans never see it
@@ -219,7 +208,7 @@ export async function POST(request: Request) {
         for (const file of files) {
           const rawBuffer = await file.arrayBuffer();
           const bytes = new Uint8Array(rawBuffer);
-          if (!isValidDocumentMagicBytes(bytes)) {
+          if (!matchesExtension(file.name, bytes)) {
             hasInvalidMagicBytes = true;
             break;
           }
@@ -258,7 +247,7 @@ export async function POST(request: Request) {
     return Response.json({ ok: false, reason: "invalid", errors }, { status: 422 });
   }
 
-  // 4. Dispatch email through Resend
+  // 5. Dispatch email through Resend
   const key = process.env.RESEND_API_KEY;
   if (!key) {
     return Response.json({ ok: false, reason: "not-live" }, { status: 503 });

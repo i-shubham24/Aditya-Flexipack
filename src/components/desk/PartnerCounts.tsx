@@ -10,12 +10,12 @@ const COUNTS = [
 
 /**
  * Packaging partnership hero object: the client's own branded pouches on a shelf, and three published figures that
- * count up as the hero settles. Straight on the ink field, no frame.
+ * count up as the hero settles. Straight on the crimson field, no frame.
  */
 export function PartnerCounts() {
   return (
     <div>
-      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)] shadow-xl">
+      <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
         <Image
           src="/media/old/home/mockup-pouches-supermarket-shelf.webp"
           alt="Pouches printed with the Aditya Flexipack mark on a supermarket shelf"

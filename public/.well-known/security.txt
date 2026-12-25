@@ -1,0 +1,6 @@
+# Security contact for www.adityaflexipack.com (RFC 9116).
+# Renew the Expires date before it passes; an expired file tells researchers it is no longer looked after.
+Contact: mailto:info@adityaflexipack.com
+Expires: 2027-11-15T18:30:00.000Z
+Preferred-Languages: en, hi
+Canonical: https://www.adityaflexipack.com/.well-known/security.txt

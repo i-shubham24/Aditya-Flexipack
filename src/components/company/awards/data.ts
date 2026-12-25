@@ -18,7 +18,7 @@ export type Honour = {
   photos: SheetPhoto[];
 };
 
-export type Field = "wash" | "white" | "foil";
+export type Field = "wash" | "white" | "foil" | "blush";
 
 export type HonourGroup = {
   id: string;
@@ -159,7 +159,7 @@ export const GROUPS: HonourGroup[] = [
     id: "industry",
     title: "From industry and the workplace",
     short: "Industry and workplace",
-    field: "foil",
+    field: "blush",
     honours: [
       {
         id: "bcic",

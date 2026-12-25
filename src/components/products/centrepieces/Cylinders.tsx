@@ -16,8 +16,8 @@ const FOIL = "#eceef1";
 const FOIL2 = "#dfe2e6";
 const FOIL3 = "#c6cbd1";
 const WHITE = "#ffffff";
-const WINE = "#211d1f";
-const CRIMSON = "#b3171f";
+const WINE = "#4a0912";
+const CRIMSON = "#d0101b";
 
 /** The drawing is set out lying down, 4:1. Below 1024px the same group stands up. */
 const W = 1200;

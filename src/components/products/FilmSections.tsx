@@ -5,12 +5,6 @@ import { NumberedList } from "@/components/system/NumberedList";
 import { Panel } from "./ProductBlocks";
 import { filmPhotos } from "./sheet";
 
-/**
- * Fields after the white Three Dies, so neighbours never match: CPP on the wash panel, metallised on the sheet,
- * blown on the foil panel, then the shared advantages on the sheet before the tear strip.
- */
-const FIELDS = { cpp: "wash", metallised: "white", blown: "foil" } as const;
-
 function FilmBody({ film }: { film: FilmLine }) {
   const photos = filmPhotos[film.id] ?? [];
   const lines = film.brief ?? film.intro;
@@ -18,9 +12,9 @@ function FilmBody({ film }: { film: FilmLine }) {
     <>
       <div className="page-grid gap-y-[var(--stack)]">
         <div className={photos.length ? "span-text" : "span-lead"}>
-          <h2 id={`${film.id}-title`} className="display text-d2 text-ink">
+          <h3 id={`${film.id}-title`} className="display text-d2 text-ink">
             {film.name}
-          </h2>
+          </h3>
           <div className="mt-8 grid max-w-measure gap-3 text-lead text-ink-soft">
             {lines.map((l) => (
               <p key={l}>{l}</p>
@@ -48,12 +42,12 @@ function FilmBody({ film }: { film: FilmLine }) {
 
       <div className="page-grid mt-[var(--stack)] gap-y-[var(--stack)]">
         <div className={film.features ? "span-half-l" : "span-full"}>
-          <h3 className="display text-d3 text-ink">Our offerings</h3>
+          <h4 className="display text-d3 text-ink">Our offerings</h4>
           <NumberedList className="mt-8" cols={film.features ? 1 : 2} items={film.offerings.map((title) => ({ title }))} />
         </div>
         {film.features && (
           <div className="span-half-r">
-            <h3 className="display text-d3 text-ink">{film.featuresTitle ?? "Features"}</h3>
+            <h4 className="display text-d3 text-ink">{film.featuresTitle ?? "Features"}</h4>
             <NumberedList className="mt-8" items={film.features.map((title) => ({ title }))} />
           </div>
         )}
@@ -62,25 +56,22 @@ function FilmBody({ film }: { film: FilmLine }) {
   );
 }
 
-/** The three film lines in full, each with its own anchor for the Three Dies windows. */
+/**
+ * The three film lines in full, together on one wash panel after the white Three Dies, so the page changes colour
+ * once for the lines rather than once per line. Each line keeps its own anchor for the Three Dies windows.
+ */
 export function FilmSections({ films }: { films: FilmLine[] }) {
   return (
-    <>
-      {films.map((f) => {
-        const field = FIELDS[f.id as keyof typeof FIELDS] ?? "white";
-        return field === "white" ? (
-          <section key={f.id} id={f.id} aria-labelledby={`${f.id}-title`} className="scroll-mt-24 py-[var(--section-y)]">
-            <div className="shell">
-              <FilmBody film={f} />
-            </div>
-          </section>
-        ) : (
-          <Panel key={f.id} id={f.id} field={field} labelledBy={`${f.id}-title`} contour={f.id === "cpp" ? 2 : 1}>
+    <Panel field="wash" labelledBy="lines-title">
+      <SectionHeader id="lines-title" title="Our three film lines" standfirst="CPP, metallised and blown films, each made on our own lines." />
+      <div className="grid gap-[calc(var(--section-y)*1.1)]">
+        {films.map((f) => (
+          <div key={f.id} id={f.id} className="scroll-mt-28">
             <FilmBody film={f} />
-          </Panel>
-        );
-      })}
-    </>
+          </div>
+        ))}
+      </div>
+    </Panel>
   );
 }
 
@@ -103,21 +94,19 @@ export function FilmAdvantages({ films }: { films: FilmLine[] }) {
   const list = new Intl.ListFormat("en-GB", { style: "long", type: "conjunction" });
 
   return (
-    <section aria-labelledby="advantage-title" className="py-[var(--section-y)]">
-      <div className="shell">
-        <SectionHeader id="advantage-title" title="The film advantage" />
+    <Panel field="wine" labelledBy="advantage-title">
+        <SectionHeader id="advantage-title" title="The film advantage" dark />
         <ul className="grid gap-x-[clamp(1.25rem,1.8vw,1.5rem)] gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
           {rows.map(([title, r]) => (
             <li key={title}>
-              <h3 className="display text-d4 text-ink">{title}</h3>
-              {r.body && <p className="mt-3 max-w-measure text-ink-soft">{r.body}</p>}
-              <p className="mt-4 text-small font-semibold text-crimson">
+              <h3 className="display text-d4 text-white">{title}</h3>
+              {r.body && <p className="mt-3 max-w-measure text-white/85">{r.body}</p>}
+              <p className="mt-4 text-small font-semibold text-blush">
                 {r.lines.length === films.length ? "All three lines" : `${list.format(r.lines)} film`}
               </p>
             </li>
           ))}
         </ul>
-      </div>
-    </section>
+    </Panel>
   );
 }

@@ -9,13 +9,15 @@ import { EnquiryForm } from "@/components/forms/EnquiryForm";
 import { Rise } from "@/components/desk/Rise";
 import { SupplyTags } from "@/components/desk/SupplyTags";
 import { VendorRoute } from "@/components/desk/VendorRoute";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, breadcrumbs } from "@/lib/jsonld";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Vendor partnership",
   description:
     "Supply raw materials, machinery or logistics to Aditya Flexipack. Join a trusted supply chain with transparent practices, strict quality controls and long-term growth.",
-  alternates: { canonical: "/vendor-partnership/" },
-};
+  path: "/vendor-partnership/",
+});
 
 const REASONS = [
   { title: "Join a market leader", body: "Partner with an industry leader known for reliability and high-performance solutions." },
@@ -60,6 +62,7 @@ const STEPS = [
 export default function VendorPartnershipPage() {
   return (
     <>
+      <JsonLd data={breadcrumbs([["Vendor partnership", "/vendor-partnership/"]])} />
       <PartnerHero
         tone="wine"
         title="Partner with a leader. Join a trusted supply chain."
@@ -82,7 +85,8 @@ export default function VendorPartnershipPage() {
         </Rise>
       </section>
 
-      <section aria-labelledby="network-title" className="panel bg-crimson-wash py-[var(--section-y)]">
+      <section aria-labelledby="network-title" className="pt-[var(--frame)]">
+        <div className="panel bg-crimson-wash py-[var(--section-y)]">
         <Rise className="shell">
           <div data-rise>
             <SectionHeader
@@ -106,28 +110,28 @@ export default function VendorPartnershipPage() {
             ))}
           </ul>
         </Rise>
-      </section>
-
-      <section aria-labelledby="route-title" className="panel bg-crimson py-[calc(var(--section-y)*0.75)]">
-        <div className="shell">
-          <SectionHeader
-            id="route-title"
-            dark
-            title="Our vendor application process"
-            standfirst="We welcome partners who support our commitment to premium-quality materials. Our process keeps collaboration smooth and aligned with our quality, innovation and compliance standards."
-          />
-          <VendorRoute steps={STEPS} />
         </div>
       </section>
 
-      <section id="vendor-form" aria-labelledby="vendor-form-title" className="scroll-mt-24 pt-[var(--frame)]">
-        <div className="panel bg-foil py-[var(--section-y)]">
-          <Rise className="shell page-grid gap-y-10">
+      {/* Process and form together on one crimson field: the four steps, then the form that starts them */}
+      <section id="vendor-form" aria-labelledby="route-title" className="scroll-mt-24 pt-[var(--frame)]">
+        <div className="panel bg-crimson py-[var(--section-y)] text-white">
+          <div className="shell">
+            <SectionHeader
+              id="route-title"
+              dark
+              title="Our vendor application process"
+              standfirst="We welcome partners who support our commitment to premium-quality materials. Our process keeps collaboration smooth and aligned with our quality, innovation and compliance standards."
+            />
+            <VendorRoute steps={STEPS} />
+          </div>
+
+          <Rise className="shell page-grid mt-[calc(var(--section-y)*0.9)] gap-y-10">
             <div data-rise className="col-span-full lg:col-[1/5]">
-              <h2 id="vendor-form-title" className="display text-d2 text-ink">
+              <h2 id="vendor-form-title" className="display text-d2">
                 Fill the form
               </h2>
-              <p className="mt-5 max-w-[22rem] text-lead text-ink-soft">Register as a vendor. You can attach up to two catalogues.</p>
+              <p className="mt-5 max-w-[22rem] text-lead text-white/90">Register as a vendor. You can attach up to two catalogues.</p>
             </div>
             <div className="col-span-full lg:col-[5/13]">
               <EnquiryForm form="vendor" tone="wash" />

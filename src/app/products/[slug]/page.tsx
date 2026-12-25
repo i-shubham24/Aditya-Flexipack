@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { products, productBySlug } from "@/content/products";
-import { pageOf } from "@/content/next";
 import { site } from "@/content/site";
 import { RangeHero } from "@/components/heroes/RangeHero";
 import { TearStrip } from "@/components/system/TearStrip";
-import { TONES } from "@/components/system/tones";
+import { TONES, type Tone } from "@/components/system/tones";
 import { ButtonLink, TextLink } from "@/components/ui/Button";
 import { sheets } from "@/components/products/sheet";
-import { ProductAbout, ProductList } from "@/components/products/ProductBlocks";
+import { CapacityPanel, ProductAbout, ProductList } from "@/components/products/ProductBlocks";
 import { FilmAdvantages, FilmSections } from "@/components/products/FilmSections";
 import { Centrepiece } from "@/components/products/centrepieces";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd, ORG_ID, breadcrumbs } from "@/lib/jsonld";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -25,19 +26,21 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
   const p = productBySlug(slug);
   if (!p) return {};
-  const url = `/products/${p.slug}/`;
-  return {
+  return pageMetadata({
     title: p.name,
     description: p.lead,
-    alternates: { canonical: url },
-    openGraph: { url, title: `${p.name} | ${site.name}`, description: p.lead, images: [sheets[p.slug].hero.src] },
-  };
+    path: `/products/${p.slug}/`,
+    image: sheets[p.slug].hero.src,
+  });
 }
 
+// One family: every product line opens on the brand crimson, like the home and products heroes.
+const HERO_TONE: Tone = "crimson";
+
 /**
- * One template for the six products: spec-sheet hero in the product's field, the About panel, the product's own
- * centrepiece on the white sheet, its other list on a panel, and the tear strip to the next product. No
- * neighbours share a field (see `sheets` for each page's order). Inquire now lives in the hero.
+ * One template for the six products, one colour order on every page: the crimson hero, About on the wash panel,
+ * the product's own centrepiece on the white sheet, then one wine panel (its list, the films' advantages or
+ * Laminates' capacity) before the white tear strip. Inquire now lives in the hero.
  */
 export default async function ProductPage({ params }: Props) {
   const { slug } = await params;
@@ -45,41 +48,27 @@ export default async function ProductPage({ params }: Props) {
   if (!p) notFound();
   const s = sheets[p.slug];
   const path = `/products/${p.slug}/`;
-  const tone = pageOf(path).tone;
+  const tone = HERO_TONE;
   const t = TONES[tone];
+  const inquire = `/packaging-partnership/?product=${encodeURIComponent(s.need)}#begin`;
 
-  const crumbs = {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Home", item: `${site.url}/` },
-      { "@type": "ListItem", position: 2, name: "Products", item: `${site.url}/products/` },
-      { "@type": "ListItem", position: 3, name: p.name, item: `${site.url}${path}` },
-    ],
-  };
+  const crumbs = breadcrumbs([
+    ["Products", "/products/"],
+    [p.name, path],
+  ]);
 
+  // No public prices, so no Offer: an offer without a price is invalid for Google, while a plain Product is not.
   const productJsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
+    "@id": `${site.url}${path}#product`,
     name: p.name,
     description: p.lead,
-    image: `${site.url}${s.hero.src}`,
-    category: "Flexible Packaging Materials",
-    brand: {
-      "@type": "Brand",
-      name: site.name,
-    },
-    manufacturer: {
-      "@type": "Organization",
-      name: site.legalName,
-      url: site.url,
-    },
-    offers: {
-      "@type": "AggregateOffer",
-      priceCurrency: "INR",
-      availability: "https://schema.org/InStock",
-      url: `${site.url}${path}`,
-    },
+    url: `${site.url}${path}`,
+    image: [`${site.url}${s.hero.src}`],
+    category: "Flexible packaging materials",
+    brand: { "@type": "Brand", name: site.name },
+    manufacturer: { "@id": ORG_ID },
   };
 
   const listItems = s.list ? (s.list.source === "extra" ? p.extra : p.offerings) : undefined;
@@ -89,7 +78,6 @@ export default async function ProductPage({ params }: Props) {
       <RangeHero
         slug={p.slug}
         name={p.name}
-        note={pageOf(path).note}
         range={products.map((r) => ({ slug: r.slug, name: r.name }))}
         tone={tone}
         lead={<p>{p.short}</p>}
@@ -97,7 +85,7 @@ export default async function ProductPage({ params }: Props) {
         spec={p.glance}
         actions={
           <>
-            <ButtonLink href={`/packaging-partnership/?product=${encodeURIComponent(s.need)}#begin`} tone={t.dark ? "white" : "crimson"}>
+            <ButtonLink href={inquire} tone={t.dark ? "white" : "crimson"}>
               Inquire now
             </ButtonLink>
             <TextLink href="/products/" tone={t.dark ? "white" : "ink"}>
@@ -116,14 +104,22 @@ export default async function ProductPage({ params }: Props) {
           <FilmSections films={p.films} />
           <FilmAdvantages films={p.films} />
         </>
+      ) : s.list && listItems ? (
+        <ProductList title={s.list.title} items={listItems} slot={s.list} />
       ) : (
-        s.list && listItems && <ProductList title={s.list.title} items={listItems} slot={s.list} />
+        <CapacityPanel
+          facts={p.glance}
+          action={
+            <ButtonLink href={inquire} tone="white">
+              Inquire now
+            </ButtonLink>
+          }
+        />
       )}
 
       <TearStrip from={path} />
 
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbs) }} />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(productJsonLd) }} />
+      <JsonLd data={[crumbs, productJsonLd]} />
     </>
   );
 }

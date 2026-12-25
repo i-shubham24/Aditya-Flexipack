@@ -1,23 +1,13 @@
 "use client";
 
-import { useRef } from "react";
-import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { useGSAP } from "@gsap/react";
-import { SectionHeader } from "@/components/system/SectionHeader";
-import { PhotoFrame } from "@/components/system/PhotoFrame";
+import Image from "next/image";
+import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
 import { CountUp } from "@/components/company/common/CountUp";
-import { Contour } from "@/components/company/common/Contour";
+import { Rise } from "@/components/company/common/Rise";
 import { facts } from "@/content/site";
-import { BAY_W, BayGlyph, CRIMSON, CRIMSON_LIGHT, FOIL_2, FOIL_3, ROOM_H, ROOM_Y, Tanks, WHITE, WINE, slopePanels } from "./roof-drawing";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
-
-const INK = "#1c1517";
-const INK_SOFT = "#4d4447";
-
-type Bay = { title: string; photo?: { src: string; alt: string; caption: string } };
+type Bay = { title: string; photo: { src: string; alt: string; caption: string } };
 
 /** The old About page's "Our integrated infrastructure" list, one capability per bay, in the old order. */
 const BAYS: Bay[] = [
@@ -71,197 +61,78 @@ const BAYS: Bay[] = [
   },
 ];
 
-// The saw-tooth roof: one chunky tooth per bay, with three solar panels on each slope.
-const TEETH = BAYS.map((_, i) => `${i * BAY_W + 10},160 ${i * BAY_W + 190},100 ${i * BAY_W + 190},160`);
-const DESK_PANELS = BAYS.flatMap((_, i) => slopePanels(i * BAY_W + 10, 160, i * BAY_W + 190, 100, 3, 44, 12, 22));
-const MOBILE_TEETH = [0, 1, 2].map((i) => `${i * 120 + 8},92 ${i * 120 + 112},48 ${i * 120 + 112},92`);
-const MOBILE_PANELS = [0, 1, 2].flatMap((i) => slopePanels(i * 120 + 8, 92, i * 120 + 112, 48, 2, 34, 10, 16, [7, 17]));
-
-const gap = "lg:gap-x-[clamp(1.25rem,1.8vw,1.5rem)]";
-
 /**
- * About's centrepiece: the integrated plant as one long shed under a chunky saw-tooth roof. Six rooms, one per
- * in-house capability, with solar panels on the roof and rainwater tanks below ground. Scrolling lights the rooms
- * one by one (scrubbed, linear, no pin) until the whole plant is lit. The HTML ships fully lit.
+ * About's centrepiece on the wine field: the six in-house capabilities as a straight grid of photographs, then the
+ * campus's own solar and rainwater figures. One topic, one colour: everything made on the same campus.
  */
 export function UnderOneRoof() {
-  const root = useRef<HTMLElement>(null);
-
-  useGSAP(
-    () => {
-      const el = root.current;
-      if (!el) return;
-      const storeys = gsap.utils.toArray<HTMLElement>("[data-storey]", el);
-      const mm = gsap.matchMedia();
-
-      // 640 and up: one scrub across the whole section, from its top at 75% to its bottom at 40% of the viewport.
-      mm.add("(min-width: 640px) and (prefers-reduced-motion: no-preference)", () => {
-        const tl = gsap.timeline({
-          defaults: { ease: "none" },
-          scrollTrigger: { trigger: el, start: "top 75%", end: "bottom 40%", scrub: true },
-        });
-        const rooms = gsap.utils.toArray<SVGElement>("[data-desk] [data-room]", el);
-        const glyphs = gsap.utils.toArray<SVGElement>("[data-desk] [data-glyph]", el);
-        rooms.forEach((room, i) => {
-          tl.fromTo(room, { fill: FOIL_2 }, { fill: WHITE, duration: 1 }, i);
-          tl.fromTo(glyphs[i], { color: FOIL_3 }, { color: CRIMSON, duration: 1 }, i);
-          const cap = storeys[i]?.querySelector("[data-cap]");
-          const thumb = storeys[i]?.querySelector("[data-thumb]");
-          if (cap) tl.fromTo(cap, { color: INK_SOFT }, { color: INK, duration: 1 }, i);
-          if (thumb) tl.fromTo(thumb, { opacity: 0.4 }, { opacity: 1, duration: 1 }, i);
-        });
-        // At 90%: the solar roof lights in one quick pass and the tanks fill. Everything is under one roof.
-        tl.fromTo("[data-desk] [data-panel]", { fill: FOIL_3 }, { fill: CRIMSON_LIGHT, duration: 0.15, stagger: 0.02 }, 6);
-        tl.fromTo("[data-desk] [data-water]", { scaleY: 0 }, { scaleY: 1, transformOrigin: "50% 100%", duration: 0.4 }, 6.1);
-        tl.fromTo("[data-cap-7]", { color: INK_SOFT }, { color: INK, duration: 0.4 }, 6.1);
-        tl.set({}, {}, 6.67);
-      });
-
-      // Phones: the shed stands up as six storeys; each lights as it crosses 60% of the viewport.
-      mm.add("(max-width: 639px) and (prefers-reduced-motion: no-preference)", () => {
-        const toggle = (trigger: Element) =>
-          gsap.timeline({ defaults: { duration: 0.45, ease: "power1.out" }, scrollTrigger: { trigger, start: "top 60%", toggleActions: "play none none reverse" } });
-        storeys.forEach((li) => {
-          const tl = toggle(li).fromTo(li, { backgroundColor: FOIL_2 }, { backgroundColor: WHITE }, 0);
-          const glyph = li.querySelector("[data-glyph]");
-          const cap = li.querySelector("[data-cap]");
-          const thumb = li.querySelector("[data-thumb]");
-          if (glyph) tl.fromTo(glyph, { color: FOIL_3 }, { color: CRIMSON }, 0);
-          if (cap) tl.fromTo(cap, { color: INK_SOFT }, { color: INK }, 0);
-          if (thumb) tl.fromTo(thumb, { opacity: 0.4 }, { opacity: 1 }, 0);
-        });
-        const roof = el.querySelector("[data-mobile-roof]");
-        if (roof) toggle(roof).fromTo(roof.querySelectorAll("[data-panel]"), { fill: FOIL_3 }, { fill: CRIMSON_LIGHT, stagger: 0.04 }, 0);
-        const base = el.querySelector("[data-mobile-base]");
-        if (base)
-          toggle(base)
-            .fromTo(base.querySelectorAll("[data-water]"), { scaleY: 0 }, { scaleY: 1, transformOrigin: "50% 100%" }, 0)
-            .fromTo("[data-cap-7]", { color: INK_SOFT }, { color: INK }, 0);
-      });
-
-      return () => mm.revert();
-    },
-    { scope: root },
-  );
-
   return (
-    <section ref={root} aria-labelledby="roof-title" className="pt-[var(--frame)]">
-      <div className="panel bg-foil py-[calc(var(--section-y)*0.8)]">
-        <Contour tone="foil" shape="high" />
-        <div className="shell relative">
-          <SectionHeader id="roof-title" title="Our integrated infrastructure" />
-
-          <div className="relative">
-            <p aria-hidden className="hidden">
-              <span className="inline-block ">everything under one roof</span>
+    <section aria-labelledby="roof-title" className="pt-[var(--frame)]">
+      <div className="panel bg-wine py-[var(--section-y)] text-white">
+        <svg aria-hidden viewBox="0 0 1200 800" preserveAspectRatio="none" className="absolute inset-x-0 top-0 h-[28rem] w-full">
+          <path d="M0 0 H1200 V180 C 980 260, 820 100, 600 180 S 200 290, 0 160 Z" fill="#5e0f1a" />
+        </svg>
+        <Rise className="shell relative">
+          <div className="page-grid gap-y-5">
+            <h2 id="roof-title" data-rise className="display span-lead text-d2">
+              Our integrated <span className="text-crimson-light">infrastructure</span>
+            </h2>
+            <p data-rise className="span-side max-w-[30rem] self-end text-lead text-white/85">
+              Ink, cylinders, film, metallising, pouching and recycling, all run in house on one campus.
             </p>
-
-            {/* Phones: the saw-tooth roof with its solar panels caps the stack of storeys */}
-            <svg data-mobile-roof aria-hidden viewBox="0 0 360 100" className="hidden">
-              {MOBILE_TEETH.map((pts) => (
-                <polygon key={pts} points={pts} fill={WINE} stroke={WINE} strokeWidth="10" strokeLinejoin="round" />
-              ))}
-              {MOBILE_PANELS.map((pts) => (
-                <polygon key={pts} data-panel points={pts} fill={CRIMSON_LIGHT} stroke="none" />
-              ))}
-            </svg>
-
-            {/* 640 and up: the whole shed, one room over each pair of grid columns */}
-            <svg data-desk aria-hidden viewBox="0 0 1200 430" className="hidden">
-              {TEETH.map((pts) => (
-                <polygon key={pts} points={pts} fill={WINE} stroke={WINE} strokeWidth="14" strokeLinejoin="round" />
-              ))}
-              {DESK_PANELS.map((pts) => (
-                <polygon key={pts} data-panel points={pts} fill={CRIMSON_LIGHT} stroke="none" />
-              ))}
-              {BAYS.map((_, i) => (
-                <g key={i} transform={`translate(${i * BAY_W} 0)`}>
-                  <rect data-room x="8" y={ROOM_Y} width={BAY_W - 16} height={ROOM_H} rx="22" fill={WHITE} />
-                  <g data-glyph fill="currentColor" style={{ color: CRIMSON }}>
-                    <BayGlyph index={i} />
-                  </g>
-                </g>
-              ))}
-              <rect x="0" y="358" width="1200" height="14" rx="7" fill={WINE} />
-              <Tanks xs={[1010, 1070, 1130]} top={380} />
-            </svg>
           </div>
 
-          <ol className={`mt-6 grid grid-cols-2 gap-x-3 gap-y-3 sm:mt-8 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-12 lg:grid-cols-6 ${gap}`}>
+          <ol className="mt-[var(--stack)] grid gap-x-[clamp(1.25rem,1.8vw,1.5rem)] gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
             {BAYS.map((b, i) => (
-              <li
-                key={b.title}
-                data-storey
-                className="rounded-[var(--radius-md)] bg-white p-3 sm:rounded-none sm:bg-transparent sm:p-0"
-              >
-                <svg aria-hidden viewBox={`0 ${ROOM_Y + 8} 200 ${ROOM_H - 8}`} className="hidden">
-                  <g data-glyph fill="currentColor" style={{ color: CRIMSON }}>
-                    <BayGlyph index={i} />
-                  </g>
-                </svg>
-                <div>
-                  <span aria-hidden className="display tabular block text-[1.25rem] text-crimson sm:text-d3">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <h3 data-cap className="display mt-1.5 text-[1.05rem] leading-tight text-ink sm:mt-2 sm:text-d4 hyphens-auto [overflow-wrap:break-word]">
-                    {b.title}
-                  </h3>
-                  {b.photo && (
-                    <div data-thumb className="mt-3 sm:mt-4">
-                      <PhotoFrame
-                        src={b.photo.src}
-                        alt={b.photo.alt}
-                        ratio="1:1"
-                        caption={b.photo.caption}
-                        sizes="(min-width: 1024px) 15vw, (min-width: 640px) 30vw, 40vw"
-                      />
-                    </div>
-                  )}
-                </div>
+              <li key={b.title} data-rise>
+                <figure>
+                  <div className="relative aspect-[4/3] overflow-hidden rounded-[var(--radius-xl)]">
+                    <Image src={b.photo.src} alt={b.photo.alt} fill sizes="(min-width: 1024px) 30vw, (min-width: 640px) 46vw, 92vw" className="object-cover" />
+                  </div>
+                  <figcaption className="mt-4 flex items-baseline gap-4">
+                    <span aria-hidden className="display tabular text-d4 text-crimson-light">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>
+                      <span className="display block text-d4">{b.title}</span>
+                      <span className="mt-1 block text-[0.95rem] text-white/75">{b.photo.caption}</span>
+                    </span>
+                  </figcaption>
+                </figure>
               </li>
             ))}
           </ol>
 
-          {/* Phones: the ground and the tanks under it, at the base of the stack */}
-          <svg data-mobile-base aria-hidden viewBox="0 0 360 80" className="hidden">
-            <rect x="0" y="0" width="360" height="12" rx="6" fill={WINE} />
-            <Tanks xs={[190, 248, 306]} top={24} w={50} h={52} />
-          </svg>
-
-          {/* Second row, under the ground: the solar roof and the tanks, then the way to the gallery */}
-          <div className={`mt-10 grid gap-y-10 sm:mt-16 sm:grid-cols-2 sm:gap-x-5 lg:grid-cols-12 ${gap}`}>
-            <ol start={7} className="sm:col-span-2 lg:col-span-6 lg:col-start-7">
-              <li>
-                <span aria-hidden className="display tabular block text-d3 text-crimson">
-                  07
-                </span>
-                <h3 data-cap-7 className="display mt-2 text-d4 text-ink hyphens-auto [overflow-wrap:break-word]">
-                  Solar energy generation and rainwater harvesting
-                </h3>
-                <dl className="mt-6 grid grid-cols-2 gap-x-5">
-                  {[facts.solar, facts.rainwater].map((f) => (
-                    <div key={f.label} className="flex flex-col-reverse">
-                      <dt className="mt-1 text-small text-ink-soft">{f.label}</dt>
-                      <dd className="display tabular text-d2 text-crimson">
-                        <CountUp value={f.value} />
-                        <span className="ml-2 text-d4 text-ink">{f.unit}</span>
-                      </dd>
-                    </div>
-                  ))}
-                </dl>
-                <p className="mt-5 max-w-measure text-ink-soft">Sustainable pack options, built to cut waste and champion recyclability.</p>
-                <ButtonLink href="/sustainability/" tone="crimson" className="mt-6">
-                  Our sustainability work
-                </ButtonLink>
-              </li>
-            </ol>
-            <div className="self-end sm:col-span-2 lg:order-first lg:col-span-4">
-              <ButtonLink href="/gallery/" tone="ink">
-                Visit the gallery
+          {/* The seventh capability: power and water from the campus itself */}
+          <div data-rise className="page-grid mt-[var(--stack)] items-end gap-y-8 rounded-[var(--radius-2xl)] bg-wine-2 p-[clamp(1.5rem,3vw,2.5rem)]">
+            <div className="col-span-full lg:col-span-5">
+              <span aria-hidden className="display tabular text-d4 text-crimson-light">
+                07
+              </span>
+              <h3 className="display mt-2 text-d3">Solar energy generation and rainwater harvesting</h3>
+              <p className="mt-4 max-w-measure text-white/80">Sustainable pack options, built to cut waste and champion recyclability.</p>
+            </div>
+            <dl className="col-span-full grid grid-cols-2 gap-x-6 lg:col-span-4">
+              {[facts.solar, facts.rainwater].map((f) => (
+                <div key={f.label} className="flex flex-col-reverse">
+                  <dt className="mt-1 text-small text-white/75">{f.label}</dt>
+                  <dd className="display tabular text-d2 text-white">
+                    <CountUp value={f.value} />
+                    <span className="ml-2 text-d4 text-blush">{f.unit}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+            <div className="col-span-full flex flex-wrap items-center gap-x-6 gap-y-3 lg:col-span-3 lg:justify-end">
+              <ButtonLink href="/sustainability/" tone="white">
+                Sustainability
               </ButtonLink>
+              <Link href="/gallery/" className="inline-flex min-h-11 items-center font-semibold text-white underline decoration-white/50 underline-offset-4 hover:decoration-white">
+                Visit the gallery
+              </Link>
             </div>
           </div>
-        </div>
+        </Rise>
       </div>
     </section>
   );
