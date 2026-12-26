@@ -33,7 +33,7 @@ export function RangeHero({
   note?: string;
   lead?: ReactNode;
   tone: Tone;
-  photo: { src: string; alt: string };
+  photo: { src: string; alt: string; cutout?: boolean };
   spec?: { label: string; value: string }[];
   actions?: ReactNode;
   range: { slug: ProductSlug; name: string }[];
@@ -141,7 +141,18 @@ export function RangeHero({
             >
               <div data-photo-drift className="absolute inset-x-0 -top-[6%] h-[112%]">
                 <div data-photo-inner className="relative h-full w-full">
-                  <Image src={photo.src} alt={photo.alt} fill priority sizes="(min-width: 1024px) 46vw, 100vw" className="object-cover" />
+                  <Image
+                    src={photo.src}
+                    alt={photo.alt}
+                    fill
+                    priority
+                    sizes="(min-width: 1024px) 46vw, 100vw"
+                    className={
+                      photo.cutout
+                        ? "object-contain object-bottom p-[4%] drop-shadow-[0_14px_14px_rgb(74_9_18/0.3)]"
+                        : "object-cover"
+                    }
+                  />
                 </div>
               </div>
             </div>

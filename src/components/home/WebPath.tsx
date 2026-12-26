@@ -28,7 +28,7 @@ const STATIONS: Station[] = [
     id: "metallise",
     title: "Metallising",
     body: "India's first Bobst Vision K5 1,650 mm metalliser lays a uniform aluminium layer on CPP and PE, with Hawk-Eye inspection for precise barrier control.",
-    photo: { src: "/media/process/metallised-rolls.webp", alt: "Rolls of metallised film on a rewinding shaft" },
+    photo: { src: "/media/products/metallised-slitting.webp", alt: "Metallised film being slit into narrow webs on a slitter rewinder" },
   },
   {
     id: "cylinders",
@@ -40,7 +40,7 @@ const STATIONS: Station[] = [
     id: "inks",
     title: "Inks",
     body: "Our ISO 22000:2018 certified sister concern formulates PU, non-toluene non-ketone, ARSR and water-based gravure inks.",
-    photo: { src: "/media/process/ink-roller.webp", alt: "Yellow gravure ink running onto a press roller" },
+    photo: { src: "/media/products/ink-tins-pour.webp", alt: "Open tins of cyan, magenta, yellow and black gravure ink, yellow running over a palette knife" },
   },
   {
     id: "print",
@@ -64,7 +64,7 @@ const STATIONS: Station[] = [
     id: "pouch",
     title: "Pouching",
     body: "Centre seal, side seal, three side seal, stand-up, shaped and liquid pouches, with auto detection that minimises errors and waste.",
-    photo: { src: "/media/products/foil-pouch-zip.webp", alt: "Finished aluminium foil stand-up pouches" },
+    photo: { src: "/media/products/pouch-range-row.webp", alt: "Finished pouches: white spouted, silver foil zip, white flat-bottom, kraft with a window and a foil sachet" },
   },
 ];
 

@@ -32,7 +32,8 @@ export function OfferingsHero({
   note?: string;
   lead: ReactNode;
   actions: ReactNode;
-  photo: { src: string; alt: string };
+  /** `position` is the CSS object-position, for photos whose subject sits off-centre in the wide band. */
+  photo: { src: string; alt: string; position?: string };
   tone: Tone;
 }) {
   const root = useRef<HTMLElement>(null);
@@ -96,7 +97,7 @@ export function OfferingsHero({
           className="relative aspect-[4/3] w-full overflow-hidden sm:aspect-video lg:aspect-[21/9] lg:max-h-[min(52svh,34rem)]"
         >
           <div data-band-photo className="absolute inset-x-0 -top-[10%] h-[120%]">
-            <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" />
+            <Image src={photo.src} alt={photo.alt} fill priority sizes="100vw" className="object-cover" style={{ objectPosition: photo.position }} />
           </div>
         </div>
       </div>

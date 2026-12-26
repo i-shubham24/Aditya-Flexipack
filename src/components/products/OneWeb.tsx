@@ -13,12 +13,12 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /** One real photograph per line, the widest and sharpest we have of each. */
 const COVERS: Record<ProductSlug, { src: string; alt: string }> = {
-  laminates: { src: "/media/old/home/photo-printed-film-rolls-on-shafts.webp", alt: "Printed laminate rolls on shafts at the plant" },
-  pouches: { src: "/media/old/products-pouches/photo-pouch-range-autumn.webp", alt: "White, silver foil and kraft pouches on a round wooden stand" },
-  films: { src: "/media/process/metallised-rolls.webp", alt: "Metallised film rolls turning on a slitter rewinder shaft" },
-  inks: { src: "/media/old/products-inks/photo-ink-pots-printing-unit.webp", alt: "Blue, red and yellow ink pots in the inking unit of a press" },
-  cylinders: { src: "/media/old/products-cylinders/photo-cylinders-printed-film-close.webp", alt: "Chrome gravure cylinders carrying printed film" },
-  polybags: { src: "/media/old/products-polybags/photo-polybag-film-roll.webp", alt: "A large wound roll of clear polyethylene film" },
+  laminates: { src: "/media/products/cover-laminates.webp", alt: "Printed laminate film unrolling, with a sample peeled back to its foil layer" },
+  pouches: { src: "/media/products/pouch-range-row.webp", alt: "White, silver foil and kraft pouches standing in a row" },
+  films: { src: "/media/products/cover-films.webp", alt: "Clear, metallised and white film rolls side by side" },
+  inks: { src: "/media/products/cover-inks.webp", alt: "Four open tins of cyan, magenta, yellow and black printing ink" },
+  cylinders: { src: "/media/products/cover-cylinders.webp", alt: "A copper gravure cylinder with an engraved pattern and a chrome band" },
+  polybags: { src: "/media/products/cover-polybags.webp", alt: "Clear printed polybags fanned out beside a roll of polythene film" },
 };
 
 /**

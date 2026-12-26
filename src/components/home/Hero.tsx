@@ -20,17 +20,30 @@ const LINES = [
 /**
  * Branded pouch layers positioned across the stage, cut from the original site's pouch render and upscaled 4x.
  * Depth sets scroll speed and bob height; spin is the entrance turn; sheen marks the pouches that catch the light.
+ * The cookies are sharp studio cut-outs in three views (top, tilted, edge-on), reused at different turns.
+ * The cluster render has two soft cookies baked in, so `covers` lays sharp ones exactly over them (in % of the
+ * cluster image) and they move with it.
  */
-const LAYERS = [
+type Layer = {
+  src: string; w: number; h: number; left: number; top: number; width: number; depth: number; spin: number;
+  sheen?: boolean; covers?: { left: number; top: number; width: number; turn: number }[];
+};
+const LAYERS: Layer[] = [
   { src: "green", w: 488, h: 648, left: 38.04, top: 14.92, width: 19.58, depth: 0.6, spin: -8, sheen: true },
   { src: "magenta", w: 664, h: 888, left: 62.12, top: 24.59, width: 26.65, depth: 0.85, spin: 7, sheen: true },
-  { src: "cluster", w: 1428, h: 1172, left: 8.35, top: 35.74, width: 57.3, depth: 1, spin: -5, sheen: true },
-  { src: "cookie-1", w: 216, h: 192, left: 79.13, top: 66.56, width: 8.67, depth: 1.7, spin: 70 },
-  { src: "cookie-2", w: 216, h: 192, left: 52.65, top: 40.82, width: 8.67, depth: 1.5, spin: -60 },
-  { src: "cookie-3", w: 200, h: 180, left: 11.24, top: 30.98, width: 8.03, depth: 1.9, spin: 90 },
-  { src: "cookie-4", w: 116, h: 104, left: 7.54, top: 56.72, width: 4.65, depth: 2.2, spin: -120 },
-  { src: "cookie-5", w: 112, h: 104, left: 66.61, top: 62.79, width: 4.49, depth: 2, spin: 110 },
-  { src: "cookie-6", w: 96, h: 96, left: 89.09, top: 29.34, width: 3.85, depth: 2.4, spin: -90 },
+  {
+    src: "cluster", w: 1428, h: 1172, left: 8.35, top: 35.74, width: 57.3, depth: 1, spin: -5, sheen: true,
+    covers: [
+      { left: 50.98, top: 52.56, width: 17.51, turn: 24 },
+      { left: 67.58, top: 81.06, width: 12.04, turn: -40 },
+    ],
+  },
+  { src: "cookie-top", w: 300, h: 303, left: 79.13, top: 66.03, width: 8.67, depth: 1.7, spin: 70 },
+  { src: "cookie-tilt", w: 300, h: 233, left: 52.65, top: 41.32, width: 8.67, depth: 1.5, spin: -60 },
+  { src: "cookie-edge", w: 300, h: 107, left: 10.26, top: 32.85, width: 10, depth: 1.9, spin: 90 },
+  { src: "cookie-tilt", w: 300, h: 233, left: 7.54, top: 57.01, width: 4.65, depth: 2.2, spin: -120 },
+  { src: "cookie-top", w: 300, h: 303, left: 66.61, top: 62.6, width: 4.49, depth: 2, spin: 110 },
+  { src: "cookie-tilt", w: 300, h: 233, left: 89.09, top: 29.78, width: 3.85, depth: 2.4, spin: -90 },
 ];
 
 /** Tonal contour layers in the logo's crimson; they drift slowly on their own (CSS) and part on scroll (GSAP). */
@@ -150,7 +163,7 @@ export function Hero() {
         >
           {LAYERS.map((l, i) => (
             <div
-              key={l.src}
+              key={`${l.src}-${i}`}
               data-layer
               data-depth={l.depth}
               className="absolute"
@@ -182,6 +195,18 @@ export function Hero() {
                       }}
                     />
                   )}
+                  {l.covers?.map((c) => (
+                    <Image
+                      key={c.left}
+                      src="/media/packs/cookie-top.webp"
+                      alt=""
+                      width={300}
+                      height={303}
+                      unoptimized
+                      className="absolute h-auto"
+                      style={{ left: `${c.left}%`, top: `${c.top}%`, width: `${c.width}%`, rotate: `${c.turn}deg` }}
+                    />
+                  ))}
                 </div>
               </div>
             </div>

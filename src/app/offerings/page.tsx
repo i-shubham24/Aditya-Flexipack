@@ -48,7 +48,7 @@ export default function OfferingsPage() {
         title="Offerings"
         note="what we pack, aisle by aisle"
         lead={<p>Great snacks deserve packaging that works as hard as the recipe.</p>}
-        photo={{ src: "/media/old/products-pouches/banner-foil-pouches-red.webp", alt: "Plain silver foil zip pouches in several sizes against a dark red background" }}
+        photo={{ src: "/media/products/pouch-range-row.webp", alt: "White, silver foil and kraft pouches standing in a row", position: "center 82%" }}
         actions={
           <ButtonLink href="/products/" tone="white">
             Explore products

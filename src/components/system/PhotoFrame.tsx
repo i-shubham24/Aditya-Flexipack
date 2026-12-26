@@ -22,6 +22,7 @@ export function PhotoFrame({
   sizes = "(min-width: 1024px) 33vw, 100vw",
   priority,
   dark = false,
+  cutout = false,
   className = "",
 }: {
   src: string;
@@ -31,12 +32,21 @@ export function PhotoFrame({
   sizes?: string;
   priority?: boolean;
   dark?: boolean;
+  /** A transparent product cut-out: shown whole on the section's own colour, with a soft shadow and no crop. */
+  cutout?: boolean;
   className?: string;
 }) {
   return (
     <figure className={className}>
-      <div className={`relative overflow-hidden rounded-[var(--radius-lg)] ${RATIOS[ratio]}`}>
-        <Image src={src} alt={alt} fill sizes={sizes} priority={priority} className="object-cover" />
+      <div className={`relative ${cutout ? "" : "overflow-hidden rounded-[var(--radius-lg)]"} ${RATIOS[ratio]}`}>
+        <Image
+          src={src}
+          alt={alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={cutout ? "object-contain drop-shadow-[0_22px_26px_rgb(74_9_18/0.22)]" : "object-cover"}
+        />
       </div>
       {caption && (
         <figcaption className={`mt-3 text-caption leading-snug ${dark ? "text-white/85" : "text-ink/80 font-medium"}`}>

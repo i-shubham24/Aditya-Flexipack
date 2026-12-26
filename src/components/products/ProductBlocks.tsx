@@ -23,6 +23,7 @@ function Photo({ slot, dark }: { slot: PhotoSlot; dark: boolean }) {
       alt={slot.photo.alt}
       caption={slot.photo.caption}
       ratio={slot.ratio}
+      cutout={slot.photo.cutout}
       sizes={f.sizes}
       dark={dark}
     />
