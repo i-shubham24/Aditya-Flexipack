@@ -13,7 +13,7 @@ export const openGraphBase = {
 
 // The link preview for WhatsApp, LinkedIn and others: a 1200x630 JPEG kept well under WhatsApp's ~300 KB limit.
 export const SHARE_CARD = {
-  url: "/media/share-card.jpg?v=2",
+  url: "/media/share-card.jpg?v=4",
   type: "image/jpeg",
   width: 1200,
   height: 630,

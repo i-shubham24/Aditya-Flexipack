@@ -75,16 +75,16 @@ export const metadata: Metadata = {
     siteName: site.name,
     locale: "en_IN",
     url: "/",
-    title: "Aditya Flexipack | Quality is our Identity | Flexible Packaging Manufacturer",
-    description:
-      "Premier flexible packaging manufacturer in Kanpur, India: high-barrier laminates, stand-up pouches, CPP & blown films, inks and gravure cylinders made on one 18-acre campus.",
+    // Kept short so chat previews (WhatsApp, LinkedIn) show a compact caption beside the card; search
+    // results use the full title and description above.
+    title: "Aditya Flexipack",
+    description: "Flexible packaging for India's leading brands.",
     images: [SHARE_CARD],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aditya Flexipack | Flexible Packaging Manufacturer",
-    description:
-      "High-performance laminates, stand-up pouches, films, inks and cylinders made on an 18-acre BRCGS A-Grade campus near Kanpur.",
+    title: "Aditya Flexipack",
+    description: "Flexible packaging for India's leading brands.",
     images: [SHARE_CARD],
   },
   robots: {
