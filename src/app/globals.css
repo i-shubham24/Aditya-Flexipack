@@ -214,35 +214,85 @@ select {
 }
 
 /*
-  Loader, timed in CSS so it plays from the first paint and clears on its own, scripts or not.
-  The AF mark pops in inside a turning ring of the tagline (0.15s), then lifts away (1.45s) and the wine field
-  breaks into four blobs that shrink back to the corners (1.55s), letting the page through the gaps.
+  Loader (home page only), timed in CSS so it plays from the first paint and clears on its own, scripts or not.
+  Three pouch outlines are traced (0.1s), fill with crimson one after another (0.5s), are sealed and the centre
+  pack takes the AF mark (1.5s). The exit waits, paused, until the hero's entrance is loaded and no sooner than 2.2s
+  ([data-loader-go]); then the bar completes, the stage lifts away and the white field breaks into four blobs
+  that shrink back to the corners, letting the hero through. A failsafe clears it at 14s if scripts never arrive.
+  Only transform and opacity move, on HTML layers, so the compositor keeps it smooth while the page hydrates.
 */
 [data-noloader] [data-loader] {
   display: none;
 }
 .loader {
-  animation: loader-out 1.05s 1.55s linear forwards;
+  animation:
+    loader-out 1.05s 0.3s linear forwards paused,
+    loader-failsafe 0.4s 14s linear forwards;
 }
 .loader-field {
-  animation: loader-field 0.01s 1.55s linear forwards;
+  animation: loader-field 0.01s 0.3s linear forwards paused;
 }
 .loader-blob {
-  transform-box: fill-box;
-  animation: loader-blob 0.95s calc(1.55s + var(--i) * 0.07s) cubic-bezier(0.76, 0, 0.24, 1) forwards;
+  will-change: transform;
+  animation: loader-blob 0.95s calc(0.3s + var(--i) * 0.07s) cubic-bezier(0.76, 0, 0.24, 1) forwards paused;
 }
-.loader-af {
-  scale: 0;
-  animation:
-    loader-pop 0.65s 0.15s var(--ease-back) forwards,
-    loader-leave 0.32s 1.45s ease-in forwards;
+.loader-stage {
+  animation: ld-leave 0.4s 0.15s cubic-bezier(0.55, 0, 0.75, 0.2) forwards paused;
 }
-.loader-ring {
+[data-loader-go].loader {
+  animation-play-state: running;
+}
+[data-loader-go] :is(.loader-field, .loader-blob, .loader-stage) {
+  animation-play-state: running;
+}
+.ld-wipe,
+.ld-wipe-in {
+  will-change: transform;
+  animation: ld-wipe 0.7s calc(0.1s + var(--i) * 0.1s) cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+.ld-wipe {
+  --from: 100%;
+}
+.ld-wipe-in {
+  --from: -100%;
+}
+.ld-fill {
+  will-change: transform;
+  translate: 0 110%;
+  animation: ld-rise 0.85s calc(0.5s + var(--i) * 0.15s) cubic-bezier(0.45, 0, 0.2, 1) forwards;
+}
+.ld-crest {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 12'%3E%3Cpath d='M0 12V6Q10 0 20 6T40 6V12Z' fill='%23d0101b'/%3E%3C/svg%3E") repeat-x 0 0 / 40px 12px;
+  will-change: transform;
+  animation: ld-slosh 1.2s linear infinite;
+}
+.ld-seal {
+  transform-origin: 50% 0;
+  scale: 1 0;
+  animation: ld-press 0.3s calc(1.5s + var(--i) * 0.06s) cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.ld-detail {
   opacity: 0;
+  animation: ld-fade 0.35s 1.6s ease-out forwards;
+}
+.ld-label {
+  translate: -50% -50%;
+  scale: 0;
+  animation: loader-pop 0.5s 1.65s var(--ease-back) forwards;
+}
+.ld-tagline {
+  opacity: 0;
+  animation: ld-rise-text 0.45s 1.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.ld-bar {
+  transform-origin: 0 50%;
+  scale: 0 1;
+  animation: ld-progress 2s 0.1s cubic-bezier(0.45, 0, 0.25, 1) forwards;
+}
+[data-loader-go] .ld-bar {
   animation:
-    loader-ring-in 0.5s 0.45s ease-out forwards,
-    spin 9s linear infinite,
-    loader-leave 0.32s 1.42s ease-in forwards;
+    ld-progress 2s 0.1s cubic-bezier(0.45, 0, 0.25, 1) forwards,
+    ld-bar-end 0.25s ease-out forwards;
 }
 @keyframes loader-out {
   0%, 94% { opacity: 1; }
@@ -258,33 +308,42 @@ select {
   from { scale: 0; rotate: -14deg; }
   to { scale: 1; rotate: 0deg; }
 }
-@keyframes loader-ring-in {
-  from { opacity: 0; scale: 0.8; }
-  to { opacity: 1; scale: 1; }
-}
 @keyframes loader-leave {
   from { opacity: 1; }
   to { opacity: 0; scale: 0.6; }
 }
-
-/* Later loads in the same session: the mark is already there and the field breaks up within half a second. */
-[data-loader-short] .loader {
-  animation-delay: 0.42s;
+@keyframes ld-wipe {
+  from { translate: 0 var(--from); }
+  to { translate: 0 0; }
 }
-[data-loader-short] .loader-field {
-  animation-delay: 0.42s;
+@keyframes ld-rise {
+  to { translate: 0 0; }
 }
-[data-loader-short] .loader-blob {
-  animation-delay: calc(0.42s + var(--i) * 0.06s);
-  animation-duration: 0.8s;
+@keyframes ld-slosh {
+  to { translate: -40px 0; }
 }
-[data-loader-short] .loader-af {
-  scale: 1;
-  animation: loader-leave 0.28s 0.12s ease-in forwards;
+@keyframes ld-press {
+  to { scale: 1 1; }
 }
-[data-loader-short] .loader-ring {
-  opacity: 1;
-  animation: loader-leave 0.28s 0.1s ease-in forwards;
+@keyframes ld-fade {
+  to { opacity: 1; }
+}
+@keyframes ld-rise-text {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes ld-progress {
+  to { scale: 0.86 1; }
+}
+@keyframes ld-bar-end {
+  from { scale: 0.86 1; }
+  to { scale: 1 1; }
+}
+@keyframes loader-failsafe {
+  to { opacity: 0; visibility: hidden; }
+}
+@keyframes ld-leave {
+  to { opacity: 0; translate: 0 -24px; scale: 0.96; }
 }
 
 /* Between pages: a wine curtain with a wavy hem lifts off the page that just arrived. */

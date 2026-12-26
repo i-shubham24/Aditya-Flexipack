@@ -31,8 +31,14 @@ const general = localFont({
   ],
 });
 
+// Share cards and og:url must point at the host the link was shared from. On Vercel that is the project's
+// production domain (the vercel.app address until the real domain is attached); elsewhere the real domain.
+const shareOrigin = process.env.VERCEL_PROJECT_PRODUCTION_URL
+  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+  : site.url;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
+  metadataBase: new URL(shareOrigin),
   title: {
     default: "Aditya Flexipack | Flexible Packaging Manufacturer in Kanpur, India",
     template: "%s | Aditya Flexipack",
@@ -68,7 +74,7 @@ export const metadata: Metadata = {
     type: "website",
     siteName: site.name,
     locale: "en_IN",
-    url: site.url,
+    url: "/",
     title: "Aditya Flexipack | Quality is our Identity | Flexible Packaging Manufacturer",
     description:
       "Premier flexible packaging manufacturer in Kanpur, India: high-barrier laminates, stand-up pouches, CPP & blown films, inks and gravure cylinders made on one 18-acre campus.",
@@ -123,7 +129,7 @@ const organizationJsonLd = {
         width: 512,
         height: 512,
       },
-      image: `${site.url}/opengraph-image`,
+      image: `${site.url}/media/share-card.jpg`,
       slogan: site.tagline,
       description: site.description,
       email: site.email,
@@ -179,9 +185,9 @@ const organizationJsonLd = {
   ],
 };
 
-// Before first paint: every load starts at the top; full loader on the first visit of a session,
-// a short one on later loads, none for reduced motion.
-const NO_LOADER = `try{history.scrollRestoration="manual";scrollTo(0,0)}catch(e){}try{var h=document.documentElement;h.classList.add("js");if(matchMedia("(prefers-reduced-motion: reduce)").matches)h.setAttribute("data-noloader","");else if(sessionStorage.getItem("af-loader")==="1")h.setAttribute("data-loader-short","")}catch(e){}`;
+// Before first paint: every load starts at the top, so a reload of the home page always lands on the hero and
+// plays the loader again. Every other page, and reduced motion, opens without it.
+const NO_LOADER = `try{history.scrollRestoration="manual";scrollTo(0,0)}catch(e){}try{var h=document.documentElement;h.classList.add("js");if(location.pathname!=="/"||matchMedia("(prefers-reduced-motion: reduce)").matches)h.setAttribute("data-noloader","")}catch(e){}`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

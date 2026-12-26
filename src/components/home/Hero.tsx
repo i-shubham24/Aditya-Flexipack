@@ -82,11 +82,16 @@ export function Hero() {
         const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: 1.2 };
 
         gsap.to("[data-contour]", { yPercent: (i) => [-8, -14, 10][i], ease: "none", scrollTrigger: scrub });
+        return release;
+      });
+      // Pouch parallax only where the pouches sit beside the copy; on phones and tablets they sit under the
+      // buttons, and drifting up would run them into the buttons.
+      mm.add("(min-width: 1024px) and (prefers-reduced-motion: no-preference)", () => {
+        const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: 1.2 };
         gsap.utils.toArray<HTMLElement>("[data-layer]").forEach((layer) => {
           const depth = Number(layer.dataset.depth || 1);
           gsap.to(layer, { y: -52 * depth, x: (depth - 1) * 20, ease: "none", scrollTrigger: scrub });
         });
-        return release;
       });
       return () => mm.revert();
     },
@@ -94,11 +99,11 @@ export function Hero() {
   );
 
   return (
-    <section ref={root} data-hero="dark" aria-labelledby="hero-title" className="relative h-[100svh] min-h-[540px] sm:min-h-[600px] lg:min-h-[660px]">
+    <section ref={root} data-hero="dark" aria-labelledby="hero-title" className="relative lg:h-[100svh] lg:min-h-[660px]">
       {/* Full bleed, edge to edge and up under the header, rounded only where it meets the page */}
-      <div className="relative h-full overflow-clip rounded-b-[var(--radius-2xl)] bg-crimson text-white">
+      <div className="relative overflow-clip rounded-b-[var(--radius-2xl)] bg-crimson text-white lg:h-full">
         <Contours />
-        <div className="shell relative z-10 flex h-full flex-col justify-center pb-28 pt-[calc(var(--header-h)+1rem)] sm:pb-32 sm:pt-[calc(var(--header-h)+2rem)] lg:pb-0 lg:pt-[var(--header-h)]">
+        <div className="shell relative z-10 flex flex-col pb-4 pt-[calc(var(--header-h)+1.75rem)] sm:pb-6 sm:pt-[calc(var(--header-h)+3rem)] lg:h-full lg:justify-center lg:pb-0 lg:pt-[var(--header-h)]">
           <div className="max-w-[min(46rem,100%)] lg:max-w-[min(46rem,50vw)]">
             <h1 id="hero-title" className="display text-[clamp(2.35rem,5.4vw,5.9rem)] leading-[0.94]">
               {LINES.map((line) => (
@@ -137,10 +142,11 @@ export function Hero() {
           </div>
         </div>
 
-        {/* Floating branded pouches and cookies */}
+        {/* Floating branded pouches and cookies: under the buttons, centred and near full width on phones and
+            tablets; beside the copy on desktop */}
         <div
           data-stage
-          className="pointer-events-none absolute bottom-3 right-2 aspect-[623/610] w-[min(46vw,13.5rem)] sm:bottom-5 sm:right-5 sm:w-[min(42vw,19rem)] lg:bottom-auto lg:right-[3.5%] lg:top-1/2 lg:w-[min(46vw,44rem)] lg:-translate-y-1/2"
+          className="pointer-events-none relative mx-auto -mt-[6%] mb-6 aspect-[623/610] w-[min(calc(100%-2rem),34rem)] sm:mb-10 lg:absolute lg:right-[3.5%] lg:top-1/2 lg:mx-0 lg:mt-0 lg:mb-0 lg:w-[min(46vw,44rem)] lg:-translate-y-1/2"
         >
           {LAYERS.map((l, i) => (
             <div

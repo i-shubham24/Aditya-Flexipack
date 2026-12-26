@@ -11,10 +11,10 @@ export const openGraphBase = {
   locale: "en_IN",
 } as const;
 
-// The card drawn by app/opengraph-image.tsx. Written with the trailing slash the site uses, so crawlers
-// fetch it directly instead of following a redirect.
+// The link preview for WhatsApp, LinkedIn and others: a 1200x630 JPEG kept well under WhatsApp's ~300 KB limit.
 export const SHARE_CARD = {
-  url: "/opengraph-image/",
+  url: "/media/share-card.jpg",
+  type: "image/jpeg",
   width: 1200,
   height: 630,
   alt: "Aditya Flexipack, flexible packaging manufacturer near Kanpur",
