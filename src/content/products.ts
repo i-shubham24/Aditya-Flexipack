@@ -36,7 +36,8 @@ export type Product = {
   layup?: string[];
   extraTitle?: string;
   extra?: string[];
-  photo: { src: string; alt: string };
+  /** `cut` is a transparent cut-out of the same product line, shown whole on the small homepage tiles. */
+  photo: { src: string; alt: string; cut?: string };
   films?: FilmLine[];
   /** Four key facts for the hero spec strip, each drawn from this product's copy on the old site. */
   glance: GlanceFact[];
@@ -102,7 +103,7 @@ export const products: Product[] = [
       { value: "Mono", label: "structured laminates, ideal for recycling" },
       { value: "Paper and foil", label: "based laminates with a high-end feel" },
     ],
-    photo: { src: "/media/plant/laminator-unwind.webp", alt: "Printed film rolls on a laminator unwind stand at the Aditya Flexipack plant" },
+    photo: { src: "/media/products/tile-laminates.webp", alt: "A roll of printed laminate film with a sample sheet, its foil layer peeled back" },
   },
   {
     slug: "pouches",
@@ -142,7 +143,7 @@ export const products: Product[] = [
       { value: "High speed", label: "production without compromising seal strength" },
       { value: "Liquid", label: "pouches, alongside shaped and high-barrier formats" },
     ],
-    photo: { src: "/media/plant/pouch-machine.webp", alt: "Pouch-making machine on the Aditya Flexipack production floor" },
+    photo: { src: "/media/products/tile-pouches-sq.webp", alt: "White spouted, silver foil, white flat-bottom and kraft window pouches with a foil sachet" },
   },
   {
     slug: "films",
@@ -163,7 +164,7 @@ export const products: Product[] = [
       { value: "Hawk-Eye", label: "inspection on our metalliser" },
       { value: "OD", label: "optical density measurement for precise barrier control" },
     ],
-    photo: { src: "/media/plant/blown-film-tower.webp", alt: "Blown film tower at the Aditya Flexipack plant" },
+    photo: { src: "/media/products/tile-films.webp", cut: "/media/products/hero-films.webp", alt: "Clear, metallised and white film rolls standing on end" },
     films: [
       {
         id: "cpp",
@@ -296,7 +297,7 @@ export const products: Product[] = [
       { value: "Gravure", label: "optimised, with high-speed press stability" },
       { value: "All lamination", label: "processes compatible, including solvent-free systems" },
     ],
-    photo: { src: "/media/plant/printed-web-rewind.webp", alt: "Printed film rewinding on a press at the Aditya Flexipack plant" },
+    photo: { src: "/media/products/tile-inks.webp", cut: "/media/products/hero-inks.webp", alt: "Four open tins of cyan, magenta, yellow and black printing ink" },
   },
   {
     slug: "cylinders",
@@ -328,7 +329,7 @@ export const products: Product[] = [
       { value: "Coatings", label: "specialised coatings and geometry" },
       { value: "Re-engraving", label: "processes alongside micro-precision engraving" },
     ],
-    photo: { src: "/media/plant/cylinder-engraver.webp", alt: "Copper gravure cylinder on an engraving machine at the Aditya Flexipack plant" },
+    photo: { src: "/media/products/tile-cylinders.webp", cut: "/media/products/hero-cylinders.webp", alt: "A copper gravure cylinder with an engraved pattern and a chrome-plated band" },
   },
   {
     slug: "polybags",
@@ -375,7 +376,7 @@ export const products: Product[] = [
       { value: "Multi-colour", label: "single and multi-coloured printing" },
       { value: "Large scale", label: "supply with fast lead times" },
     ],
-    photo: { src: "/media/plant/production-shed.webp", alt: "Production shed interior at the Aditya Flexipack plant" },
+    photo: { src: "/media/products/tile-polybags.webp", cut: "/media/products/hero-polybags.webp", alt: "Printed clear polybags fanned beside a roll of polythene film" },
   },
 ];
 
